@@ -201,7 +201,7 @@ var form=$('#join-form');
 form.addEventListener('submit',function(e){e.preventDefault();var g=function(id){return form.elements[id].value.trim()},err=$('#form-error');
   var ok=g('name')&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))&&g('current')&&g('years');err.hidden=!!ok;if(!ok)return;
   var body='Name: '+g('name')+'\nEmail: '+g('email')+'\nCurrent role: '+g('current')+'\nYears of experience: '+g('years')+'\nGoal: '+(g('goal')||'—')+'\nReadiness check: '+(g('score')||'not taken');
-  track('academy_join_submit');window.location.href='mailto:vinayakbhadani@zohomail.in?subject='+encodeURIComponent('AI-Ready Academy fit check — '+g('name'))+'&body='+encodeURIComponent(body)});
+  track('academy_join_submit');track('generate_lead',{lead_source:'academy_fit_check',lead_method:'email_app_opened'});window.location.href='mailto:vinayakbhadani@zohomail.in?subject='+encodeURIComponent('AI-Ready Academy fit check — '+g('name'))+'&body='+encodeURIComponent(body)});
 
 /* reveal */
 var items=$$('.reveal');
