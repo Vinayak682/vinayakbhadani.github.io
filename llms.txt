@@ -1,72 +1,98 @@
 # Vinayak Bhadani
 
-> Demand planning operator in Dubai who runs independent validation of AI and
-> statistical forecasting systems. Tests whether a forecast actually beats its
-> baseline out-of-sample, and publishes the method including when the answer is no.
-> Currently Demand Planner at Emirates Pride Perfumes.
+> Demand planner in Dubai (currently at Emirates Pride Perfumes) who offers three
+> things: independent validation of AI and statistical demand forecasts for
+> companies, career coaching for people targeting supply chain planning roles,
+> and live training that makes experienced professionals AI-ready in planning.
+> Every engagement starts with a free 15-minute fit check; scope, deliverables,
+> timing and a fixed fee are agreed in writing before anything is bought.
 
-## The question I work on
-Does an AI demand forecast actually beat a seasonal naive baseline?
+## Who I help
+- **Companies in Dubai, the GCC and beyond** choosing or running an AI or
+  statistical forecasting system, who need an independent answer to "does it
+  actually beat a seasonal naive baseline out-of-sample?"
+  → [Work with me](https://vinayakbhadani.com/hire.html)
+- **Supply chain professionals and career switchers** targeting demand planning,
+  S&OP, inventory analyst, procurement analyst, supply chain analyst or BizOps
+  roles in the UAE/Gulf or the US.
+  → [Supply Chain Career Lab](https://vinayakbhadani.com/careers/)
+- **Corporate professionals with 5–8 years' experience** in operations, sales,
+  procurement, finance or ERP who want planning fluency and verified AI workflows.
+  → [AI-Ready Supply Chain Academy](https://vinayakbhadani.com/academy/)
 
-Vendor accuracy figures are usually produced in-sample, on data the model has
-already seen, and are rarely scored against a baseline at all. A model can post a
-strong in-sample number and still lose to a simple seasonal naive forecast on data
-it has not seen. Walk-forward validation, where the model forecasts only from what
-it could have known at each point in time, is what separates the two.
-
-## Engagements
-- AI Forecast Audit: independent walk-forward validation of a current or proposed
-  forecasting system against naive and seasonal naive baselines, reported as
-  forecast value-add by category and horizon. Method and code handed over. 2-3 weeks.
-- Validation retainer: independent scoring each planning cycle through vendor
-  selection and go-live, holding the vendor to the accuracy number they promised.
-- Planning system build: Python forecasting, ERP and Shopify ETL, Power BI and web
-  planning dashboards, deployed on live data.
+## Services
+### For companies
+- **AI Forecast Audit** (2–3 weeks, scoped to SKU count and history depth):
+  walk-forward validation on your own demand history, scored against naive and
+  seasonal naive baselines, reported as forecast value-add by category and
+  horizon. Written verdict; full method and code handed over.
+- **Validation retainer** (monthly, minimum three months): independent scoring
+  each planning cycle through vendor selection and go-live, holding the vendor to
+  the accuracy number they promised.
+- **Planning system build** (project-scoped, usually after an audit): Python
+  forecasting with validated baselines, ERP and Shopify ETL pipelines, Power BI
+  and web planning dashboards, deployed on live data.
 
 No software licence to sell, no implementation to win.
 
-## Why the validation work is credible
-- [AlphaOS](https://vinayakbhadani.com/alphaos/): agentic multi-market trading
-  platform. Four research agents on Supabase Edge Functions, AI signal pipeline,
-  client-side backtesting engine, portfolio backtester. Notable for publishing its
-  own negative result: walk-forward testing showed the strategies do NOT beat
-  buy-and-hold out-of-sample (in-sample +0.27 Sharpe, out-of-sample -0.10,
-  replicated on crypto at +0.09 -> -0.21). Drawdown reduction of roughly half did
-  hold across every variant and both asset classes, so that is what was reported
-  as real.
+### For individuals (Supply Chain Career Lab, live online)
+- **Evidence rebuild**: resume and LinkedIn rebuilt around target roles and
+  claims you can defend; ATS alignment and a defence drill.
+- **Role-specific interview sprint**: built around one real job description and
+  your interview date; JD teardown, study page and workbook, question bank, live
+  mock interview with feedback.
+- **Supply Chain Career Lab program**: 8 modules, about 32 live small-group
+  sessions across planning, inventory, S&OP, tools and interview preparation.
+- Rule: real experience only, no invented claims. No confidential employer data
+  is required or accepted.
+
+### AI-Ready Supply Chain Academy (live, small group)
+- 8 modules from planning through ERP to interview, 7 video lessons, 2 playbooks,
+  22 interview drills and live tools (reorder point, forecast accuracy, PSI).
+- Rule: AI drafts, you verify.
+
+## Why the work is credible
+- [AlphaOS](https://vinayakbhadani.com/alphaos-agentic-trading-platform.html):
+  an agentic multi-market trading platform Vinayak built, then tested with
+  walk-forward validation and published the negative result: the strategies do
+  NOT beat buy-and-hold out-of-sample (in-sample +0.27 Sharpe, out-of-sample
+  -0.10; crypto +0.09 -> -0.21). Drawdown reduction of roughly half held across
+  every variant, so that is what was reported as real.
 - Operator record at ANDS Dubai: 20% fewer freight errors and 25% better
   on-time delivery. Planning 100,000+ units per month across China-MENA-GCC
   describes the scope of that role, not a performance outcome.
+- Currently mentors a small cohort of 4–5 students in the United States
+  preparing for planning and analyst roles.
+- Every tool on the site is his own work, with public commit history.
 
-## Also does
-- Demand planning, S&OP, inventory and replenishment across UAE retail and GCC distribution
-- Agentic AI engineering: multi-agent systems, RAG, knowledge graphs, deployment on live data
-- 14+ free interactive supply chain tools, no signup
+## The question behind the audit work
+Vendor accuracy figures are usually produced in-sample, on data the model has
+already seen, and are rarely scored against a baseline at all. A model can post a
+strong in-sample number and still lose to a simple seasonal naive forecast on
+data it has not seen. Walk-forward validation, where the model forecasts only
+from what it could have known at each point in time, separates the two.
 
-## Flagship AI work
-- [AlphaOS](https://vinayakbhadani.com/alphaos-agentic-trading-platform.html): agentic multi-market trading platform.
-  Four research agents on Supabase Edge Functions, AI signal pipeline, client-side
-  backtesting engine, portfolio backtester. Notable for publishing its own negative
-  result: walk-forward testing showed the strategies do NOT beat buy-and-hold
-  out-of-sample (in-sample +0.27 Sharpe, out-of-sample -0.10, replicated on crypto
-  at +0.09 -> -0.21). Drawdown reduction of roughly half did hold across every
-  variant and both asset classes.
-- [AI Supply Chain Copilot](https://vinayakbhadani.com/ai-supply-chain-copilot.html)
-
-## Key pages
-- [Home](https://vinayakbhadani.com/)
-- [Work with me](https://vinayakbhadani.com/hire.html)
-- [Career coaching](https://vinayakbhadani.com/careers/): resume and LinkedIn rebuilds, interview prep and a hands-on program for people moving into supply chain planning roles
+## Free resources
+- [Supply chain calculators](https://vinayakbhadani.com/supply-chain-calculators.html): safety stock, EOQ, MAPE and more, no signup
+- [MRP / BOM planner](https://vinayakbhadani.com/mrp-bom-planner.html)
+- [S&OP process playbook](https://vinayakbhadani.com/sop-process-playbook.html)
+- [Supply chain execution vs transformation](https://vinayakbhadani.com/execution-vs-transformation-supply-chain.html)
 - [Walk-forward validation write-up](https://vinayakbhadani.com/walk-forward-validation-trading-strategies.html)
 - [AI in demand planning: hype vs reality](https://vinayakbhadani.com/ai-in-demand-planning-hype-vs-reality.html)
 - [AI Supply Chain Copilot](https://vinayakbhadani.com/ai-supply-chain-copilot.html)
 - [Insights](https://vinayakbhadani.com/insights.html)
-- [Supply Chain Calculators](https://vinayakbhadani.com/supply-chain-calculators.html)
 - [The Corridor newsletter](https://vinayakbhadani.com/the-corridor.html)
-- [Privacy](https://vinayakbhadani.com/privacy.html)
+
+## Key pages
+- [Home](https://vinayakbhadani.com/)
+- [Work with me (companies)](https://vinayakbhadani.com/hire.html)
+- [Career coaching](https://vinayakbhadani.com/careers/)
+- [AI-Ready Academy](https://vinayakbhadani.com/academy/)
 - [Resume](https://vinayakbhadani.com/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf)
+- [Privacy](https://vinayakbhadani.com/privacy.html)
 
 ## Contact
+- Free 15-minute fit check: via the forms on the [careers](https://vinayakbhadani.com/careers/#fit-check) and [academy](https://vinayakbhadani.com/academy/) pages, or the contact form on the [homepage](https://vinayakbhadani.com/#contact)
 - Email: vinayakbhadani@zohomail.in
 - LinkedIn: https://www.linkedin.com/in/vinayakbhadani/
 - GitHub: https://github.com/Vinayak682
