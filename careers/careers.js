@@ -51,6 +51,7 @@
     var subject='Career fit check — '+data.get('role');
     var body=['Name: '+data.get('name'),'Email: '+data.get('email'),'Target role(s): '+data.get('role'),'Country / market: '+data.get('market'),'Interview date or timeline: '+(data.get('deadline')||'Not specified'),'Background: '+data.get('background'),'Recommended path selected: '+(selected?selected.getAttribute('data-selected-path'):'Not selected')].join('\n\n');
     track('careers_fit_check_started',{role:data.get('role'),market:data.get('market')});
+    track('generate_lead',{lead_source:'careers_fit_check',lead_method:'email_app_opened'});
     window.location.href='mailto:vinayakbhadani@zohomail.in?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   });
 

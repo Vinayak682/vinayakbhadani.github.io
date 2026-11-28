@@ -24,7 +24,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-08JD9489HY"></script>
 <script>
   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-  gtag('js',new Date());gtag('config','G-08JD9489HY');
+  gtag('js',new Date());try{var _vq=location.search;if(/[?&]internal=off\b/.test(_vq))localStorage.removeItem('vb_internal');else if(/[?&]internal=1\b/.test(_vq))localStorage.setItem('vb_internal','1');if(localStorage.getItem('vb_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(_e){}if(/\/index\.html$/.test(location.pathname)&&history.replaceState)history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.search+location.hash);gtag('config','G-08JD9489HY');
 </script>
 <script src="assets/js/analytics.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -6681,6 +6681,7 @@ function makeGameDecision(round, decision) {
       if(!response.ok)throw new Error('Submission failed');
       status.textContent='Thank you — your message was sent successfully.';
       if(window.vbAnalytics)window.vbAnalytics.track('contact_success',{form_location:'contact_section',contact_purpose:purposeValue});
+      if(window.vbAnalytics)window.vbAnalytics.track('generate_lead',{lead_source:'contact_form',lead_method:'form_confirmed',form_location:'contact_section',contact_purpose:purposeValue});
       form.reset();
       started=false;
     }catch(error){
