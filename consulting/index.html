@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Forecast Audit | Independent forecast validation, GCC | Vinayak Bhadani</title>
+<meta name="description" content="Independent AI Forecast Audit for GCC distributors: baselines, walk-forward, WAPE, bias, FVA and a written verdict. Price on request.">
+<meta name="author" content="Vinayak Bhadani">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://vinayakbhadani.com/consulting/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="AI Forecast Audit | Vinayak Bhadani">
+<meta property="og:description" content="A second opinion on your forecast. Walk-forward tests against naive baselines, WAPE, bias and FVA, and a written verdict.">
+<meta property="og:url" content="https://vinayakbhadani.com/consulting/">
+<meta property="og:image" content="https://vinayakbhadani.com/assets/brand/supplymind-og.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Forecast Audit | Vinayak Bhadani">
+<meta name="twitter:description" content="A second opinion on your forecast. Walk-forward tests against naive baselines, WAPE, bias and FVA, and a written verdict.">
+<meta name="twitter:image" content="https://vinayakbhadani.com/assets/brand/supplymind-og.png">
+<link rel="icon" href="/assets/brand/supplymind-mark.svg" type="image/svg+xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-08JD9489HY"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());try{var _vq=location.search;if(/[?&]internal=off\b/.test(_vq))localStorage.removeItem('vb_internal');else if(/[?&]internal=1\b/.test(_vq))localStorage.setItem('vb_internal','1');if(localStorage.getItem('vb_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(_e){}if(/\/index\.html$/.test(location.pathname)&&history.replaceState)history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.search+location.hash);gtag('config','G-08JD9489HY');
+</script>
+<script src="/assets/js/analytics.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"Consulting","item":"https://vinayakbhadani.com/consulting/"}]}</script>
+<script type="application/ld+json">{"@type":"Service","name":"AI Forecast Audit","description":"Independent walk-forward validation of an AI or statistical forecasting system against naive and seasonal naive baselines, scored with WAPE, bias and FVA, with a written verdict per category. About three weeks; method and code handed over.","url":"https://vinayakbhadani.com/consulting/","provider":{"@id":"https://vinayakbhadani.com/#person"},"audience":{"@type":"Audience","audienceType":"GCC distributors selecting or running demand forecasting systems"},"offers":{"@type":"Offer","description":"Price on request. Scope, deliverables, timing and fixed fee agreed in writing first."},"areaServed":[{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"Saudi Arabia"},{"@type":"Country","name":"Oman"},{"@type":"Country","name":"Qatar"},{"@type":"Country","name":"Kuwait"},{"@type":"Country","name":"Bahrain"},{"@type":"Country","name":"United States"}],"@context":"https://schema.org"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you need access to our systems?","acceptedAnswer":{"@type":"Answer","text":"No. An export of sales history and past forecasts is enough. Data stays under NDA."}},{"@type":"Question","name":"You work full time at Johnson & Johnson. How does this fit?","acceptedAnswer":{"@type":"Answer","text":"Engagements are scoped around my full-time role and never involve my employer's data, clients or competitors."}},{"@type":"Question","name":"What if our history is too short?","acceptedAnswer":{"@type":"Answer","text":"I will tell you on the scoping call. Without enough history the test is not honest, so I would not sell it."}},{"@type":"Question","name":"Is SupplyMind a software product we must buy?","acceptedAnswer":{"@type":"Answer","text":"No. SupplyMind is the name of my method and tooling. You keep the code; there is no licence."}},{"@type":"Question","name":"What does the AI actually do?","acceptedAnswer":{"@type":"Answer","text":"It drafts. It flags exceptions and writes the brief. A planner reviews and approves every line."}}]}</script>
+<style>
+:root{--bg:#060A12;--bg2:#0A101C;--card:#0D1524;--line:rgba(141,176,255,.14);--line2:rgba(141,176,255,.28);
+--ink:#F4F6F3;--mute:#A6AFB4;--dim:#6C7684;--blue:#4C7DFF;--blue2:#8DB0FF;--teal:#2FD3A0;--amber:#F5B544;--red:#F04A3A}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.disp{font-family:Archivo,Inter,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.92}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+/* grid paper background */
+.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,10,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em}
+.brand svg{width:26px;height:26px}
+.links{display:none;gap:26px;font-size:14px;color:var(--mute)}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on{box-shadow:inset 0 -2px 0 var(--blue)}
+.burger{background:none;border:1px solid var(--line2);color:var(--ink);padding:8px 10px;font:inherit;font-size:12px}
+.mnav{display:none;border-top:1px solid var(--line);padding:10px 22px 18px}
+.mnav a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.mnav.open{display:block}
+.brand span{white-space:nowrap}nav.top .btn.sm{white-space:nowrap}@media(max-width:500px){.brand span{font-size:14px}nav.top .btn.sm{padding:9px 12px}nav.top .btn.sm .ar{display:none}.burger{padding:8px}}
+@media(min-width:900px){.links{display:flex}.burger{display:none}}
+/* buttons: square, slide-fill */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 22px;border:1px solid var(--blue);color:var(--ink);font-weight:600;font-size:15px;overflow:hidden;isolation:isolate;transition:color .3s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(1);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover::before{transform:scaleX(0);transform-origin:right}
+.btn .ar{font-family:"JetBrains Mono";transition:transform .3s}.btn:hover .ar{transform:translateX(4px)}
+.btn.sm{padding:10px 16px;font-size:13px}
+.btn.ghost{border-color:var(--line2)}.btn.ghost::before{transform:scaleX(0);transform-origin:right}.btn.ghost:hover::before{transform:scaleX(1);transform-origin:left}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 64px);display:flex;align-items:flex-end;border-bottom:1px solid var(--line);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,transparent 0,rgba(6,10,18,.55) 55%,var(--bg) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:64px;width:100%}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--blue2);margin-bottom:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(47,211,160,.15);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(47,211,160,0)}}
+.hero h1{font-size:clamp(44px,9.2vw,128px);max-width:12ch}
+.hero h1 .ln{display:block;overflow:hidden}.hero h1 .ln>span{display:block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+.hero h1 em{font-style:normal;color:var(--blue2)}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.hero p.lede{max-width:58ch;color:var(--mute);font-size:clamp(17px,1.6vw,20px);margin:28px 0 34px}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .meta{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.hero .meta div{padding:16px 14px 0 0;color:var(--mute);font-size:13px}
+.hero .meta b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+@media(min-width:900px){.hero .meta{grid-template-columns:repeat(4,1fr)}}
+/* sections */
+section.s{padding:110px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.sh{display:grid;gap:18px;margin-bottom:56px}
+.sh .mono{color:var(--blue2)}
+.sh h2{font-size:clamp(34px,5.4vw,72px);max-width:16ch}
+.sh p{color:var(--mute);max-width:60ch;font-size:18px}
+@media(min-width:900px){.sh{grid-template-columns:220px 1fr}.sh .mono{padding-top:10px}.sh p{grid-column:2}}
+/* proof strip / marquee */
+.strip{border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.track span{padding:20px 34px;border-right:1px solid var(--line);white-space:nowrap;color:var(--mute);font-size:14px}
+.track b{color:var(--ink);font-weight:600}
+@keyframes marq{to{transform:translateX(-50%)}}
+.proof{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.proof>div{padding:28px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof .n{font-family:Archivo;font-weight:900;font-size:clamp(34px,4.6vw,56px);line-height:1}
+.proof .l{color:var(--mute);font-size:14px;margin-top:10px}
+@media(min-width:900px){.proof{grid-template-columns:repeat(4,1fr)}}
+/* ladder */
+.ladder{display:grid;gap:0;border-top:1px solid var(--line)}
+.rung{display:grid;grid-template-columns:56px 1fr;gap:6px 18px;padding:28px 0;border-bottom:1px solid var(--line);position:relative;transition:background .3s}
+.rung:hover{background:rgba(76,125,255,.05)}
+.rung .i{font-family:"JetBrains Mono";color:var(--dim);font-size:13px;padding-top:6px}
+.rung h3{font-size:22px;font-weight:700}
+.rung p{color:var(--mute);grid-column:2;max-width:62ch}
+.rung .px{grid-column:2;font-family:"JetBrains Mono";font-size:13px;color:var(--blue2)}
+.rung.hot{background:linear-gradient(90deg,rgba(76,125,255,.12),transparent 70%)}
+.rung.hot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.tag{display:inline-block;margin-left:10px;padding:3px 8px;border:1px solid var(--teal);color:var(--teal);font:600 10px "JetBrains Mono";letter-spacing:.12em;vertical-align:middle}
+@media(min-width:900px){.rung{grid-template-columns:90px 1.1fr 1.4fr 200px;align-items:baseline}.rung p,.rung .px{grid-column:auto}.rung .px{text-align:right}}
+/* cards */
+.cards{display:grid;gap:18px}
+@media(min-width:900px){.cards.two{grid-template-columns:1fr 1fr}.cards.three{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);padding:30px;transition:border-color .3s,transform .4s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card .mono{color:var(--blue2)}
+.card h3{font-size:24px;font-weight:700;margin:14px 0 10px;line-height:1.2}
+.card p{color:var(--mute)}
+.card .foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.card .foot a{color:var(--blue2)}
+.exh{font-family:Archivo;font-weight:900;font-size:88px;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--line2);position:absolute;right:22px;top:22px}
+/* chart in exhibit */
+.spark{margin-top:20px;height:90px;width:100%}
+.spark path{fill:none;stroke-width:2}
+.draw path{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.8s ease}
+.draw.in path{stroke-dashoffset:0}
+/* stories placeholder */
+.story{border:1px dashed var(--amber);background:repeating-linear-gradient(135deg,rgba(245,181,68,.04) 0 12px,transparent 12px 24px),var(--card)}
+.story .ph{color:var(--amber)}
+.story blockquote{font-size:22px;line-height:1.4;margin:18px 0;color:var(--ink);opacity:.75;font-style:italic}
+.story ul{list-style:none;color:var(--mute);font-size:15px}
+.story li{padding:7px 0;border-top:1px solid var(--line)}
+.story li b{color:var(--ink);font-weight:600}
+.flag{display:inline-flex;gap:8px;align-items:center;padding:5px 10px;border:1px solid var(--line2);font:500 12px "JetBrains Mono";letter-spacing:.1em}
+/* split block */
+.split{display:grid;gap:40px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;align-items:center}}
+.list{list-style:none;border-top:1px solid var(--line)}
+.list li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;color:var(--mute)}
+.list li b{color:var(--ink);font-weight:600}
+.list li .k{font-family:"JetBrains Mono";color:var(--blue2);font-size:13px;padding-top:3px}
+/* steps / timeline */
+.steps{display:grid;gap:0;border-left:1px solid var(--line2);margin-left:6px}
+.step{position:relative;padding:0 0 38px 30px}
+.step::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;background:var(--bg);border:2px solid var(--blue)}
+.step.in::before{background:var(--blue);transition:background .4s .3s}
+.step .mono{color:var(--blue2)}.step h3{font-size:21px;margin:6px 0}.step p{color:var(--mute);max-width:60ch}
+/* method pipeline */
+.pipe{display:grid;gap:10px;counter-reset:p}
+.pipe div{background:var(--card);border:1px solid var(--line);padding:22px;position:relative}
+.pipe div .mono{color:var(--dim)}.pipe div h4{font-size:18px;margin:8px 0 6px}.pipe div p{color:var(--mute);font-size:14px}
+@media(min-width:900px){.pipe{grid-template-columns:repeat(5,1fr)}.pipe div:not(:last-child)::after{content:"\2192";position:absolute;right:-12px;top:22px;color:var(--blue2);font-family:"JetBrains Mono";z-index:2}}
+.pipe div.v{border-color:var(--blue)}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{padding:16px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font:500 12px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tbl td:last-child{font-family:"JetBrains Mono";color:var(--blue2);white-space:nowrap}
+@media(max-width:600px){.tbl td,.tbl th{padding:12px 6px;font-size:14px}.tbl td:last-child{white-space:normal}}
+.edit{background:rgba(245,181,68,.12);color:var(--amber);padding:1px 6px;font-family:"JetBrains Mono";font-size:.92em}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::after{content:"+";font-family:"JetBrains Mono";color:var(--blue2)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute);margin-top:12px;max-width:70ch}
+/* curriculum */
+.cur{display:grid;gap:0;border-top:1px solid var(--line)}
+.mod{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.mod .mono{color:var(--blue2);padding-top:4px}.mod h4{font-size:18px}.mod p{color:var(--mute);font-size:15px}
+.mod.cap{background:linear-gradient(90deg,rgba(47,211,160,.1),transparent)}.mod.cap .mono{color:var(--teal)}
+/* cta */
+.cta{padding:130px 0;text-align:left}
+.cta h2{font-size:clamp(40px,7vw,96px);max-width:14ch;margin-bottom:28px}
+.cta p{color:var(--mute);max-width:56ch;margin-bottom:32px;font-size:18px}
+footer{padding:40px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.static .rv{opacity:1;transform:none;transition:none}
+.static .track,.static .hero h1 .ln>span{animation:none}
+.static .draw path{stroke-dashoffset:0}
+.static .hero{min-height:860px!important}@media(max-width:600px){.static .hero{min-height:760px!important}}
+.static nav.top{position:relative}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.track,.hero h1 .ln>span{animation:none}.draw path{stroke-dashoffset:0}}
+.note{font-size:13px;color:var(--dim);margin-top:16px}
+
+.brand img{width:26px;height:26px;display:block}
+.idx{display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:900px){.idx{grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line)}}
+.idx>div{padding:26px 22px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.idx>div{border-right:1px solid var(--line)}}
+.idx h3{font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
+.idx a{display:block;padding:7px 0;color:var(--mute);border-bottom:1px solid var(--line);font-size:15px}
+.idx a:hover{color:var(--ink)}.idx a .ar{float:right;font-family:"JetBrains Mono";color:var(--dim)}
+footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--ink)}
+</style></head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/brand/supplymind-mark.svg" alt="" width="26" height="26"><span>Vinayak Bhadani</span></a>
+<div class="links"><a href="/" class="">Home</a><a href="/consulting/" class="on">Consulting</a><a href="/career/" class="">Career Lab</a><a href="/#work" class="">Work</a><a href="/insights.html" class="">Insights</a><a href="/ask/" class="">Ask</a></div><div style="display:flex;gap:10px;align-items:center"><a class="btn sm" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a call <span class="ar">&rarr;</span></a><button class="burger" aria-label="Menu">MENU</button></div></div>
+<div class="mnav"><a href="/">Home</a><a href="/consulting/">Consulting</a><a href="/career/">Career Lab</a><a href="/#work">Work</a><a href="/insights.html">Insights</a><a href="/ask/">Ask</a></div></nav>
+<header class="hero" style="min-height:82svh"><canvas aria-hidden="true"></canvas><div class="wrap">
+<div class="kicker mono"><span class="dot"></span>Consulting &middot; AI Forecast Audit</div>
+<h1 class="disp"><span class="ln"><span>A second</span></span><span class="ln"><span>opinion on</span></span><span class="ln"><span><em>your forecast.</em></span></span></h1>
+<p class="lede">For GCC distributors in FMCG, fragrance and healthcare. I test whether your forecast, or the AI tool you were sold, beats a simple baseline. Then I tell you in writing what to trust.</p>
+<div class="row"><a class="btn" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a call <span class="ar">&rarr;</span></a><a class="btn ghost" href="#method">See the method</a></div></div></header>
+
+<section class="s"><div class="wrap"><div class="sh rv"><span class="mono">01 / The problem</span><h2 class="disp">Nobody checks the forecast.</h2><p>Teams buy planning software, add AI, and never test whether the new numbers beat last year's sales copied forward. Errors show up later as stock outs and dead stock.</p></div>
+<div class="cards three"><div class="card rv"><span class="mono">Symptom</span><h3>Accuracy is a feeling</h3><p>There is no agreed error metric, so every review becomes a debate.</p></div><div class="card rv"><span class="mono">Symptom</span><h3>The vendor scores itself</h3><p>The tool that makes the forecast also reports how good it is.</p></div><div class="card rv"><span class="mono">Symptom</span><h3>Overrides add noise</h3><p>Manual changes are never measured, so nobody knows if they help.</p></div></div></div></section>
+
+<section class="s alt" id="method"><div class="wrap"><div class="sh rv"><span class="mono">02 / The method</span><h2 class="disp">Five steps. One verdict.</h2><p>Simple, repeatable, and explained in plain language. You can rerun every step yourself with the code I hand over.</p></div>
+<div class="pipe">
+<div class="rv"><span class="mono">Step 1</span><h4>Clean history</h4><p>Fix gaps, stock outs and one-off events so demand is not confused with supply.</p></div>
+<div class="rv"><span class="mono">Step 2</span><h4>Baselines</h4><p>Naive and seasonal naive forecasts. The bar any method must clear.</p></div>
+<div class="rv"><span class="mono">Step 3</span><h4>Walk-forward</h4><p>Re-forecast month by month as if live. No peeking at the future.</p></div>
+<div class="rv"><span class="mono">Step 4</span><h4>Score</h4><p>WAPE for size of error, bias for direction, FVA for value added by each step.</p></div>
+<div class="v rv"><span class="mono" style="color:var(--teal)">Step 5</span><h4>Verdict</h4><p>Keep, fix or replace, per category, with the evidence on one page.</p></div>
+</div></div></section>
+
+<section class="s"><div class="wrap split"><div class="rv"><span class="mono" style="color:var(--blue2)">03 / Deliverables</span><h2 class="disp" style="font-size:clamp(34px,5vw,64px);margin-top:18px">What you get.</h2></div>
+<ul class="list rv"><li><span class="k">01</span><span><b>Verdict memo.</b> Two pages, plain language, per category.</span></li><li><span class="k">02</span><span><b>Error scorecard.</b> WAPE, bias and FVA against both baselines.</span></li><li><span class="k">03</span><span><b>Override review.</b> Which manual changes helped and which hurt.</span></li><li><span class="k">04</span><span><b>Code and data pack.</b> Notebook and scripts, yours to keep and rerun.</span></li><li><span class="k">05</span><span><b>Readout call.</b> 60 minutes with your planning lead.</span></li></ul></div></section>
+
+<section class="s alt"><div class="wrap split"><div class="rv"><span class="mono" style="color:var(--blue2)">04 / Timeline</span><h2 class="disp" style="font-size:clamp(34px,5vw,64px);margin:18px 0">About three weeks.</h2><p style="color:var(--mute);max-width:46ch">Indicative. Depends on how quickly history can be shared.</p></div>
+<div class="steps"><div class="step"><span class="mono">Week 0</span><h3>Scoping call</h3><p>Pick categories, agree data fields, sign NDA.</p></div><div class="step"><span class="mono">Week 1</span><h3>Data and cleaning</h3><p>Receive history and forecasts. Flag gaps.</p></div><div class="step"><span class="mono">Week 2</span><h3>Testing</h3><p>Baselines, walk-forward runs, scoring.</p></div><div class="step"><span class="mono">Week 3</span><h3>Verdict and handover</h3><p>Memo, scorecard, code pack and readout call.</p></div></div></div></section>
+
+<section class="s"><div class="wrap"><div class="sh rv"><span class="mono">05 / Pricing</span><h2 class="disp">Fixed scope. Quoted up front.</h2><p>Price depends on SKUs and categories. Scoped on a free 20 minute call and agreed in writing before any work starts.</p></div>
+<table class="tbl rv"><tr><th>Engagement</th><th>Scope</th><th>Price</th></tr>
+<tr><td><b>Forecast Health Check</b></td><td style="color:var(--mute)">One category, 60 minute review, three findings</td><td>Price on request</td></tr>
+<tr><td><b>AI Forecast Audit</b></td><td style="color:var(--mute)">Agreed categories, full method, code pack</td><td>Price on request</td></tr>
+<tr><td><b>Daily Planning Brief build</b></td><td style="color:var(--mute)">AI assisted exception brief, human approval step</td><td>Price on request</td></tr>
+<tr><td><b>Validation retainer</b></td><td style="color:var(--mute)">Monthly rerun of the tests, drift alert</td><td>Price on request</td></tr></table></div></section>
+
+<section class="s alt"><div class="wrap"><div class="sh rv"><span class="mono">06 / Fit</span><h2 class="disp">Who it is for. Why independent.</h2></div>
+<div class="cards two"><div class="card rv"><span class="mono">Good fit</span><h3>GCC distributors with real history</h3><p>FMCG, fragrance and healthcare distributors with 24+ months of sales and a forecast in Excel, ERP or a planning tool. Teams about to buy, or just bought, AI forecasting.</p></div>
+<div class="card rv"><span class="mono">Why independent</span><h3>No software to sell</h3><p>I do not resell any tool, so the verdict has no motive. The code is handed over. A human approves every AI output before anyone acts on it.</p></div></div></div></section>
+
+<section class="s"><div class="wrap"><div class="sh rv"><span class="mono">07 / FAQ</span><h2 class="disp">Questions.</h2></div><div class="rv">
+<details><summary>Do you need access to our systems?</summary><p>No. An export of sales history and past forecasts is enough. Data stays under NDA.</p></details>
+<details><summary>You work full time at Johnson &amp; Johnson. How does this fit?</summary><p>Engagements are scoped around my full-time role and never involve my employer's data, clients or competitors.</p></details>
+<details><summary>What if our history is too short?</summary><p>I will tell you on the scoping call. Without enough history the test is not honest, so I would not sell it.</p></details>
+<details><summary>Is SupplyMind a software product we must buy?</summary><p>No. SupplyMind is the name of my method and tooling. You keep the code; there is no licence.</p></details>
+<details><summary>What does the AI actually do?</summary><p>It drafts. It flags exceptions and writes the brief. A planner reviews and approves every line.</p></details></div></div></section>
+<section class="cta grid-bg"><div class="wrap rv"><span class="mono" style="color:var(--blue2)">Next step</span><h2 class="disp" style="margin-top:18px">Start with one category.</h2><p>Book a 30 minute call. Bring a rough SKU count and how many months of history you have.</p>
+<a class="btn" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a 30 minute call <span class="ar">&rarr;</span></a></div></section>
+<footer><div class="wrap"><span>&copy; 2026 Vinayak Bhadani &middot; Dubai, UAE &middot; vinayakbhadani.com</span>
+<span class="fl"><a href="/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf">Resume (PDF)</a><a href="mailto:vinayakbhadani@zohomail.in">Email</a><a href="https://www.linkedin.com/in/vinayakbhadani/">LinkedIn</a><a href="https://github.com/Vinayak682">GitHub</a><a href="/privacy.html">Privacy</a></span>
+<span class="mono">SupplyMind is the product name. The work is mine.</span></div></footer>
+<script>
+(()=>{const st=/static=1/.test(location.search);if(st){document.documentElement.classList.add('static');addEventListener('load',()=>document.title='H'+document.documentElement.scrollHeight)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.draw,.step').forEach(el=>st?el.classList.add('in'):io.observe(el));
+const b=document.querySelector('.burger'),m=document.querySelector('.mnav');b&&b.addEventListener('click',()=>m.classList.toggle('open'));
+// count-up
+document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,suf=el.dataset.suf||'';if(st){el.textContent=t+suf;return}
+const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();let s=null;const f=ts=>{s=s||ts;const p=Math.min((ts-s)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+suf;p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});o.observe(el)});
+// hero canvas: demand signal network. Nodes = GCC hubs, flowing forecast lines.
+const c=document.querySelector('.hero canvas');if(!c)return;const x=c.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio,2),t0=performance.now();
+const hubs=[[.62,.38],[.70,.30],[.76,.44],[.83,.36],[.68,.55],[.88,.52],[.57,.26],[.80,.62]];
+function rs(){W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr}rs();addEventListener('resize',rs);
+function frame(now){const t=(now-t0)/1000;x.clearRect(0,0,W,H);
+ x.strokeStyle='rgba(141,176,255,.07)';x.lineWidth=1;const g=64*dpr;for(let i=0;i<W;i+=g){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=g){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+ // forecast bands
+ for(let k=0;k<3;k++){x.beginPath();for(let i=0;i<=120;i++){const px=i/120*W,ph=i/120;const y=H*(.72-k*.06)+Math.sin(ph*9+t*.6+k)*H*.03+Math.sin(ph*23+t*.9)*H*.012*(k+1);i?x.lineTo(px,y):x.moveTo(px,y)}
+ x.strokeStyle=k==0?'rgba(76,125,255,.55)':k==1?'rgba(141,176,255,.22)':'rgba(47,211,160,.25)';x.lineWidth=(k==0?2:1)*dpr;x.stroke()}
+ const P=hubs.map(([a,b])=>[a*W,b*H]);x.lineWidth=dpr;
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d>W*.17)continue;x.strokeStyle='rgba(141,176,255,.18)';x.beginPath();x.moveTo(...P[i]);x.lineTo(...P[j]);x.stroke();
+  const f=(t*.25+i*.13+j*.07)%1;x.fillStyle='rgba(141,176,255,.9)';x.fillRect(P[i][0]+(P[j][0]-P[i][0])*f-1.5*dpr,P[i][1]+(P[j][1]-P[i][1])*f-1.5*dpr,3*dpr,3*dpr)}
+ P.forEach((p,i)=>{x.strokeStyle=i==0?'#2FD3A0':'#4C7DFF';x.lineWidth=1.5*dpr;x.strokeRect(p[0]-4*dpr,p[1]-4*dpr,8*dpr,8*dpr)});
+ if(!st)requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+</script></body></html>

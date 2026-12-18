@@ -17,7 +17,9 @@ TODAY = datetime.date.today().isoformat()
 DEFAULT = (0.6, "monthly")
 RULES = {
     # Hubs and tools — the organic-traffic engine
-    "hire.html": (0.9, "weekly"),
+    # hire.html now redirects to consulting/ (excluded below)
+    "consulting/index.html": (0.9, "weekly"),
+    "career/index.html": (0.8, "monthly"),
     # AI engineering pillar — hub for the walk-forward / backtesting cluster
     "alphaos-agentic-trading-platform.html": (0.9, "weekly"),
     "walk-forward-validation-trading-strategies.html": (0.8, "monthly"),
@@ -71,10 +73,10 @@ RULES = {
 # Hand-written sub-sites that live in a folder. Their index.html is listed by the
 # folder URL ("careers/"), never as ".../index.html", so it isn't a duplicate.
 # Noindex pages inside them (e.g. careers/samples/*.html) are skipped like any other.
-SUBDIRS = ["careers", "academy", "bizops-crash-course", "bizops-crash-course/arena", "bizops-crash-course/project"]
+SUBDIRS = ["consulting", "career", "careers", "academy", "bizops-crash-course", "bizops-crash-course/arena", "bizops-crash-course/project"]
 
 # Pages that exist but should never be indexed.
-EXCLUDE = {"index.html", "404.html"}
+EXCLUDE = {"index.html", "404.html", "hire.html"}  # hire.html redirects to consulting/
 
 NOINDEX_RE = re.compile(r'<meta\s+name="robots"[^>]*noindex', re.I)
 
