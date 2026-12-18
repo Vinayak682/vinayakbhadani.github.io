@@ -29,6 +29,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://vinayakbhadani.com/#website","url":"https://vinayakbhadani.com/","name":"Vinayak Bhadani, SupplyMind","description":"Independent forecast validation, demand planning and AI planning systems by Vinayak Bhadani, Dubai.","inLanguage":"en-GB","publisher":{"@id":"https://vinayakbhadani.com/#person"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://vinayakbhadani.com/#profilepage","url":"https://vinayakbhadani.com/","name":"Vinayak Bhadani | Independent forecast validation, GCC","isPartOf":{"@id":"https://vinayakbhadani.com/#website"},"about":{"@id":"https://vinayakbhadani.com/#person"},"inLanguage":"en-GB"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I know if my AI demand forecast is actually working?","acceptedAnswer":{"@type":"Answer","text":"Test it out-of-sample against a seasonal naive baseline. Vendor accuracy figures are usually produced in-sample, on data the model has already seen, and are rarely compared to a baseline at all. A model can post a strong in-sample score and still fail to beat a simple seasonal naive forecast on data it has not seen. Walk-forward validation, where the model forecasts only from what it could have known at each point in time, is the way to tell the two apart."}},{"@type":"Question","name":"What does Vinayak do?","acceptedAnswer":{"@type":"Answer","text":"Vinayak Bhadani is a demand planning operator in Dubai who runs independent validation of AI and statistical forecasting systems. He tests whether a forecast beats its baseline out-of-sample and publishes the method, including results that are negative. He takes forecast audits, validation retainers and planning-system builds across the GCC, alongside his role as Regional Demand Planner at Johnson & Johnson (GCC)."}},{"@type":"Question","name":"What makes Vinayak's validation work credible?","acceptedAnswer":{"@type":"Answer","text":"He published a negative result on his own system. AlphaOS, his agentic trading platform, moved from +0.27 Sharpe in-sample to -0.10 out-of-sample, replicated on crypto at +0.09 to -0.21. The roughly 50% drawdown reduction was the one result that held across every variant, so that is what he reported as real. As an operator he also has documented outcomes at ANDS Dubai: 20% fewer freight errors and 25% better on-time delivery. Planning 100,000+ units per month describes the scope of that role, not a performance outcome."}},{"@type":"Question","name":"What types of companies has Vinayak worked in?","acceptedAnswer":{"@type":"Answer","text":"Orthopaedic implants (medical devices) at Johnson & Johnson across the GCC, fragrance retail at Emirates Pride Perfumes, distribution and consumer goods at ANDS Dubai, and automotive spare parts at Global Automobiles India."}},{"@type":"Question","name":"What formal qualifications back up Vinayak's supply chain expertise?","acceptedAnswer":{"@type":"Answer","text":"Vinayak completed the SP Jain MBA in Global Logistics and Supply Chain Management programme in October 2023 and the award was conferred on June 29, 2025. He also holds an engineering degree, CISCP and CISCM credentials from IPSCMI USA, and CPIM (APICS/ASCM) is in progress, expected May 2027."}},{"@type":"Question","name":"How quickly can Vinayak ramp up with our tools and systems?","acceptedAnswer":{"@type":"Answer","text":"Vinayak has hands-on experience with SAP, Odoo, ERP workflows, SQL and browser-based AI supply chain tools, plus prior responsibility for replenishment and stock visibility across 28 UAE retail stores, and now plans implant demand and allocation for more than 500 hospitals across the GCC."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","@id":"https://vinayakbhadani.com/#three-layer-operating-system-film","name":"The Three-Layer Supply Chain Operating System","description":"Vinayak Bhadani walks through the three-layer operating system he uses to turn market uncertainty into movement: physical logistics, digital forecasting and executive governance. The film was recorded in August 2026 during his Emirates Pride Perfumes role and covers the multi-echelon retail scope he planned there, the ANDS China to MENA freight results and the four-week S&OP cadence behind them.","thumbnailUrl":"https://vinayakbhadani.com/three-layer-operating-system-poster.jpg","uploadDate":"2026-08-30","duration":"PT2M25S","contentUrl":"https://vinayakbhadani.com/three-layer-supply-chain-operating-system.mp4","url":"https://vinayakbhadani.com/#vid-section","inLanguage":"en","author":{"@id":"https://vinayakbhadani.com/#person"},"hasPart":{"@type":"VideoObject","name":"The GCC Supply Chain Operating System (vertical cut)","description":"A vertical cut served to phones, recorded during his Emirates Pride Perfumes role: the same operating system in four pillars, covering the retail scale he planned at Emirates Pride, four-week S&OP governance, ABC-XYZ inventory science and measurable scale at ANDS.","thumbnailUrl":"https://vinayakbhadani.com/gcc-operating-system-vertical-poster.jpg","uploadDate":"2026-08-30","duration":"PT1M25S","contentUrl":"https://vinayakbhadani.com/gcc-supply-chain-operating-system-vertical.mp4"}}</script>
 <style>
 :root{--bg:#060A12;--bg2:#0A101C;--card:#0D1524;--line:rgba(141,176,255,.14);--line2:rgba(141,176,255,.28);
 --ink:#F4F6F3;--mute:#A6AFB4;--dim:#6C7684;--blue:#4C7DFF;--blue2:#8DB0FF;--teal:#2FD3A0;--amber:#F5B544;--red:#F04A3A}
@@ -198,6 +199,233 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 .idx a{display:block;padding:7px 0;color:var(--mute);border-bottom:1px solid var(--line);font-size:15px}
 .idx a:hover{color:var(--ink)}.idx a .ar{float:right;font-family:"JetBrains Mono";color:var(--dim)}
 footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--ink)}
+/* ===== Video features restored from the legacy homepage, restyled to the cobalt system ===== */
+/* --- portfolio film --- */
+#vid-section{position:relative}
+#vid-section .sh p strong{color:var(--ink)}
+.vid-context-panel{display:grid;gap:18px;margin:0 0 28px}
+@media(min-width:900px){.vid-context-panel{grid-template-columns:1fr 1.4fr}}
+.vid-context-note,.vid-current-proof{border:1px solid var(--line);background:var(--card);padding:22px}
+.vid-current-proof{border-left:3px solid var(--blue)}
+.vid-context-kicker{display:block;margin:0 0 10px;color:var(--amber);font:500 11px/1.2 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.vid-context-note p,.vid-current-proof p{color:var(--mute);font-size:15px;line-height:1.6}
+.vid-context-note strong,.vid-current-proof strong{color:var(--ink)}
+.vid-evidence-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vid-evidence-legend span{padding:4px 8px;border:1px solid var(--line2);color:var(--blue2);font:500 10px/1.2 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.vid-player-wrap{position:relative;overflow:hidden;background:#000;border:1px solid var(--line2);aspect-ratio:16/9;margin:0 auto 28px;max-width:100%;box-shadow:0 40px 100px -40px rgba(40,90,255,.45)}
+.vid-player-wrap video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vid-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(6,10,18,.35) 0%,rgba(6,10,18,.05) 40%,rgba(6,10,18,.75) 100%);transition:opacity .35s ease;z-index:2}
+.vid-overlay.vid-hidden{opacity:0;pointer-events:none}
+.vid-top-bar{position:absolute;top:16px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:3;pointer-events:none}
+.vid-badge,.vid-dur{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(6,10,18,.72);border:1px solid var(--line2);padding:7px 11px;display:inline-flex;align-items:center;gap:8px}
+.vid-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(47,211,160,.18)}
+.vid-bottom-bar{position:absolute;bottom:18px;left:18px;right:18px;z-index:3;pointer-events:none}
+.vid-title{font:900 clamp(18px,2.4vw,28px)/1.05 Archivo,Inter,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.9);margin-bottom:6px}
+.vid-subtitle{font-size:13px;color:rgba(244,246,243,.72)}
+#vidWrap .vid-deck{position:absolute;inset:0;display:flex;z-index:2;opacity:0;transition:opacity .34s ease}
+#vidWrap:hover .vid-deck,#vidWrap.vid-previewing .vid-deck,#vidWrap .vid-deck:focus-within{opacity:1}
+#vidWrap.vid-committed .vid-deck{opacity:0;pointer-events:none}
+#vidWrap .vid-zone{flex:1;min-width:0;position:relative;cursor:pointer;border:none;border-right:1px solid rgba(141,176,255,.22);background:transparent;padding:0;font:inherit;color:inherit;transition:background .25s ease}
+#vidWrap .vid-zone:last-child{border-right:none}
+#vidWrap .vid-zone:hover,#vidWrap .vid-zone:focus-visible{background:rgba(76,125,255,.24)}
+#vidWrap .vid-zone:focus-visible{outline:2px solid var(--blue2);outline-offset:-4px}
+#vidWrap .vz-num{position:absolute;left:0;right:0;top:58px;text-align:center;font:500 11px/1 "JetBrains Mono",monospace;color:var(--blue2);opacity:.7}
+#vidWrap .vz-lab{position:absolute;left:0;right:0;bottom:80px;padding:0 9px;text-align:center;font:600 12px/1.34 Inter,sans-serif;color:#fff;opacity:.5;text-shadow:0 2px 10px rgba(0,0,0,.9);transition:opacity .25s}
+#vidWrap .vid-zone:hover .vz-lab,#vidWrap .vid-zone:focus-visible .vz-lab,#vidWrap .vid-zone:hover .vz-num{opacity:1}
+#vidWrap .vid-soundhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;padding:9px 14px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(6,10,18,.8);border:1px solid var(--line2);opacity:0;transition:opacity .28s}
+#vidWrap.vid-previewing .vid-soundhint{opacity:1}
+#vidWrap.vid-committed .vid-soundhint,#vidWrap.vid-sound-unlocked .vid-soundhint{opacity:0}
+.vid-exit{position:absolute;top:16px;right:16px;z-index:6;cursor:pointer;padding:8px 13px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:rgba(6,10,18,.8);border:1px solid var(--line2)}
+.vid-exit:hover{background:var(--blue)}
+.vid-exit[hidden]{display:none}
+@media (hover:none),(pointer:coarse){
+ #vidWrap .vid-soundhint{display:none}
+ #vidWrap .vid-deck{opacity:1;display:grid;grid-template-columns:1fr 1fr;background:rgba(6,10,18,.55)}
+ #vidWrap .vid-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border-bottom:1px solid rgba(141,176,255,.18)}
+ #vidWrap .vid-zone:nth-child(2n){border-right:none}
+ #vidWrap .vid-zone:nth-last-child(-n+2){border-bottom:none}
+ #vidWrap .vid-zone:last-child:nth-child(odd){grid-column:1/-1;border-right:none}
+ #vidWrap .vz-num,#vidWrap .vz-lab{position:static;opacity:.95;padding:0}
+ #vidWrap .vz-lab{font-size:11px;line-height:1.25}
+ #vidWrap.vid-committed .vid-deck{opacity:0;pointer-events:none}
+ #vidWrap .vid-top-bar,#vidWrap .vid-bottom-bar{display:none}
+}
+.vid-interactive-suite{display:grid;gap:18px;margin-top:8px}
+.vid-interactive-suite[hidden]{display:none}
+@media(min-width:900px){.vid-interactive-suite{grid-template-columns:1fr 1.7fr}}
+.vid-chapters,.vid-transcript{background:var(--card);border:1px solid var(--line);padding:22px;min-width:0}
+.vid-suite-title{font:500 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin:0 0 16px}
+.chapters-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.chapter-btn{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--mute);text-align:left;padding:12px 10px;cursor:pointer;display:flex;gap:14px;align-items:center;font:inherit;font-size:15px;width:100%;transition:background .25s,color .25s}
+.chapter-btn:hover{background:rgba(76,125,255,.06);color:var(--ink)}
+.chapter-btn.active{background:linear-gradient(90deg,rgba(76,125,255,.16),transparent 80%);color:var(--ink);box-shadow:inset 3px 0 0 var(--blue)}
+.ch-time{font:500 12px "JetBrains Mono",monospace;color:var(--blue2);min-width:36px}
+.vid-transcript-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.vid-transcript-header .vid-suite-title{margin-bottom:12px}
+.transcript-tip{font-size:12px;color:var(--dim)}
+.transcript-body{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:8px;scroll-behavior:smooth}
+.transcript-line{font:inherit;font-size:15px;color:var(--mute);line-height:1.55;cursor:pointer;width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;transition:background .25s,color .25s}
+.transcript-line:hover{background:rgba(141,176,255,.06);color:var(--ink)}
+.transcript-line.active{background:rgba(76,125,255,.12);color:var(--ink);box-shadow:inset 3px 0 0 var(--blue2)}
+.transcript-line em{font-style:normal;color:var(--amber);font-family:"JetBrains Mono",monospace;font-size:12px}
+.transcript-body::-webkit-scrollbar{width:6px}.transcript-body::-webkit-scrollbar-thumb{background:var(--line2)}
+@media(max-width:899px){.chapters-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,72vw);overflow-x:auto;scroll-snap-type:x mandatory;border-top:0;gap:8px}.chapter-btn{scroll-snap-align:start;border:1px solid var(--line)}}
+/* hero film button */
+.btn.film-btn .pl{font-size:11px;color:var(--teal)}
+/* film modal */
+.vid-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,18,.94);align-items:center;justify-content:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px}
+.vid-modal.vid-modal-open{display:flex}
+.vid-modal-inner{position:relative;width:min(92vw,1080px);border:1px solid var(--line2);background:var(--bg);padding:14px}
+.vid-modal video{width:100%;max-height:78vh;display:block;background:#000;object-fit:contain}
+.vid-modal-context{margin:0 44px 12px 0;color:var(--mute);font-size:14px;line-height:1.5}
+.vid-modal-context strong{color:var(--ink)}
+.vid-modal-close{position:absolute;top:10px;right:10px;z-index:3;background:var(--card);border:1px solid var(--line2);cursor:pointer;color:var(--ink);font-size:22px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;line-height:1}
+.vid-modal-close:hover{background:var(--blue)}
+/* --- cinematic bands --- */
+.plt-section{position:relative;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:68vh;min-height:68svh;border-bottom:1px solid var(--line);background:#05080f;--b:.52;--con:1.08;--sat:1.15;--mid:.17;--scrim:.5;--dur:34s;--mo:plt-drift}
+.plt-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(calc(.30 + var(--b) * .85)) contrast(var(--con)) saturate(calc(var(--sat) * 1.1));animation:var(--mo) var(--dur) ease-in-out infinite alternate;will-change:transform}
+.plt-section::before{content:"";position:absolute;inset:0;background:var(--poster,none) center/cover no-repeat;filter:brightness(.8) contrast(1.06)}
+.plt-lit{--mid:.12;--scrim:.7}
+.plt-lit::before{filter:brightness(.7) contrast(1.12)}
+.plt-lit .plt-video{filter:brightness(calc(.55 + var(--b) * .62)) contrast(calc(var(--con) * 1.08)) saturate(calc(var(--sat) * 1.06))}
+@keyframes plt-drift{from{transform:scale(1.05)}to{transform:scale(1.16) translate3d(-1.8%,-1.2%,0)}}
+@keyframes plt-pan-e{from{transform:scale(1.14) translate3d(3.5%,0,0)}to{transform:scale(1.14) translate3d(-3.5%,0,0)}}
+@keyframes plt-push{from{transform:scale(1.03)}to{transform:scale(1.2)}}
+.plt-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(6,10,18,.92) 0%,rgba(6,10,18,var(--mid)) 26%,rgba(6,10,18,var(--mid)) 74%,rgba(6,10,18,.94) 100%)}
+.plt-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(6,10,18,calc(var(--scrim) * .38)) 18%,rgba(6,10,18,var(--scrim)) 40%,rgba(6,10,18,var(--scrim)) 62%,rgba(6,10,18,calc(var(--scrim) * .38)) 82%,transparent 100%)}
+.hud-corner{position:absolute;width:28px;height:28px;z-index:4;opacity:.7}
+.hud-tl{top:18px;left:18px;border-top:2px solid var(--blue);border-left:2px solid var(--blue)}
+.hud-tr{top:18px;right:18px;border-top:2px solid var(--blue2);border-right:2px solid var(--blue2)}
+.hud-bl{bottom:18px;left:18px;border-bottom:2px solid var(--blue2);border-left:2px solid var(--blue2)}
+.hud-br{bottom:18px;right:18px;border-bottom:2px solid var(--blue);border-right:2px solid var(--blue)}
+.plt-content{position:relative;z-index:3;text-align:center;padding:72px 22px;max-width:min(960px,100%);margin:0 auto}
+.plt-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--teal);color:var(--teal);background:rgba(6,10,18,.6);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;margin-bottom:24px}
+.plt-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.plt-headline{font:900 clamp(38px,6.4vw,84px)/.95 Archivo,Inter,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);margin-bottom:18px;overflow-wrap:break-word;filter:drop-shadow(0 2px 16px rgba(6,10,18,.9))}
+.plt-headline span{color:var(--blue2)}
+.plt-sub{font-size:clamp(16px,1.5vw,19px);color:rgba(244,246,243,.88);max-width:60ch;margin:0 auto;line-height:1.6;text-shadow:0 1px 12px rgba(6,10,18,.92)}
+.plt-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.plt-chip{padding:7px 12px;background:rgba(6,10,18,.62);border:1px solid var(--line2);font:500 11px/1.2 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.plt-cta{margin-top:30px}
+.plt-rail{display:flex;align-items:center;justify-content:center;margin:26px auto 0;max-width:620px}
+.plt-rail span{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.plt-rail i{flex:1;height:1px;margin:0 14px;background:var(--line2);position:relative}
+.plt-rail i::after{content:"";position:absolute;top:-2px;left:0;width:5px;height:5px;background:var(--amber);animation:plt-rail-run 4.5s linear infinite}
+@keyframes plt-rail-run{from{left:0;opacity:0}12%{opacity:1}88%{opacity:1}to{left:100%;opacity:0}}
+@media(max-width:640px){.plt-section{min-height:58svh;--mid:.3;--scrim:.62}.plt-lit{--scrim:.88}.plt-content{padding:56px 20px}.hud-corner{width:20px;height:20px}.plt-chip{white-space:normal}.plt-rail span{font-size:9px}.plt-rail i{margin:0 6px}}
+@media(prefers-reduced-motion:reduce){.plt-video{animation:none;transform:scale(1.06)}.plt-rail i::after{animation:none}}
+.static .plt-video,.static .plt-rail i::after{animation:none}
+.static .plt-section{min-height:620px}
+/* --- case films (planning briefs) --- */
+.bf-sub{margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
+.bf-head{display:grid;gap:14px;margin-bottom:28px}
+.bf-head .mono{color:var(--blue2)}
+.bf-head h3{font-size:clamp(30px,4.2vw,54px)}
+.bf-head p{color:var(--mute);max-width:64ch;font-size:17px}
+.bf-head .bf-count{color:var(--dim)}
+#briefs .ev-index{border-top:1px solid var(--line)}
+#briefs .ev-row{border-bottom:1px solid var(--line);transition:background .3s}
+#briefs .ev-row:hover{background:rgba(76,125,255,.04)}
+#briefs .ev-row.ev-open{background:linear-gradient(90deg,rgba(76,125,255,.1),transparent 70%);box-shadow:inset 3px 0 0 var(--blue)}
+#briefs .ev-head{width:100%;display:grid;grid-template-columns:170px minmax(0,1fr) 26px;gap:22px;align-items:baseline;padding:22px 14px;border:none;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#briefs .ev-head:focus-visible{outline:2px solid var(--blue2);outline-offset:-3px}
+#briefs .ev-slug{font:500 11px/1.7 "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--blue2)}
+#briefs .ev-slug b{display:block;font-weight:500;color:var(--dim)}
+#briefs .ev-claim{display:block;font:700 clamp(17px,1.7vw,21px)/1.3 Inter,sans-serif;color:var(--ink);margin:0 0 8px}
+#briefs .ev-row.ev-open .ev-claim{color:var(--blue2)}
+#briefs .ev-thesis{display:block;color:var(--mute);font-size:15px;line-height:1.6;max-width:66ch}
+#briefs .ev-thesis strong{color:var(--ink);font-weight:600}
+#briefs .ev-chev{justify-self:end;width:26px;height:26px;display:grid;place-items:center;color:var(--dim);transition:transform .34s cubic-bezier(.4,0,.2,1),color .3s}
+#briefs .ev-row.ev-open .ev-chev{transform:rotate(180deg);color:var(--blue2)}
+#briefs .ev-panel{height:0;overflow:hidden;transition:height .42s cubic-bezier(.3,0,.2,1)}
+#briefs .ev-panelin{display:block}
+#briefs .ev-inner{padding:2px 14px 28px;margin-left:192px}
+#briefs .ev-take{list-style:none;margin:0 0 20px;padding:0;max-width:72ch}
+#briefs .ev-take li{position:relative;padding-left:24px;margin-bottom:10px;color:var(--mute);font-size:15px;line-height:1.6}
+#briefs .ev-take li::before{content:"";position:absolute;left:0;top:.7em;width:11px;height:2px;background:var(--blue)}
+#briefs .ev-take strong{color:var(--ink);font-weight:600}
+#briefs .ev-note{margin:0 0 20px;padding:12px 15px;max-width:72ch;border-left:3px solid var(--amber);background:rgba(245,181,68,.08);color:var(--mute);font-size:14px;line-height:1.55}
+#briefs .ev-acts{display:flex;gap:10px;flex-wrap:wrap}
+#briefs .ev-watch,#briefs .ev-open-tool{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+#briefs .ev-watch{background:var(--blue);color:#fff;border:1px solid var(--blue)}
+#briefs .ev-watch:hover{background:transparent}
+#briefs .ev-open-tool{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+#briefs .ev-open-tool:hover{border-color:var(--blue2);background:rgba(76,125,255,.1)}
+#briefs .ev-status{display:inline-flex;margin-top:9px;padding:4px 8px;border:1px solid var(--amber);color:var(--amber);font:500 10px/1.2 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:820px){
+ #briefs .ev-head{grid-template-columns:minmax(0,1fr) 22px;gap:10px;padding:20px 4px}
+ #briefs .ev-slug{grid-column:1/-1}
+ #briefs .ev-slug b{display:inline;margin-left:9px}
+ #briefs .ev-inner{margin-left:0;padding:2px 4px 26px}
+ #briefs .ev-chev{grid-row:2;grid-column:2}
+}
+#bf-theater{position:fixed;inset:0;z-index:9990;display:none;background:rgba(6,10,18,.94);backdrop-filter:blur(18px);padding:32px 24px;overflow-y:auto}
+#bf-theater.bf-open{display:grid;place-items:center}
+#bf-theater .bf-tin{display:grid;grid-template-columns:minmax(0,296px) minmax(0,1fr);gap:42px;max-width:900px;width:100%;align-items:center}
+#bf-theater video{width:100%;aspect-ratio:9/16;display:block;background:#000;border:1px solid var(--line2)}
+#bf-theater .bf-teyebrow{font:500 11px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--blue2);margin-bottom:12px;display:block}
+#bf-theater .bf-ttitle{font:900 clamp(24px,3.3vw,38px)/1.05 Archivo,Inter,sans-serif;text-transform:uppercase;margin-bottom:18px;color:var(--ink)}
+#bf-theater .bf-summary-label{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+#bf-theater .bf-evidence{margin:0 0 20px;padding:12px 15px;border-left:3px solid var(--amber);background:rgba(245,181,68,.08);color:var(--mute);font-size:14px;line-height:1.55}
+#bf-theater .bf-take{list-style:none;margin:0 0 24px;padding:0}
+#bf-theater .bf-take li{position:relative;padding-left:24px;margin-bottom:10px;color:var(--mute);font-size:15px;line-height:1.6}
+#bf-theater .bf-take li::before{content:"";position:absolute;left:0;top:.7em;width:11px;height:2px;background:var(--blue)}
+#bf-theater .bf-take strong{color:var(--ink)}
+#bf-theater .bf-tcta,#dm-theater .dm-tcta{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-weight:600;font-size:15px;color:#fff;background:var(--blue);border:1px solid var(--blue)}
+#bf-theater .bf-tcta:hover,#dm-theater .dm-tcta:hover{background:transparent}
+#bf-theater .bf-tclose,#dm-theater .dm-tclose{position:fixed;top:20px;right:22px;width:44px;height:44px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--ink);cursor:pointer}
+#bf-theater .bf-tclose:hover,#dm-theater .dm-tclose:hover{background:var(--blue)}
+@media(max-width:820px){#bf-theater .bf-tin{grid-template-columns:1fr;gap:22px;max-width:390px}#bf-theater{place-items:start center;padding:64px 20px 30px}#bf-theater video{width:auto;max-width:100%;height:min(52dvh,440px);margin:0 auto;object-fit:contain}}
+/* --- live tool demos --- */
+#demos{margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
+#demos .dm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+#demos .dm-head .mono{color:var(--blue2)}
+#demos .dm-head h3{font-size:clamp(28px,3.8vw,48px);margin:12px 0;max-width:18ch}
+#demos .dm-head p{color:var(--mute);max-width:62ch}
+#demos .dm-nav{display:flex;gap:8px;align-items:center}
+#demos .dm-hint{color:var(--dim);font-size:11px;margin-right:6px}
+#demos .dm-arrow{width:42px;height:42px;display:grid;place-items:center;background:transparent;border:1px solid var(--line2);color:var(--ink);cursor:pointer;font:500 16px "JetBrains Mono",monospace}
+#demos .dm-arrow:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+#demos .dm-arrow:disabled{opacity:.3;cursor:default}
+#demos .dm-railwrap{margin:0 -22px}
+#demos .dm-rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 20px;scrollbar-width:none}
+#demos .dm-rail::-webkit-scrollbar{display:none}
+#demos .dm-card{flex:0 0 clamp(290px,40vw,470px);scroll-snap-align:start;position:relative;border:none;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .34s}
+#demos .dm-card:hover,#demos .dm-card:focus-visible{transform:translateY(-4px)}
+#demos .dm-card:focus-visible{outline:2px solid var(--blue2);outline-offset:4px}
+#demos .dm-media{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color .3s}
+#demos .dm-card:hover .dm-media{border-color:var(--blue2)}
+#demos .dm-media img,#demos .dm-media video{width:100%;height:100%;object-fit:cover;display:block}
+#demos .dm-media video{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+#demos .dm-card.dm-on .dm-media video{opacity:1}
+#demos .dm-scrim{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(6,10,18,.92) 0%,rgba(6,10,18,.2) 45%,transparent 70%)}
+#demos .dm-live{display:flex;align-items:center;gap:6px;position:absolute;top:10px;left:10px;z-index:2;font:500 10px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;color:var(--teal);background:rgba(6,10,18,.8);border:1px solid rgba(47,211,160,.4)}
+#demos .dm-dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+#demos .dm-dur{display:block;position:absolute;top:10px;right:10px;z-index:2;font:500 11px "JetBrains Mono",monospace;color:var(--ink);padding:5px 8px;background:rgba(6,10,18,.8);border:1px solid var(--line2)}
+#demos .dm-play{display:grid;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:56px;height:56px;place-items:center;background:rgba(6,10,18,.6);border:1px solid var(--line2);transition:opacity .3s,background .3s}
+#demos .dm-card:hover .dm-play{background:var(--blue)}
+#demos .dm-card.dm-on .dm-play{opacity:0}
+#demos .dm-cap{display:block;position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px}
+#demos .dm-claim{display:block;font:700 17px/1.3 Inter,sans-serif;margin:0 0 6px;color:var(--ink)}
+#demos .dm-proof{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}
+#dm-theater{position:fixed;inset:0;z-index:9991;display:none;background:rgba(6,10,18,.95);backdrop-filter:blur(18px);padding:30px 24px;overflow-y:auto}
+#dm-theater.dm-open{display:grid;place-items:center}
+#dm-theater .dm-tin{max-width:1120px;width:100%}
+#dm-theater video{width:100%;aspect-ratio:16/9;display:block;background:#000;border:1px solid var(--line2)}
+#dm-theater .dm-tbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:36px;margin-top:24px;align-items:start}
+#dm-theater .dm-teyebrow{font:500 11px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:block}
+#dm-theater .dm-ttitle{font:900 clamp(22px,3vw,34px)/1.05 Archivo,Inter,sans-serif;text-transform:uppercase;margin-bottom:16px;color:var(--ink)}
+#dm-theater .dm-take{list-style:none;margin:0;padding:0}
+#dm-theater .dm-take li{position:relative;padding-left:24px;margin-bottom:10px;color:var(--mute);font-size:15px;line-height:1.6}
+#dm-theater .dm-take li::before{content:"";position:absolute;left:0;top:.7em;width:11px;height:2px;background:var(--teal)}
+#dm-theater .dm-take strong{color:var(--ink)}
+#dm-theater .dm-side{background:var(--card);border:1px solid var(--line);padding:20px}
+#dm-theater .dm-sidelbl{font:500 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;display:block}
+#dm-theater .dm-tcta{width:100%;justify-content:center}
+#dm-theater .dm-tnote{font-size:13px;color:var(--dim);line-height:1.6;margin-top:14px}
+@media(max-width:860px){#dm-theater .dm-tbody{grid-template-columns:1fr;gap:20px}#dm-theater{place-items:start center;padding-top:64px}}
+@media(prefers-reduced-motion:reduce){#briefs *,#bf-theater *,#demos *,#dm-theater *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
 </style></head><body>
 <nav class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/brand/supplymind-mark.svg" alt="" width="26" height="26"><span>Vinayak Bhadani</span></a>
 <div class="links"><a href="/" class="on">Home</a><a href="/consulting/" class="">Consulting</a><a href="/career/" class="">Career Lab</a><a href="/#work" class="">Work</a><a href="/insights.html" class="">Insights</a><a href="/ask/" class="">Ask</a></div><div style="display:flex;gap:10px;align-items:center"><a class="btn sm" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a call <span class="ar">&rarr;</span></a><button class="burger" aria-label="Menu">MENU</button></div></div>
@@ -206,15 +434,144 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 <div class="kicker mono"><span class="dot"></span>Dubai &middot; GCC &middot; Taking audit enquiries</div>
 <h1 class="disp"><span class="ln"><span>Know if your</span></span><span class="ln"><span>forecast is</span></span><span class="ln"><span><em>right.</em></span></span></h1>
 <p class="lede">Independent forecast validation and AI planning systems for GCC distributors. I test your numbers against honest baselines, then build the daily planning brief your team actually uses.</p>
-<div class="row"><a class="btn" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a call <span class="ar">&rarr;</span></a><a class="btn ghost" href="/consulting/">See the Forecast Audit</a></div>
+<div class="row"><a class="btn" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a call <span class="ar">&rarr;</span></a><a class="btn ghost" href="/consulting/">See the Forecast Audit</a><a class="btn ghost film-btn" href="#vid-section" data-film-open><span class="pl" aria-hidden="true">&#9654;</span> Watch the film</a></div>
 <div class="meta"><div><b>Regional Demand Planner</b>Johnson &amp; Johnson, GCC</div><div><b>600+ SKUs</b>planned in multi-brand retail</div><div><b>CISCP &middot; CISCM</b>CPIM in progress</div><div><b>No software to sell</b>Code handed over</div></div>
 </div></header>
 <div class="strip"><div class="track"><span><b>Now</b> Regional Demand Planner, Johnson &amp; Johnson (DePuy Synthes, GCC)</span><span><b>Before</b> Demand Planner, Emirates Pride Perfumes</span><span><b>600+</b> SKUs forecast weekly</span><span><b>MBA</b> Global Logistics and SCM</span><span><b>CISCP &middot; CISCM</b></span><span><b>CPIM</b> in progress, expected May 2027</span><span><b>Method</b> walk-forward, WAPE, bias, FVA</span><span><b>Now</b> Regional Demand Planner, Johnson &amp; Johnson (DePuy Synthes, GCC)</span><span><b>Before</b> Demand Planner, Emirates Pride Perfumes</span><span><b>600+</b> SKUs forecast weekly</span><span><b>MBA</b> Global Logistics and SCM</span><span><b>CISCP &middot; CISCM</b></span><span><b>CPIM</b> in progress, expected May 2027</span><span><b>Method</b> walk-forward, WAPE, bias, FVA</span></div></div>
+
+<section class="s" id="vid-section" aria-label="Portfolio film: the three-layer supply chain operating system"><div class="wrap">
+<div class="sh rv"><span class="mono">Portfolio film &middot; August 2026</span><h2 class="disp">The three-layer operating system.</h2>
+<p id="vid-summary">A 2 minute 25 second walkthrough of how I turn market uncertainty into movement: sales signals and supply constraints run through <strong>physical</strong> logistics, <strong>digital</strong> forecasting and <strong>governance</strong>, until four reviews output one binding commitment.</p></div>
+<div class="vid-context-panel" aria-label="Film context and current profile">
+<div class="vid-context-note"><span class="vid-context-kicker">Before you press play</span><p><strong>The film labels its own evidence, and so does this page.</strong> Live operating outcomes are kept separate from portfolio case studies. The risk radar and forecasting models shown are built tools, not client deliverables.</p><div class="vid-evidence-legend" aria-label="Evidence labels"><span>Current profile</span><span>Resume-backed</span><span>Portfolio case study</span></div></div>
+<div class="vid-current-proof"><span class="vid-context-kicker">Current profile &middot; December 2026</span><p><strong>Regional Demand Planner at Johnson &amp; Johnson (GCC) since December 2026. CPIM in progress, expected May 2027.</strong> I recorded this film in August 2026, during my previous role at Emirates Pride Perfumes (April to November 2026). The scope and outcomes it shows come from that role and from ANDS, not from my current employer.</p></div>
+</div>
+<div class="vid-player-wrap" id="vidWrap">
+<video id="vidPlayer" controls preload="none" playsinline aria-label="The Three-Layer Supply Chain Operating System, presented by Vinayak Bhadani" aria-describedby="vid-summary" data-video-id="portfolio_film" data-player-location="portfolio_section" data-analytics-ready="false">
+<source type="video/mp4"/>
+<track kind="captions" srclang="en" label="English"/>
+Your browser does not support the video tag.
+</video>
+<div class="vid-overlay" id="vidOverlay">
+<div class="vid-top-bar"><span class="vid-badge">Portfolio film &middot; Evidence labelled</span><span class="vid-dur" id="vidDur">2 min 25 sec</span></div>
+<div class="vid-deck" id="vidDeck" role="group" aria-label="Chapters. Choose a chapter to load the film and watch from that point."></div>
+<span class="vid-soundhint" id="vidSoundHint" aria-hidden="true">Silent preview, click for sound</span>
+<div class="vid-bottom-bar"><div class="vid-title">The Three-Layer Supply Chain Operating System</div><div class="vid-subtitle">Vinayak Bhadani &nbsp;&middot;&nbsp; Physical, digital and governance layers into one operating plan</div></div>
+</div>
+<button type="button" class="vid-exit" id="vidExit" hidden>&larr; Chapters</button>
+</div>
+    <div class="vid-interactive-suite" id="vidSuiteVertical" data-film="vertical" hidden>
+      <div class="vid-chapters">
+        <h3 class="vid-suite-title">Video chapters</h3>
+        <div class="chapters-list">
+          <button class="chapter-btn active" data-time="0" aria-current="true" aria-label="Jump to 0 minutes: The split, and the bridge">
+            <span class="ch-time">0:00</span>
+            <span class="ch-label">The split, and the bridge</span>
+          </button>
+          <button class="chapter-btn" data-time="21" aria-label="Jump to 21 seconds: Retail scale at Emirates Pride">
+            <span class="ch-time">0:21</span>
+            <span class="ch-label">Retail scale</span>
+          </button>
+          <button class="chapter-btn" data-time="36" aria-label="Jump to 36 seconds: Governance and the four-week cycle">
+            <span class="ch-time">0:36</span>
+            <span class="ch-label">Governance</span>
+          </button>
+          <button class="chapter-btn" data-time="49" aria-label="Jump to 49 seconds: Inventory science and ABC-XYZ">
+            <span class="ch-time">0:49</span>
+            <span class="ch-label">Inventory science</span>
+          </button>
+          <button class="chapter-btn" data-time="63" aria-label="Jump to 1 minute 3 seconds: Measurable scale at ANDS">
+            <span class="ch-time">1:03</span>
+            <span class="ch-label">Measurable scale</span>
+          </button>
+        </div>
+      </div>
+      <div class="vid-transcript">
+        <div class="vid-transcript-header">
+          <h3 class="vid-suite-title">Contextual transcript &amp; evidence notes</h3>
+          <span class="transcript-tip">Select a passage to jump to that point</span>
+        </div>
+        <div class="transcript-body" id="transcriptBodyVertical">
+          <button type="button" class="transcript-line active" data-time="0" data-end="8" aria-current="true">Supply chains are often split in half. Operations teams fight physical fires, while data teams build theoretical models.</button>
+          <button type="button" class="transcript-line" data-time="8" data-end="21">Vinayak Bhadani is the bridge. As a demand planner and AI builder, he turns supply-chain uncertainty into movement. His operating system rests on four pillars.</button>
+          <button type="button" class="transcript-line" data-time="21" data-end="36">First, retail scale. At Emirates Pride he managed demand for 28 stores across the GCC, replacing manual tracking with a custom AI stock register that created a single inventory truth across three markets.</button>
+          <button type="button" class="transcript-line" data-time="36" data-end="49">Second, governance. The S&amp;OP playbook runs a strict four-week cycle aligning sales, supply and finance, ending siloed meetings and forcing one binding commitment.</button>
+          <button type="button" class="transcript-line" data-time="49" data-end="63">Third, inventory science. ABC-XYZ classification segments products by revenue and demand volatility. The approach recovered working capital and cut aged inventory by 18%. <em>Portfolio case study.</em></button>
+          <button type="button" class="transcript-line" data-time="63" data-end="76">Fourth, measurable scale. At ANDS he planned more than 100,000 units a month across China, MENA and GCC, with documented outcomes of 20% fewer freight errors and 25% better on-time delivery. <em>Resume-backed prior scope and outcomes.</em></button>
+          <button type="button" class="transcript-line" data-time="76" data-end="86">A resilient supply chain needs a unified operating system. Physical logistics, AI engineering and governance combine to build exactly that.</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE CHAPTERS & TRANSCRIPT UPGRADE -->
+    <div class="vid-interactive-suite" id="vidSuiteLandscape" data-film="landscape">
+      <!-- Chapters sidebar -->
+      <div class="vid-chapters">
+        <h3 class="vid-suite-title">Video chapters</h3>
+        <div class="chapters-list">
+          <button class="chapter-btn active" data-time="0" aria-current="true" aria-label="Jump to 0 minutes: Two domains, one operator">
+            <span class="ch-time">0:00</span>
+            <span class="ch-label">Two domains, one operator</span>
+          </button>
+          <button class="chapter-btn" data-time="12" aria-label="Jump to 12 seconds: The three-layer operating system">
+            <span class="ch-time">0:12</span>
+            <span class="ch-label">The three-layer stack</span>
+          </button>
+          <button class="chapter-btn" data-time="28" aria-label="Jump to 28 seconds: Emirates Pride multi-echelon scope">
+            <span class="ch-time">0:28</span>
+            <span class="ch-label">Emirates Pride scope</span>
+          </button>
+          <button class="chapter-btn" data-time="41" aria-label="Jump to 41 seconds: ANDS volume, vendors and freight mix">
+            <span class="ch-time">0:41</span>
+            <span class="ch-label">ANDS volume &amp; freight mix</span>
+          </button>
+          <button class="chapter-btn" data-time="64" aria-label="Jump to 1 minute 4 seconds: Results and the risk radar">
+            <span class="ch-time">1:04</span>
+            <span class="ch-label">Results &amp; risk radar</span>
+          </button>
+          <button class="chapter-btn" data-time="94" aria-label="Jump to 1 minute 34 seconds: S and OP cadence and proof discipline">
+            <span class="ch-time">1:34</span>
+            <span class="ch-label">S&amp;OP cadence &amp; proof discipline</span>
+          </button>
+        </div>
+      </div>
+ 
+      <!-- Interactive Transcript Box -->
+      <div class="vid-transcript">
+        <div class="vid-transcript-header">
+          <h3 class="vid-suite-title">Contextual transcript &amp; evidence notes</h3>
+          <span class="transcript-tip">Select a passage to jump to that point</span>
+        </div>
+        <div class="transcript-body" id="transcriptBody">
+          <button type="button" class="transcript-line active" data-time="0" data-end="12" aria-current="true">In the dynamic market of Dubai, Vinayak Bhadani operates across two distinct, critical domains: physical demand planning and advanced AI engineering.</button>
+          <button type="button" class="transcript-line" data-time="12" data-end="28">His method for turning market uncertainty into movement relies on a three-layer operating system. It takes scattered sales signals and rigid supply constraints and runs them through physical logistics, digital systems and executive governance.</button>
+          <button type="button" class="transcript-line" data-time="28" data-end="41">When those three layers are disconnected, modern Gulf supply chains stall. At Emirates Pride, Vinayak managed multi-echelon inventory across a retail footprint of more than 25 stores spanning the UAE, Oman and Saudi Arabia.</button>
+          <button type="button" class="transcript-line" data-time="41" data-end="64">His prior execution at ANDS required moving over 100,000 units a month across highly volatile China to MENA trade lanes. To stabilise that volume, he consolidated a fractured network of seven logistics vendors down to three and systematically shifted supposedly urgent air freight into planned sea shipments.</button>
+          <button type="button" class="transcript-line" data-time="64" data-end="72">The waterfall chart breaks down the direct results of those interventions: a 30% drop in total air freight costs alongside a 25% improvement in on-time delivery. <em>Resume-backed.</em></button>
+          <button type="button" class="transcript-line" data-time="72" data-end="84">Extending to risk management, an eight-dimension risk radar maps BCG 2024 resilience guidelines against Gulf trade corridors, scoring geopolitical threats, supplier dependencies and lead-time variability. <em>Portfolio case study.</em></button>
+          <button type="button" class="transcript-line" data-time="84" data-end="94">Constructing these tools closes the gap between raw supply-chain intuition and applied data engineering. Yet data models remain ineffective without a shared operational language and executive alignment.</button>
+          <button type="button" class="transcript-line" data-time="94" data-end="113">Vinayak’s sales and operations planning playbook forces alignment across four weeks: demand, supply, pre-S&amp;OP and executive sign-off. Four reviews output one binding commitment.</button>
+          <button type="button" class="transcript-line" data-time="113" data-end="129">This process requires absolute data integrity. Vinayak enforces a strict proof discipline, explicitly separating live operating outcomes from synthetic portfolio case studies. Honest labelling prevents inflated metrics.</button>
+          <button type="button" class="transcript-line" data-time="129" data-end="148">That discipline secures the trust of the finance function and turns analytics into de-risked business execution. Vinayak plans at operational scale, engineers the systems behind the data, and aligns cross-functional teams around a single executable plan.</button>
+        </div>
+      </div>
+    </div>
+</div></section>
 
 <section class="s"><div class="wrap"><div class="sh rv"><span class="mono">01 / Proof</span><h2 class="disp">Planner first. Builder second.</h2><p>I run demand planning inside a regulated healthcare business every day. The audits use the same discipline: baselines first, no claim without a test.</p></div>
 <div class="proof rv"><div><div class="n" data-count="600" data-suf="+">600+</div><div class="l">SKUs forecast in multi-brand fragrance retail</div></div><div><div class="n">GCC</div><div class="l">Regional demand planning, medical implants</div></div><div><div class="n" data-count="4">4</div><div class="l">Error tests in every audit: WAPE, bias, FVA, naive</div></div><div><div class="n" data-count="3">3</div><div class="l">Mentoring clients: United States, Spain. One placed at Samsung</div></div></div>
 <p class="note">MBA in Global Logistics and Supply Chain &middot; CISCP &middot; CISCM &middot; CPIM in progress, expected May 2027</p></div></section>
 
+
+<div class="plt-section plt-lit plt-major" style="--con:1.28;--b:0.28;--mo:plt-pan-e;--dur:28s;" data-vstart="171" data-vwindow="7" data-poster="assets/video/05-trade-routes-poster.jpg">
+<video class="plt-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/video/05-trade-routes-poster.jpg"><source src="assets/video/05-operating-system.mp4" type="video/mp4"></video>
+<div class="plt-overlay"></div><div class="plt-scrim"></div>
+<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+<div class="plt-content"><div class="plt-badge">Global trade lanes</div>
+<h2 class="plt-headline">China &rarr; Jebel Ali &rarr;<br><span>the world</span></h2>
+<p class="plt-sub">Operational experience across the arteries of global trade, from factory floor to last mile delivery.</p>
+<div class="plt-chips"><span class="plt-chip">100,000+ units a month</span><span class="plt-chip">20% fewer freight errors</span><span class="plt-chip">MENA &middot; GCC &middot; South Asia</span><span class="plt-chip">3PL &middot; Freight &middot; Customs</span></div></div>
+</div>
 <section class="s alt" id="offer"><div class="wrap"><div class="sh rv"><span class="mono">02 / How we work</span><h2 class="disp">One offer. A clear ladder.</h2><p>Start free. Most clients begin with the Forecast Audit, a fixed scope test with a written verdict.</p></div>
 <div class="ladder">
 <div class="rung rv"><span class="i">00</span><h3>Free planning tools</h3><p>Calculators for safety stock, ABC/XYZ and forecast error. Use them without signing up.</p><span class="px">Free</span></div>
@@ -224,6 +581,16 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 <div class="rung rv"><span class="i">04</span><h3>Monthly validation retainer</h3><p>Each month I rerun the tests and tell you if accuracy is drifting, before it costs stock.</p><span class="px">Price on request</span></div>
 </div></div></section>
 
+
+<div class="plt-section plt-major" style="--con:1.08;--b:0.88;--mo:plt-drift;--dur:34s;" data-vstart="37" data-vwindow="11" data-poster="assets/video/01-network-poster.jpg">
+<video class="plt-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/video/01-network-poster.jpg"><source src="assets/video/01-network.mp4" type="video/mp4"></video>
+<div class="plt-overlay"></div><div class="plt-scrim"></div>
+<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+<div class="plt-content"><div class="plt-badge">The architect</div>
+<h2 class="plt-headline">Where intuition meets<br><span>intelligence</span></h2>
+<p class="plt-sub">Three years building the bridge between supply chain operations and artificial intelligence across MENA and the GCC. Supply chain operations, and the agentic AI systems that run them.</p>
+<div class="plt-chips"><span class="plt-chip">S&amp;OP</span><span class="plt-chip">Agentic systems</span><span class="plt-chip">RAG and knowledge graphs</span><span class="plt-chip">GCC markets</span><span class="plt-chip">AI deployment</span></div></div>
+</div>
 <section class="s" id="work"><div class="wrap"><div class="sh rv"><span class="mono">03 / Evidence</span><h2 class="disp">I publish what fails.</h2><p>Two exhibits of the method in public. One negative result. One forecasting build.</p></div>
 <div class="cards two">
 <article class="card rv"><span class="exh">A</span><span class="mono">Exhibit A &middot; Negative result</span><h3>AlphaOS: my own trading system, tested and failed.</h3><p>Four research agents, a signal pipeline and a backtest engine. Walk-forward validation showed the strategies do not hold up. I published it anyway.</p>
@@ -232,15 +599,50 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 <article class="card rv"><span class="exh">B</span><span class="mono">Exhibit B &middot; Method</span><h3>Demand forecasting model, baseline first.</h3><p>Machine learning forecast built and scored against naive baselines with walk-forward splits. The same scoring an audit applies to your numbers.</p>
 <svg class="spark draw" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 70 C60 40 100 72 160 46 S260 30 300 40 S370 24 400 28" stroke="#4C7DFF"/><path d="M0 66 C60 48 100 66 160 50 S260 38 300 44 S370 30 400 34" stroke="#2FD3A0"/></svg>
 <div class="foot"><span class="mono" style="color:var(--dim)">Illustrative shape, not data</span><a href="/ml-demand-forecasting.html">Read the exhibit &rarr;</a></div></article>
-</div></div></section>
+</div>
+<div class="bf-sub rv" id="briefs" aria-label="Planning positions, with films and tools">
+<div class="bf-head"><span class="mono">Case films &middot; Evidence studio</span><h3 class="disp">Positions I'll defend.</h3>
+<p>Ten arguments about how planning actually breaks, each ending in a working tool or a written breakdown. Open one to read it; watch the film if you would rather hear it. Where a claim is a target design or a technical demonstration rather than a live operating outcome, it says so.</p>
+<span class="bf-count mono" id="bf-count"></span></div>
+<div class="ev-index" id="ev-index"></div>
+</div>
+</div></section>
 
+
+<div class="plt-section plt-lit plt-major" style="--con:1.28;--b:0.27;--mo:plt-push;--dur:24s;" data-vstart="71" data-vwindow="10" data-poster="assets/video/03-execution-void-poster.jpg">
+<video class="plt-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/video/03-execution-void-poster.jpg"><source src="assets/video/03-execution-void.mp4" type="video/mp4"></video>
+<div class="plt-overlay"></div><div class="plt-scrim"></div>
+<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+<div class="plt-content"><div class="plt-badge">Live intelligence engine</div>
+<h2 class="plt-headline">The forecast<br><span>machine</span></h2>
+<p class="plt-sub">Interactive planning tools built on real GCC market scenarios. Adjust, predict, optimise, and see the method behind every number.</p>
+<div class="plt-chips"><span class="plt-chip">Live scenario modelling</span><span class="plt-chip">12 week forecast horizon</span><span class="plt-chip">GCC market calendar</span><span class="plt-chip">Runs in your browser</span></div></div>
+</div>
 <section class="s alt" id="projects"><div class="wrap"><div class="sh rv"><span class="mono">More work</span><h2 class="disp">Tools, builds and writing.</h2><p>Every live tool, case study and article from the site, in one place.</p></div>
 <div class="idx rv">
 <div><h3>Live tools</h3><a href="/supply-chain-calculators.html">Supply chain calculators <span class="ar">&rarr;</span></a><a href="/the-corridor.html">The Corridor <span class="ar">&rarr;</span></a><a href="/mrp-bom-planner.html">MRP and BOM planner <span class="ar">&rarr;</span></a><a href="/demand-to-delivery-flow.html">Demand to delivery flow <span class="ar">&rarr;</span></a><a href="/multi-echelon-inventory-optimizer.html">Multi-echelon inventory optimizer <span class="ar">&rarr;</span></a><a href="/perfume-supply-chain-simulator.html">Perfume supply chain simulator <span class="ar">&rarr;</span></a><a href="/ABC-XYZ-Inventory-Analysis.xlsx">ABC/XYZ inventory workbook (xlsx) <span class="ar">&rarr;</span></a></div>
 <div><h3>Case studies</h3><a href="/alphaos/">AlphaOS trading platform <span class="ar">&rarr;</span></a><a href="/ml-demand-forecasting.html">ML demand forecasting <span class="ar">&rarr;</span></a><a href="/gcc-nexus-control-tower.html">GCC Nexus control tower <span class="ar">&rarr;</span></a><a href="/ai-supply-chain-copilot.html">AI supply chain copilot <span class="ar">&rarr;</span></a><a href="/erp-shopify-etl-pipeline.html">ERP to Shopify ETL pipeline <span class="ar">&rarr;</span></a><a href="/sop-process-playbook.html">S&amp;OP process playbook <span class="ar">&rarr;</span></a><a href="/supply-chain-risk-framework.html">Supply chain risk framework <span class="ar">&rarr;</span></a><a href="/supply-chain-scorecard.html">Supply chain scorecard <span class="ar">&rarr;</span></a><a href="/dubai-property-atlas/">Dubai Property Atlas <span class="ar">&rarr;</span></a></div>
 <div><h3>Learn and read</h3><a href="/careers/">Career Lab programs and fit check <span class="ar">&rarr;</span></a><a href="/academy/">AI-Ready Supply Chain Academy <span class="ar">&rarr;</span></a><a href="/bizops-crash-course/">Biz Ops demand planning crash course <span class="ar">&rarr;</span></a><a href="/insights.html">All insights and articles <span class="ar">&rarr;</span></a><a href="/why-demand-planning-is-broken-in-gcc.html">Why demand planning is broken in the GCC <span class="ar">&rarr;</span></a><a href="/ai-in-demand-planning-hype-vs-reality.html">AI in demand planning: hype vs reality <span class="ar">&rarr;</span></a><a href="/ask/">Ask Vinayak (AI persona) <span class="ar">&rarr;</span></a><a href="/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf">Resume (PDF) <span class="ar">&rarr;</span></a></div>
-</div></div></section>
+</div>
+<div id="demos" class="rv" aria-label="Live tool demonstrations">
+<div class="dm-head"><div><span class="mono">Watch it run</span><h3 class="disp">Not a slide about the tool. The tool, running.</h3>
+<p>Every number in these recordings was computed live, in the browser, by the tools on this site. Nothing is mocked and nothing is edited. Scripted so they can be re-recorded the moment a model changes.</p></div>
+<div class="dm-nav"><span class="dm-hint mono">Drag or use arrows</span>
+<button class="dm-arrow" id="dm-prev" aria-label="Previous demos">&larr;</button><button class="dm-arrow" id="dm-next" aria-label="More demos">&rarr;</button></div></div>
+<div class="dm-railwrap"><div class="dm-rail" id="dm-rail"></div></div>
+</div>
+</div></section>
 
+
+<div class="plt-section plt-major" style="--con:1.08;--b:0.5;--mo:plt-pan-e;--dur:30s;" data-vstart="76" data-vwindow="12" data-poster="assets/video/02-disruption-poster.jpg">
+<video class="plt-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/video/02-disruption-poster.jpg"><source src="assets/video/02-disruption.mp4" type="video/mp4"></video>
+<div class="plt-overlay"></div><div class="plt-scrim"></div>
+<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+<div class="plt-content"><div class="plt-badge">The journey</div>
+<h2 class="plt-headline">From Bengaluru<br><span>to Dubai</span></h2>
+<p class="plt-sub">Curiosity, ambition and steady execution, crossing continents to work where AI meets global trade.</p>
+<div class="plt-chips"><span class="plt-chip">SP Jain MBA</span><span class="plt-chip">3 continents</span><span class="plt-chip">Supply chain &times; AI</span></div><div class="plt-rail"><span>Bengaluru</span><i></i><span>Singapore</span><i></i><span>Sydney</span><i></i><span>Dubai</span></div></div>
+</div>
 <section class="s" id="stories"><div class="wrap"><div class="sh rv"><span class="mono">Client stories</span><h2 class="disp">Three students. One placed at Samsung.</h2><p>I mentor career switchers into supply chain analyst roles, 1:1. One is already placed at Samsung. Two are in program now.</p></div>
 <div class="cards three"><article class="card story rv"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="flag">US &middot; Celina, Texas</span><span class="mono ph">Mentoring client</span></div>
 <blockquote>&ldquo;Vinayak prepared me for the Samsung order management interview line by line: the NERP order flow, EDI and SAP order processing, and the top questions they would ask. I got the role.&rdquo;</blockquote>
@@ -261,6 +663,16 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 <a class="btn ghost" href="/career/">Explore the Career Lab <span class="ar">&rarr;</span></a></div>
 <ul class="list rv"><li><span class="k">01</span><span><b>30 sessions</b>, from planning basics to a capstone</span></li><li><span class="k">02</span><span><b>Weekly 1:1</b> live sessions on real planning problems</span></li><li><span class="k">03</span><span><b>Practice lab</b> built for the student: <a href="https://sc-analyst-lab.vercel.app" style="color:var(--blue2)">sc-analyst-lab.vercel.app</a></span></li><li><span class="k">04</span><span><b>Interview prep</b> on forecasting, inventory and Excel cases</span></li></ul>
 </div></section>
+
+<div class="plt-section plt-major" style="--con:1.28;--b:0.31;--mo:plt-push;--dur:26s;" data-vstart="56" data-vwindow="20" data-poster="assets/video/05-presentation-poster.jpg">
+<video class="plt-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/video/05-presentation-poster.jpg"><source src="three-layer-supply-chain-operating-system.mp4" type="video/mp4"></video>
+<div class="plt-overlay"></div><div class="plt-scrim"></div>
+<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+<div class="plt-content"><div class="plt-badge">Portfolio film</div>
+<h2 class="plt-headline">Watch the method.<br><span>Three layers, one plan.</span></h2>
+<p class="plt-sub">Scattered sales signals and rigid supply constraints, run through physical logistics, digital systems and executive governance, until uncertainty becomes movement. Recorded during my Emirates Pride role.</p>
+<div class="plt-chips"><span class="plt-chip">Physical &middot; Digital &middot; Governance</span><span class="plt-chip">China to MENA freight results</span><span class="plt-chip">Four-week S&amp;OP</span></div><div class="plt-cta"><a class="btn" href="#vid-section" data-film-open>Watch the film <span class="ar">&#9654;</span></a></div></div>
+</div>
 <section class="cta grid-bg" id="contact"><div class="wrap rv"><span class="mono" style="color:var(--blue2)">Next step</span><h2 class="disp" style="margin-top:18px">Bring one category. Get a verdict.</h2><p>A 30 minute call to see if an audit fits. If your history is too short or too messy to test, I will say so on the call.</p>
 <a class="btn" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a 30 minute call <span class="ar">&rarr;</span></a></div></section>
 <footer><div class="wrap"><span>&copy; 2026 Vinayak Bhadani &middot; Dubai, UAE &middot; vinayakbhadani.com</span>
@@ -289,4 +701,683 @@ function frame(now){const t=(now-t0)/1000;x.clearRect(0,0,W,H);
  P.forEach((p,i)=>{x.strokeStyle=i==0?'#2FD3A0':'#4C7DFF';x.lineWidth=1.5*dpr;x.strokeRect(p[0]-4*dpr,p[1]-4*dpr,8*dpr,8*dpr)});
  if(!st)requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
-</script></body></html>
+</script>
+
+<div class="vid-modal" id="vidModal" role="dialog" aria-modal="true" aria-label="Portfolio film" hidden>
+<div class="vid-modal-inner">
+<button class="vid-modal-close" id="vidModalClose" aria-label="Close video">&times;</button>
+<p class="vid-modal-context"><strong>The Three-Layer Supply Chain Operating System.</strong> Recorded in August 2026 during my previous role at Emirates Pride Perfumes. Live operating outcomes are labelled separately from portfolio case studies.</p>
+<video id="vidModalPlayer" controls preload="none" playsinline aria-label="The Three-Layer Supply Chain Operating System, presented by Vinayak Bhadani" data-video-id="portfolio_film" data-player-location="hero_modal" data-analytics-ready="false">
+<source type="video/mp4"/>
+<track kind="captions" srclang="en" label="English"/>
+</video>
+</div></div>
+
+<div id="bf-theater" role="dialog" aria-modal="true" aria-labelledby="bf-ttitle" aria-describedby="bf-evidence bf-take">
+<button class="bf-tclose" id="bf-tclose" aria-label="Close"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+<div class="bf-tin">
+<video id="bf-tvid" controls playsinline preload="none" aria-label="Planning brief video"><track id="bf-track" kind="captions" srclang="en" label="English" default></video>
+<div class="bf-copy"><span class="bf-teyebrow" id="bf-teyebrow"></span><h3 class="bf-ttitle" id="bf-ttitle"></h3>
+<p class="bf-evidence" id="bf-evidence"></p><p class="bf-summary-label">Key takeaways</p><ul class="bf-take" id="bf-take"></ul>
+<a class="bf-tcta" id="bf-tcta" href="#"><span id="bf-tctatext">Open the tool</span> <span class="ar">&rarr;</span></a></div>
+</div></div>
+
+<div id="dm-theater" role="dialog" aria-modal="true" aria-labelledby="dm-ttitle">
+<button class="dm-tclose" id="dm-tclose" aria-label="Close"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+<div class="dm-tin"><video id="dm-tvid" controls playsinline preload="none" aria-label="Live tool demonstration"></video>
+<div class="dm-tbody"><div><span class="dm-teyebrow" id="dm-teyebrow"></span><h3 class="dm-ttitle" id="dm-ttitle"></h3><ul class="dm-take" id="dm-take"></ul></div>
+<div class="dm-side"><span class="dm-sidelbl">Run it yourself</span><a class="dm-tcta" id="dm-tcta" href="#"><span id="dm-tctatext">Open the tool</span> <span class="ar">&rarr;</span></a>
+<p class="dm-tnote">Free, no sign-up, runs entirely in your browser. Put your own numbers in and it will disagree with me if I'm wrong.</p></div></div></div></div>
+<script>
+(function(){
+  var vid=document.getElementById('vidPlayer');
+  var overlay=document.getElementById('vidOverlay');
+  var wrap=document.getElementById('vidWrap');
+  var deck=document.getElementById('vidDeck');
+  var exitBtn=document.getElementById('vidExit');
+  if(!vid||!deck) return;
+
+  /* Phones get the vertical cut: a 9:16 film fills roughly three times the
+     screen a letterboxed 16:9 one does, and it is the shape phones expect.
+     Desktop keeps the landscape film, which fits the layout. They are
+     different scripts, so each brings its own chapters and transcript. */
+  var PHONE=window.matchMedia('(max-width: 820px)').matches;
+  var FILM=PHONE?{
+    src:'./gcc-supply-chain-operating-system-vertical.mp4',
+    poster:'./gcc-operating-system-vertical-poster.jpg',
+    ratio:'9 / 16', dur:'1 min 25 sec', vtt:null,   // captions are burned into this cut
+    title:'The GCC Supply Chain Operating System',
+    sub:'Vinayak Bhadani &nbsp;·&nbsp; Four pillars: retail scale, governance, inventory science, measurable scale',
+    suite:'vidSuiteVertical'
+  }:{
+    src:'./three-layer-supply-chain-operating-system.mp4',
+    poster:'./three-layer-operating-system-poster.jpg',
+    ratio:'16 / 9', dur:'2 min 25 sec', vtt:'./three-layer-supply-chain-operating-system.en.vtt',
+    title:'The Three-Layer Supply Chain Operating System',
+    sub:'Vinayak Bhadani &nbsp;·&nbsp; Physical, digital and governance layers into one operating plan',
+    suite:'vidSuiteLandscape'
+  };
+
+  var srcEl=vid.querySelector('source'), trackEl=vid.querySelector('track');
+  vid.setAttribute('aria-label',FILM.title+', presented by Vinayak Bhadani');
+  wrap.style.aspectRatio=FILM.ratio;
+  /* The film URL is deliberately withheld until a person activates a watch
+     control. Posters and transcripts remain available without downloading a
+     12-20MB MP4 during the initial mobile page journey. */
+  function dressTrack(t){
+    if(!t)return;
+    if(!FILM.vtt){t.remove();return}  // burned-in captions would otherwise double up
+    t.setAttribute('src',FILM.vtt);
+    /* default only counts while the parser is building the element, so a track
+       dressed this late stays disabled and never loads its cues. Turning the
+       mode on is what the attribute used to do for us. */
+    t.setAttribute('default','');
+    if(t.track)t.track.mode='showing';
+  }
+  function ensureFilmLoaded(player){
+    if(!player)return false;
+    player.setAttribute('poster',FILM.poster);
+    if(player.dataset.filmLoaded==='true')return true;
+    var source=player.querySelector('source');
+    if(source)source.setAttribute('src',FILM.src);
+    dressTrack(player.querySelector('track'));
+    player.dataset.filmLoaded='true';
+    player.dataset.analyticsReady='true';
+    if(window.vbAnalytics)window.vbAnalytics.bindVideo(player);
+    player.load();
+    return true;
+  }
+  window.ensurePortfolioFilm=ensureFilmLoaded;
+
+  /* The hero modal follows the same phone/desktop film choice, but also keeps
+     its source empty until the hero watch button is activated. */
+  var mp=document.getElementById('vidModalPlayer');
+  if(mp){
+    mp.setAttribute('aria-label',FILM.title+', presented by Vinayak Bhadani');
+  }
+
+  var durEl=document.getElementById('vidDur'); if(durEl)durEl.textContent=FILM.dur;
+  var tEl=wrap.querySelector('.vid-title'); if(tEl)tEl.textContent=FILM.title;
+  var sEl=wrap.querySelector('.vid-subtitle'); if(sEl)sEl.innerHTML=FILM.sub;
+  if(/static=1/.test(location.search)){vid.setAttribute('poster',FILM.poster);}else if('IntersectionObserver' in window){
+    var posterObserver=new IntersectionObserver(function(entries){
+      if(!entries.some(function(entry){return entry.isIntersecting}))return;
+      vid.setAttribute('poster',FILM.poster);
+      posterObserver.disconnect();
+    },{rootMargin:'500px 0px'});
+    posterObserver.observe(wrap);
+  }else{
+    vid.setAttribute('poster',FILM.poster);
+  }
+  function bindFilmAnalytics(){
+    if(!window.vbAnalytics)return;
+    window.vbAnalytics.bindVideo(vid);
+    if(mp)window.vbAnalytics.bindVideo(mp);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindFilmAnalytics,{once:true});
+  else bindFilmAnalytics();
+
+  /* Only the suite matching the film on screen is shown, and only its
+     controls are wired, so a chapter can never seek the wrong film. */
+  var suite=document.getElementById(FILM.suite);
+  var other=document.getElementById(PHONE?'vidSuiteLandscape':'vidSuiteVertical');
+  if(suite)suite.hidden=false;
+  if(other)other.hidden=true;
+  var chapterBtns = suite?suite.querySelectorAll('.chapter-btn'):[];
+  var transcriptLines = suite?suite.querySelectorAll('.transcript-line'):[];
+  var transcriptBody = suite?suite.querySelector('.transcript-body'):null;
+
+  /* Progressive enhancement: the markup ships with native controls, so with
+     no JS this is still an ordinary, working video. We take them off only
+     once we can offer the deck instead. */
+  vid.controls=false;
+  vid.muted=true;
+
+  var committed=false;
+
+  /* One source of truth: the deck is built from the chapter list, so the
+     two can never drift apart. */
+  var chapters=[].map.call(chapterBtns,function(b){
+    return {t:parseFloat(b.getAttribute('data-time'))||0,
+            time:((b.querySelector('.ch-time')||{}).textContent||'').trim(),
+            label:((b.querySelector('.ch-label')||{}).textContent||'').trim()};
+  });
+  deck.innerHTML=chapters.map(function(c,i){
+    return '<button type="button" class="vid-zone" data-t="'+c.t+'" aria-label="Chapter '+
+      (i+1)+', '+c.time+', '+c.label+'. Watch from here with sound.">'+
+      '<span class="vz-num">'+c.time+'</span>'+
+      '<span class="vz-lab">'+c.label+'</span></button>';
+  }).join('');
+
+  function showOverlay(){overlay.classList.remove('vid-hidden');}
+  function hideOverlay(){overlay.classList.add('vid-hidden');}
+
+  /* A chapter click is the explicit intent that loads the film. The player
+     remains poster-only during hover, focus and ordinary page scrolling. */
+  function commit(t){
+    ensureFilmLoaded(vid);
+    committed=true;
+    wrap.classList.add('vid-committed','vid-sound-unlocked');
+    wrap.classList.remove('vid-previewing');
+    hideOverlay();
+    vid.muted=false; vid.controls=true; exitBtn.hidden=false;
+    var startFilm=function(){
+      if(t!=null&&isFinite(t)){try{vid.currentTime=t;}catch(e){}}
+      var promise=vid.play();
+      if(promise&&promise.catch)promise.catch(function(){});
+    };
+    if(vid.readyState>=1)startFilm();
+    else vid.addEventListener('loadedmetadata',startFilm,{once:true});
+    if(window.vbAnalytics)window.vbAnalytics.track('video_open',{player_location:'portfolio_section',video_id:'portfolio_film'});
+  }
+  function release(){
+    if(!committed)return;
+    committed=false;
+    wrap.classList.remove('vid-committed');
+    vid.controls=false; vid.muted=true; vid.pause();
+    exitBtn.hidden=true;
+    showOverlay();
+  }
+
+  /* ── Deck: activate to load and watch ── */
+  deck.addEventListener('click',function(e){
+    var z=e.target.closest('.vid-zone'); if(!z)return;
+    e.stopPropagation(); commit(parseFloat(z.getAttribute('data-t')));
+  });
+
+  /* Every action has a mouse route: the chip is the pointer equivalent of
+     Escape, so a mouse user is never stranded inside a committed watch. */
+  exitBtn.addEventListener('click',function(e){e.stopPropagation();release();});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'||!committed)return;
+    var m=document.getElementById('vidModal');
+    if(m&&!m.hidden)return;              // Escape belongs to the modal when it is open
+    release();
+  });
+
+  vid.addEventListener('ended',release);
+
+  /* Pause when the player leaves the page area. Never start it on scroll. */
+  var visibilityObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if(!entry.isIntersecting&&!vid.paused)vid.pause();
+    });
+  }, { threshold: 0.15 });
+  visibilityObserver.observe(wrap);
+
+  /* The sidebar and the transcript are deliberate choices, so they go
+     straight to a committed watch rather than a silent preview. */
+  chapterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      commit(parseInt(btn.getAttribute('data-time')));
+    });
+  });
+  transcriptLines.forEach(function(line) {
+    line.addEventListener('click', function(e) {
+      e.stopPropagation();
+      commit(parseInt(line.getAttribute('data-time')));
+    });
+  });
+ 
+  // Highlight active chapter and transcript line during playback
+  vid.addEventListener('timeupdate', function() {
+    var currentTime = vid.currentTime;
+ 
+    // 1. Update active chapter button
+    var activeChapter = null;
+    chapterBtns.forEach(function(btn) {
+      var time = parseInt(btn.getAttribute('data-time'));
+      if (currentTime >= time) {
+        activeChapter = btn;
+      }
+    });
+    if (activeChapter) {
+      chapterBtns.forEach(function(btn) { btn.classList.remove('active');btn.removeAttribute('aria-current'); });
+      activeChapter.classList.add('active');
+      activeChapter.setAttribute('aria-current','true');
+    }
+ 
+    // 2. Update active transcript line
+    var activeLine = null;
+    transcriptLines.forEach(function(line) {
+      var start = parseInt(line.getAttribute('data-time'));
+      var end = parseInt(line.getAttribute('data-end'));
+      if (currentTime >= start && currentTime < end) {
+        activeLine = line;
+      }
+    });
+    if (activeLine) {
+      var lineChanged = !activeLine.classList.contains('active');
+      if (lineChanged) {
+        transcriptLines.forEach(function(line) { line.classList.remove('active');line.removeAttribute('aria-current'); });
+        activeLine.classList.add('active');
+        activeLine.setAttribute('aria-current','true');
+        
+        // Auto-scroll transcript container to keep the active line centered
+        var containerHeight = transcriptBody.clientHeight;
+        var lineTop = activeLine.offsetTop;
+        var lineHeight = activeLine.clientHeight;
+        transcriptBody.scrollTop = lineTop - (containerHeight / 2) + (lineHeight / 2);
+      }
+    }
+  });
+ 
+  /* Initial state */
+  showOverlay();
+})();
+
+/* ── MODAL CONTROLS ── */
+function openVidModal(){
+  var modal=document.getElementById('vidModal');
+  var mp=document.getElementById('vidModalPlayer');
+  if(modal.classList.contains('vid-modal-open'))return;
+  if(window.ensurePortfolioFilm)window.ensurePortfolioFilm(mp);
+  modal.hidden=false;
+  modal.__lastFocus=document.activeElement;
+  modal.__inerted=[];
+  var branch=modal;
+  while(branch&&branch!==document.body){
+    [].slice.call(branch.parentElement.children).filter(function(el){return el!==branch&&!el.hasAttribute('inert')}).forEach(function(el){
+      el.setAttribute('inert','');modal.__inerted.push(el);
+    });
+    branch=branch.parentElement;
+  }
+  modal.classList.add('vid-modal-open');
+  document.body.style.overflow='hidden';
+  mp.pause();if(mp.readyState>=1)mp.currentTime=0;
+  if(window.vbAnalytics){
+    window.vbAnalytics.resetVideo(mp);
+    window.vbAnalytics.track('video_open',{player_location:'hero_modal',video_id:'portfolio_film'});
+  }
+  document.getElementById('vidModalClose').focus();
+}
+function closeVidModal(){
+  var modal=document.getElementById('vidModal');
+  var mp=document.getElementById('vidModalPlayer');
+  if(!modal.classList.contains('vid-modal-open'))return;
+  mp.pause();
+  if(mp.readyState>=1)mp.currentTime=0;
+  modal.classList.remove('vid-modal-open');
+  modal.hidden=true;
+  document.body.style.overflow='';
+  (modal.__inerted||[]).forEach(function(el){el.removeAttribute('inert')});
+  modal.__inerted=[];
+  if(modal.__lastFocus)modal.__lastFocus.focus();
+}
+document.getElementById('vidModalClose').addEventListener('click',closeVidModal);
+document.getElementById('vidModal').addEventListener('click',function(e){
+  if(e.target===this) closeVidModal();
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') closeVidModal();
+  if(e.key==='Tab'){
+    var modal=document.getElementById('vidModal');
+    if(!modal.classList.contains('vid-modal-open'))return;
+    var items=modal.querySelectorAll('button:not([disabled]),video[controls],[tabindex]:not([tabindex="-1"])');
+    if(!items.length)return;
+    var first=items[0],last=items[items.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+const BASE="assets/briefs/";
+const B=[
+ {id:"01-c-class-trap",d:"1:57",p:"Inventory",c:"Your ABC analysis is hiding your best product",t:"The C-Class Trap",pr:"Read the breakdown",h:"abc-classification-seasonal-index-trap.html",cta:"Read the full breakdown",
+  k:["ABC ranks by <strong>annual consumption value</strong>: annual usage multiplied by unit cost. It is completely blind to demand <strong>pattern</strong>. That is what XYZ measures.",
+     "A high-value SKU selling 1 to 2 units a month gets classed C, then sells 18 in National Day week. Half its annual demand, invisible to a flat seasonal index.",
+     "<strong>CZ is the most dangerous quadrant in the matrix</strong>: high variability, low annual-consumption-value rank, almost never managed separately.",
+     "Fix: segment on ABC <em>and</em> XYZ. Nine zones, event-driven replenishment on the GCC calendar."]},
+ {id:"03-red-sea-math",d:"2:16",p:"Supply Chain Risk",c:"+14 days is not a delay",t:"The Red Sea Math",pr:"Read the breakdown",h:"red-sea-rerouting-planning-math.html",cta:"Read the full breakdown",
+  k:["Rates rose ~323% and Cape routing added ~14 days, but the transit time is not the expensive part.",
+     "14 extra days is <strong>14 days of inventory permanently on water</strong>. Cash converted to floating stock, not returned while the routing holds.",
+     "Safety stock scales with the <strong>standard deviation</strong> of lead time, not the mean. A lane swinging 38 to 52 days costs more buffer than a stable 52-day lane.",
+     "<strong>Slow and predictable beats fast and erratic.</strong> Chase consistency before speed."]},
+ {id:"04-state-your-level",d:"1:29",p:"Forecast Accuracy",c:"“95% accuracy”? Ask one question",t:"State Your Level",pr:"Run the MAPE calculator",h:"supply-chain-calculators.html",cta:"Run the MAPE calculator",
+  k:["Accuracy is 100 − MAPE, and <strong>MAPE at category-month is structurally better than at SKU-week</strong>. Item noise cancels when you aggregate.",
+     "Same business, same data, wildly different number. Without the level, the claim means nothing.",
+     "A <strong>percentage-point gain</strong> on the accuracy scale is not the same as a <strong>percentage reduction</strong> in error. Those get blurred constantly.",
+     "State three things every time: the metric, the aggregation level, the time bucket."]},
+ {id:"05-sop-meeting",d:"1:47",p:"S&OP Process",c:"A 3-hour meeting with no decision isn’t a meeting",t:"Fix the S&OP Cycle",status:"Illustrative operating design",note:"The 45-minute executive meeting in this brief is a target operating design, not a documented employer outcome. Compare the complete four-week governance model in the linked playbook.",pr:"Open the playbook",h:"sop-process-playbook.html",cta:"Open the S&OP playbook",
+  k:["Most S&amp;OP cycles fail on one thing: <strong>the pack arrives in the room instead of before it</strong>.",
+     "So 90 minutes get burned aligning on what the numbers are, and there is no energy left to decide anything.",
+     "The 4-week cycle: data &amp; demand → supply review → <strong>pre-S&amp;OP reconciliation where gaps close</strong> → executive S&amp;OP, decisions only.",
+     "The executive meeting exists to decide what pre-S&amp;OP could not close. Everything else is a failure of the prior three weeks."]},
+ {id:"06-safety-stock",d:"1:42",p:"Safety Stock",c:"9 of 10 safety stock numbers are wrong",t:"Half a Formula",status:"Technical explainer",note:"A method demonstration using Greasley's combined-variability model. It explains the maths and links to a calculator; it does not present an employer outcome.",pr:"Run the calculator",h:"supply-chain-calculators.html",cta:"Run the safety stock calculator",
+  k:["Most teams use <strong>Z × σ<sub>demand</sub> × √LT</strong>, which quietly assumes lead time is constant.",
+     "On a China → Jebel Ali lane, lead time is the least constant thing you own.",
+     "The full formula needs both terms: demand variability during lead time <strong>and</strong> demand × lead-time variability.",
+     "The lever nobody pulls: <strong>reducing lead-time variance cuts safety stock faster than reducing the average</strong>."]},
+ {id:"07-ai-exceptions",d:"2:05",p:"AI × Supply Chain",c:"AI won’t replace planners. It deletes 6 hours a day.",t:"The Exception Brain",pr:"Open the copilot",h:"ai-supply-chain-copilot.html",cta:"Open the AI copilot",
+  k:["Planners are paid to <strong>decide</strong> exceptions, not find them, yet finding them consumes the day.",
+     "Tens of thousands of events a month means teams triage by <strong>whoever shouts loudest</strong>, not by cost.",
+     "An exception brain reads every event and <strong>ranks disruptions by revenue impact</strong>. Five things that matter, not five thousand that might.",
+     "Human supervises agents: the agent detects and ranks, the human judges and negotiates. The boring half gets deleted."]},
+ {id:"08-six-warehouses",d:"1:57",p:"Network Design",c:"6 warehouses, same safety stock: you paid 6 times",t:"Risk Pooling",pr:"Open the optimizer",h:"multi-echelon-inventory-optimizer.html",cta:"Open the network optimizer",
+  k:["Centralise and the demand variability of independent locations <strong>partially cancels</strong>.",
+     "Network buffer scales with the <strong>square root of the number of locations</strong>, not the count. Six locations need about 2.45 buffers, not six.",
+     "But centralising adds outbound lead time to the store. It is a two-dial decision, not a slogan.",
+     "GCC answer: <strong>central JAFZA hub holds the pooled buffer</strong>, regional nodes hold cycle stock plus thin cover. ~25% lower carrying cost at 98% service."]},
+ {id:"09-seven-vendors",d:"2:10",p:"Cost Reduction",c:"We didn’t negotiate harder",t:"7 Vendors Became 3",status:"Historical case narrative",note:"Resume-backed outcomes from these import operations are 20% fewer freight errors and 25% better on-time delivery. The 30% air-freight-cost and 98% documentation figures spoken in the earlier film remain contextual case claims, not current headline proof.",pr:"Open the scorecard",h:"supply-chain-scorecard.html",cta:"Open the supply chain scorecard",
+  k:["Seven partners on China → MENA/GCC lanes meant every one got a slice too small to earn a real rate.",
+     "<strong>Consolidate to three</strong>: volume per partner triples, rates move, and accountability finally has a name.",
+     "<strong>Most air freight is not urgent. It is late.</strong> Fix the planning horizon and much of it moves to sea without touching service.",
+     "Scorecards where performance affects next quarter’s allocation. In my documented import operations, the outcome was <strong>20% fewer freight errors and 25% better OTD</strong>."]},
+ {id:"10-build-the-thing",d:"2:10",p:"Career",c:"The hiring gap isn’t planners who know Excel",t:"Build the Thing",pr:"See all 17 projects",h:"#projects",cta:"See all 17 live projects",
+  k:["The old split: domain people who cannot build, engineers who do not know what safety stock protects against. Both ship half a solution.",
+     "You no longer need a data team to ship a planning tool. <strong>One planner who understands S&amp;OP and can wire an API</strong> ships it in a week.",
+     "Seventeen live projects: S&amp;OP copilot, GCC surge forecaster, multi-echelon optimiser, OTIF platform on 36K+ events, ReAct agent.",
+     "<strong>Domain depth + build capability</strong> is the combination nobody is hiring for yet."]},
+ {id:"11-27-steps",d:"1:46",p:"Process Architecture",c:"27 steps. 3 always break.",t:"Demand to Delivery",pr:"Open the flow map",h:"demand-to-delivery-flow.html",cta:"Open the 27-step flow",
+  k:["Ask five people to name your demand-to-delivery chain and you get five different chains. That <em>is</em> the root cause.",
+     "<strong>Break 1</strong>: forecast to supply plan. The number changes and nobody logs who or why. Forecast accountability dies there.",
+     "<strong>Break 2</strong>: customs. 98% document accuracy sounds fine until you realise the 2% is holding a container.",
+     "<strong>Break 3</strong>: last mile. Stock is “in the network” and still not sellable. Availability is measured at the shelf."]}
+];
+
+/* Every brief is listed, in the order above. Those carrying a target design
+   or a technical demonstration rather than a live operating outcome declare
+   it through `status` and `note`. */
+
+const rail=document.getElementById('ev-index');
+if(!rail) return;
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* Every brief is listed. The three-card rail hid seven of these behind
+   arrows that had nothing to scroll, and the posters only repeated the
+   claim already written beneath them. */
+rail.innerHTML=B.map((b,i)=>`
+  <article class="ev-row" data-i="${i}">
+    <h3 style="margin:0">
+      <button type="button" class="ev-head" id="ev-head-${i}"
+              aria-expanded="false" aria-controls="ev-panel-${i}">
+        <span class="ev-slug">${esc(b.p)}<b>${esc(b.d)}</b></span>
+        <span>
+          <span class="ev-claim">${esc(b.c)}</span>
+          <span class="ev-thesis">${b.k[0]}</span>
+          ${b.status?`<span class="ev-status">${esc(b.status)}</span>`:''}
+        </span>
+        <span class="ev-chev" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </h3>
+    <div class="ev-panel" id="ev-panel-${i}" role="region" aria-labelledby="ev-head-${i}">
+      <div class="ev-panelin"><div class="ev-inner">
+        <ul class="ev-take">${b.k.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>
+        ${b.note?`<p class="ev-note">${esc(b.note)}</p>`:''}
+        <div class="ev-acts">
+          <button type="button" class="ev-watch" data-watch="${i}"
+                  aria-haspopup="dialog" aria-controls="bf-theater">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Watch the ${esc(b.d)} film
+          </button>
+          <a class="ev-open-tool" href="${esc(b.h)}">${esc(b.cta)}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div></div>
+    </div>
+  </article>`).join('');
+
+document.getElementById('bf-count').textContent=
+  B.length+' positions · '+B.filter(b=>b.status).length+' carry an evidence label';
+
+/* One row open at a time: a long list where everything expands turns into
+   a wall no one reads. */
+function setRow(row,on){
+  const p=row.querySelector('.ev-panel'),inner=row.querySelector('.ev-inner');
+  row.classList.toggle('ev-open',on);
+  row.querySelector('.ev-head').setAttribute('aria-expanded',on?'true':'false');
+  if(on){
+    p.style.height=inner.getBoundingClientRect().height+'px';
+    p.addEventListener('transitionend',function done(e){
+      if(e.propertyName!=='height')return;
+      p.removeEventListener('transitionend',done);
+      /* Guarded: if this row was closed again before the open transition
+         finished, the late event must not spring it back open. */
+      if(row.classList.contains('ev-open'))p.style.height='auto';
+    });
+  }else{
+    p.style.height=p.getBoundingClientRect().height+'px';
+    requestAnimationFrame(()=>{p.style.height='0px'});
+  }
+}
+rail.addEventListener('click',e=>{
+  const head=e.target.closest('.ev-head');
+  if(!head)return;
+  const row=head.closest('.ev-row'),wasOpen=row.classList.contains('ev-open');
+  rail.querySelectorAll('.ev-row.ev-open').forEach(r=>setRow(r,false));
+  if(!wasOpen){
+    setRow(row,true);
+    if(window.gtag)gtag('event','brief_expand',{event_category:'engagement',event_label:B[+row.dataset.i].t});
+  }
+});
+
+const th=document.getElementById('bf-theater'),tv=document.getElementById('bf-tvid');
+let last=null,inerted=[];
+const focusable=()=>[...th.querySelectorAll('a[href],button:not([disabled]),video[controls],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden);
+function isolatePage(on){
+  if(on){
+    var branch=th;inerted=[];
+    while(branch&&branch!==document.body){
+      [...branch.parentElement.children].filter(el=>el!==branch&&!el.hasAttribute('inert')).forEach(el=>{
+        el.setAttribute('inert','');inerted.push(el);
+      });
+      branch=branch.parentElement;
+    }
+  }else{
+    inerted.forEach(el=>el.removeAttribute('inert'));inerted=[];
+  }
+}
+th.addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||!th.classList.contains('bf-open'))return;
+  const items=focusable();if(!items.length)return;
+  const first=items[0],lastItem=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastItem.focus()}
+  else if(!e.shiftKey&&document.activeElement===lastItem){e.preventDefault();first.focus()}
+});
+function open(i){
+  const b=B[i];last=document.activeElement;
+  document.getElementById('bf-track').src=BASE+b.id+'.en.vtt';
+  tv.src=BASE+b.id+'.mp4';tv.poster=BASE+b.id+'.jpg';tv.load();
+  tv.setAttribute('aria-label',b.t+' planning brief');
+  document.getElementById('bf-teyebrow').textContent=b.p+' brief';
+  document.getElementById('bf-ttitle').textContent=b.t;
+  /* Only the briefs carrying a target design or a technical demonstration
+     have a note. The rest must not render an empty evidence rule. */
+  const ev=document.getElementById('bf-evidence');
+  ev.textContent=b.note||'';ev.hidden=!b.note;
+  document.getElementById('bf-take').innerHTML=b.k.map(x=>`<li>${x}</li>`).join('');
+  const cta=document.getElementById('bf-tcta');
+  cta.href=b.h;document.getElementById('bf-tctatext').textContent=b.cta;
+  th.classList.add('bf-open');document.body.style.overflow='hidden';isolatePage(true);
+  tv.play().catch(()=>{});document.getElementById('bf-tclose').focus();
+  if(window.gtag)gtag('event','brief_open',{event_category:'engagement',event_label:b.t});
+}
+function close(){
+  if(!th.classList.contains('bf-open'))return;
+  th.classList.remove('bf-open');tv.pause();tv.removeAttribute('src');tv.load();
+  document.body.style.overflow='';isolatePage(false);
+  if(last)last.focus();
+}
+rail.addEventListener('click',e=>{
+  const w=e.target.closest('[data-watch]');
+  if(w)open(+w.getAttribute('data-watch'));
+});
+document.getElementById('bf-tclose').onclick=close;
+document.getElementById('bf-tcta').addEventListener('click',close);
+th.addEventListener('click',e=>{if(e.target===th)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&th.classList.contains('bf-open'))close()});
+});
+</script>
+<script>
+(function(){
+const BASE="assets/demos/";
+const D=[
+ {id:"safety-stock",d:"1:03",e:"Safety Stock",c:"One field changed the buffer by 4.6×",
+  t:"The term everyone drops",pr:"Run the calculator",h:"supply-chain-calculators.html",cta:"Open the calculator",
+  k:["The full formula is <strong>Z × √(LT·σ<sub>d</sub>² + D²·σ<sub>LT</sub>²)</strong>. Most planning systems only ever populate the first term.",
+     "With lead-time variability set to zero, the assumption baked into most systems, the calculator returns <strong>879 units</strong>.",
+     "Set it to the six days that lane actually swings, and the same inputs return <strong>4,056 units</strong>. Days of cover go 2.2 → 10.1.",
+     "Same service level, same demand. <strong>Reducing lead-time variance cuts safety stock faster than reducing lead time itself.</strong>"]},
+ {id:"risk-pooling",d:"0:53",e:"Network Design",c:"Six buffers, or one",
+  t:"Risk pooling, priced",pr:"Open the optimizer",h:"multi-echelon-inventory-optimizer.html",cta:"Open the optimizer",
+  k:["Decentralised, every node buffers against the full 30-day China lead time on its own: <strong>97 units, AED 4,365</strong> of capital.",
+     "Nobody is wrong individually. Each node protects itself correctly. They are just all protecting against the same variability, separately.",
+     "Pool it into the JAFZA hub and the network needs <strong>83 units, AED 3,735</strong>.",
+     "Service level never moves. Pooling scales with the <strong>square root of the number of locations</strong>, not the count."]},
+ {id:"demand-to-delivery",d:"0:55",e:"Process Architecture",c:"27 steps, 8 functions, 3 that break",
+  t:"Demand to delivery, drawn",pr:"Open the flow map",h:"demand-to-delivery-flow.html",cta:"Open the flow map",
+  k:["Ask five people to name your demand-to-delivery chain and you get five different chains. That <em>is</em> the root cause of most escalations.",
+     "Every one of the 27 steps carries its owner, inputs, outputs, lead time, and <strong>how it fails</strong>.",
+     "On “Finalise Demand Plan” the failure mode reads: a plan agreed but not binding. <strong>If it can be overridden downstream without a decision log, everything after it is theatre.</strong>",
+     "You cannot fix a process you have never drawn."]},
+ {id:"ml-forecasting",d:"1:00",e:"Forecasting",c:"Demand is a function of decisions",
+  t:"Price, media and calendar as features",pr:"Open the engine",h:"ml-demand-forecasting.html",cta:"Open the forecasting engine",
+  k:["The engine reads <strong>price elasticity, marketing spend and the GCC seasonal calendar</strong> as live features rather than extrapolating history.",
+     "Put a <strong>25% discount</strong> on the line and elasticity moves volume. A statistical forecast trained on history alone cannot see a commercial decision coming.",
+     "Add <strong>AED 20K</strong> of media and land it in <strong>Ramadan</strong>, and three commercial levers are moving at once.",
+     "Error rises as the scenario gets more volatile, and that is honest: the model is pricing uncertainty it can actually name."]},
+];
+
+const rail=document.getElementById('dm-rail');
+if(!rail) return;
+rail.innerHTML=D.map((b,i)=>`
+  <button class="dm-card" data-i="${i}" aria-label="Play demo: ${b.t}">
+    <span class="dm-media">
+      <img src="${BASE}${b.id}.jpg" alt="" loading="lazy" width="960" height="540">
+      <video muted loop playsinline preload="none" data-src="${BASE}${b.id}.mp4" aria-hidden="true"></video>
+      <span class="dm-scrim"></span>
+      <span class="dm-live"><span class="dm-dot"></span>Live tool</span>
+      <span class="dm-dur">${b.d}</span>
+      <span class="dm-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="dm-cap">
+        <span class="dm-claim">${b.c}</span>
+        <span class="dm-proof">${b.pr} →</span>
+      </span>
+    </span>
+  </button>`).join('');
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let cur=null;
+  const stop=c=>{const v=c.querySelector('video');v.pause();c.classList.remove('dm-on')};
+  rail.querySelectorAll('.dm-card').forEach(card=>{
+    const v=card.querySelector('video');
+    const go=()=>{
+      if(cur&&cur!==card)stop(cur);
+      if(!v.src)v.src=v.dataset.src;
+      v.currentTime=0;v.play().then(()=>card.classList.add('dm-on')).catch(()=>{});
+      cur=card;
+    };
+    card.addEventListener('mouseenter',go);
+    card.addEventListener('focus',go);
+    card.addEventListener('mouseleave',()=>stop(card));
+    card.addEventListener('blur',()=>stop(card));
+  });
+}
+
+const prev=document.getElementById('dm-prev'),next=document.getElementById('dm-next');
+const step=()=>(rail.querySelector('.dm-card')?.offsetWidth||420)+20;
+prev.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+next.onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+const sync=()=>{prev.disabled=rail.scrollLeft<8;next.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8};
+rail.addEventListener('scroll',sync,{passive:true});sync();
+
+const th=document.getElementById('dm-theater'),tv=document.getElementById('dm-tvid');
+let last=null;
+function open(i){
+  const b=D[i];last=document.activeElement;
+  tv.src=BASE+b.id+'.mp4';tv.poster=BASE+b.id+'.jpg';
+  document.getElementById('dm-teyebrow').textContent=b.e;
+  document.getElementById('dm-ttitle').textContent=b.t;
+  document.getElementById('dm-take').innerHTML=b.k.map(x=>`<li>${x}</li>`).join('');
+  const cta=document.getElementById('dm-tcta');
+  cta.href=b.h;document.getElementById('dm-tctatext').textContent=b.cta;
+  th.classList.add('dm-open');document.body.style.overflow='hidden';
+  tv.play().catch(()=>{});document.getElementById('dm-tclose').focus();
+  if(window.gtag)gtag('event','demo_open',{event_category:'engagement',event_label:b.t});
+}
+function close(){
+  th.classList.remove('dm-open');tv.pause();tv.removeAttribute('src');tv.load();
+  document.body.style.overflow='';if(last)last.focus();
+}
+rail.addEventListener('click',e=>{const c=e.target.closest('.dm-card');if(c)open(+c.dataset.i)});
+document.getElementById('dm-tclose').onclick=close;
+th.addEventListener('click',e=>{if(e.target===th)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&th.classList.contains('dm-open'))close()});
+})();
+</script>
+<script>
+/* Cinematic band director (ported from the legacy homepage).
+   Each band owns a segment of its film (data-vstart / data-vwindow) and loops
+   only inside it. Off-screen bands stay paused. Phones, save-data, slow
+   connections and ?static=1 keep the poster and never fetch the clip. */
+(function(){
+  var st=/static=1/.test(location.search);
+  var bands=[].slice.call(document.querySelectorAll('.plt-section[data-vstart]'));
+  if(!bands.length)return;
+  var mm=function(q){return window.matchMedia&&window.matchMedia(q).matches};
+  var conn=navigator.connection||{};
+  var stills=st||mm('(max-width: 820px)')||conn.saveData===true||/^(slow-2g|2g|3g)$/.test(conn.effectiveType||'');
+  var still=mm('(prefers-reduced-motion: reduce)');
+  function poster(band){
+    if(band.__posted)return;band.__posted=true;
+    var p=band.getAttribute('data-poster');if(!p)return;
+    band.style.setProperty('--poster','url("'+p+'")');
+    /* The band background is the poster: a video poster ignores object-fit and would letterbox. */
+  }
+  if(st||!('IntersectionObserver' in window)){bands.forEach(poster);}
+  else{
+    var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){poster(e.target);po.unobserve(e.target)}})},{rootMargin:'900px 0px'});
+    bands.forEach(function(b){po.observe(b)});
+  }
+  if(stills||!('IntersectionObserver' in window))return;
+  function director(band){
+    var vid=band.querySelector('.plt-video');if(!vid)return null;
+    var start=parseFloat(band.getAttribute('data-vstart'))||0;
+    var win=parseFloat(band.getAttribute('data-vwindow'))||20;
+    var ready=false,kicked=false;
+    function seat(){
+      var dur=vid.duration;if(!dur||!isFinite(dur))return;
+      if(start>=dur)start=Math.max(0,dur-win);
+      var end=Math.min(start+win,dur);
+      if(vid.currentTime<start||vid.currentTime>=end){try{vid.currentTime=start}catch(e){}}
+    }
+    vid.addEventListener('loadedmetadata',function(){ready=true;seat()});
+    vid.addEventListener('playing',function(){band.classList.add('plt-live')});
+    vid.addEventListener('timeupdate',function(){
+      var dur=vid.duration;if(!dur||!isFinite(dur))return;
+      if(vid.currentTime>=Math.min(start+win,dur)){try{vid.currentTime=start}catch(e){}}
+    });
+    return{
+      enter:function(){
+        poster(band);
+        if(!kicked){kicked=true;vid.load()}
+        if(ready)seat();
+        if(still)return;
+        var p=vid.play();if(p&&p.catch)p.catch(function(){});
+      },
+      leave:function(){vid.pause()}
+    };
+  }
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+    var d=e.target.__pltDirector;if(!d)return;
+    if(e.isIntersecting)d.enter();else d.leave();
+  })},{rootMargin:'200px 0px',threshold:0.01});
+  bands.forEach(function(b){var d=director(b);if(!d)return;b.__pltDirector=d;obs.observe(b)});
+})();
+/* "Watch the film" buttons open the film modal; without JS they scroll to the film. */
+[].forEach.call(document.querySelectorAll('[data-film-open]'),function(a){
+  a.addEventListener('click',function(e){
+    if(typeof openVidModal==='function'){e.preventDefault();openVidModal();}
+  });
+});
+
+</script>
+</body></html>
