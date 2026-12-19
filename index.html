@@ -408,6 +408,9 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 #demos .dm-cap{display:block;position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px}
 #demos .dm-claim{display:block;font:700 17px/1.3 Inter,sans-serif;margin:0 0 6px;color:var(--ink)}
 #demos .dm-proof{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}
+#demos .dm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+#demos .dm-tags span{font:500 10px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mute);padding:3px 7px;border:1px solid var(--line2);background:rgba(6,10,18,.7)}
+@media (max-width:600px){#demos .dm-tags{display:none}}
 #dm-theater{position:fixed;inset:0;z-index:9991;display:none;background:rgba(6,10,18,.95);backdrop-filter:blur(18px);padding:30px 24px;overflow-y:auto}
 #dm-theater.dm-open{display:grid;place-items:center}
 #dm-theater .dm-tin{max-width:1120px;width:100%}
@@ -1220,6 +1223,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&th.classList.contains('bf-op
 (function(){
 const BASE="assets/demos/";
 const D=[
+ {id:"dubai-property-atlas",d:"0:08",e:"Property Data",c:"Every DLD residential project in Dubai, on one map",
+  t:"Dubai Property Atlas",pr:"Open the live atlas",h:"https://dubai-property-atlas.vercel.app/",cta:"Open the live atlas",
+  tg:["MapLibre","DLD open data","Python","JS"],
+  k:["Every DLD residential project in Dubai on one map: <strong>1,892 projects</strong> from the DLD status register (15 Dec 2026).",
+     "Each project carries <strong>real DLD sale prices and rents</strong>.",
+     "Open a tower and walk it <strong>floor by floor, down to the unit</strong>.",
+     "Built with MapLibre, DLD open data, Python and JS."]},
  {id:"safety-stock",d:"1:03",e:"Safety Stock",c:"One field changed the buffer by 4.6×",
   t:"The term everyone drops",pr:"Run the calculator",h:"supply-chain-calculators.html",cta:"Open the calculator",
   k:["The full formula is <strong>Z × √(LT·σ<sub>d</sub>² + D²·σ<sub>LT</sub>²)</strong>. Most planning systems only ever populate the first term.",
@@ -1259,7 +1269,8 @@ rail.innerHTML=D.map((b,i)=>`
       <span class="dm-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
       <span class="dm-cap">
         <span class="dm-claim">${b.c}</span>
-        <span class="dm-proof">${b.pr} →</span>
+        <span class="dm-proof">${b.pr} →</span>${b.tg?`
+        <span class="dm-tags">${b.tg.map(x=>`<span>${x}</span>`).join('')}</span>`:''}
       </span>
     </span>
   </button>`).join('');
@@ -1299,6 +1310,7 @@ function open(i){
   document.getElementById('dm-take').innerHTML=b.k.map(x=>`<li>${x}</li>`).join('');
   const cta=document.getElementById('dm-tcta');
   cta.href=b.h;document.getElementById('dm-tctatext').textContent=b.cta;
+  if(/^https?:/.test(b.h)){cta.target='_blank';cta.rel='noopener'}else{cta.removeAttribute('target');cta.removeAttribute('rel')}
   th.classList.add('dm-open');document.body.style.overflow='hidden';
   tv.play().catch(()=>{});document.getElementById('dm-tclose').focus();
   if(window.gtag)gtag('event','demo_open',{event_category:'engagement',event_label:b.t});
