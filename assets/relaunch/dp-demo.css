@@ -1,7 +1,7 @@
 /* Planning simulator, ported from the Dec 2026 legacy homepage onto the cobalt system. */
 #dp-demo{--t1:#F4F6F3;--t2:#A6AFB4;--t3:#6C7684;--brd:rgba(141,176,255,.14);--brd2:rgba(141,176,255,.28);--bg0:#060A12;--bg1:#060A12;--bg2:#0A101C;--bg3:#0D1524;--bg4:#14203A;--teal:#8DB0FF;--gold:#F5B544;--rose:#F04A3A;--indigo:#4C7DFF;--sky:#8DB0FF;--sky-g:rgba(141,176,255,.10);--indigo-g:rgba(76,125,255,.12);--green:#2FD3A0;--sh:none;padding:110px 0;background:var(--bg2);border-top:1px solid var(--brd)}
 #dp-demo [class],#dp-demo [style]{border-radius:0!important}
-#dp-demo .prob-icon{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--blue2,#8DB0FF);border:1px solid var(--brd2);width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;background:none}
+#dp-demo .prob-icon{font:600 12px var(--fm,monospace);letter-spacing:.08em;color:var(--blue2,#8DB0FF);border:1px solid var(--brd2);width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;background:none}
 #dp-demo .demo-tab.active{background:#8DB0FF!important;color:#060A12!important;border-color:#8DB0FF!important}
 #dp-demo .game-container{background:#0D1524!important;box-shadow:none!important}
 #dp-demo .demo-tabs{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:4px;margin:40px 0 32px;border:1px solid var(--brd);flex-wrap:wrap;}
