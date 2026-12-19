@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lab · Vinayak Bhadani | Demand planning and AI, GCC</title>
+<meta name="description" content="Interactive lab by Vinayak Bhadani: a live GCC trade map, the five questions every demand plan must answer, a safety-stock cash model and public AI and forecasting builds.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://vinayakbhadani.com/lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Lab · Vinayak Bhadani | Demand planning and AI, GCC">
+<meta property="og:description" content="Interactive lab by Vinayak Bhadani: a live GCC trade map, the five questions every demand plan must answer, a safety-stock cash model and public AI and forecasting builds.">
+<meta property="og:url" content="https://vinayakbhadani.com/lab/">
+<meta property="og:image" content="https://vinayakbhadani.com/lab/og-lab.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Lab · Vinayak Bhadani | Demand planning and AI, GCC">
+<meta name="twitter:description" content="Interactive lab by Vinayak Bhadani: a live GCC trade map, the five questions every demand plan must answer, a safety-stock cash model and public AI and forecasting builds.">
+<meta name="twitter:image" content="https://vinayakbhadani.com/lab/og-lab.jpg">
+<link rel="icon" href="/assets/brand/supplymind-mark.svg" type="image/svg+xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-08JD9489HY"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());try{var _vq=location.search;if(/[?&]internal=off\b/.test(_vq))localStorage.removeItem('vb_internal');else if(/[?&]internal=1\b/.test(_vq))localStorage.setItem('vb_internal','1');if(localStorage.getItem('vb_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(_e){}if(/\/index\.html$/.test(location.pathname)&&history.replaceState)history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.search+location.hash);gtag('config','G-08JD9489HY');
+</script>
+<script src="/assets/js/analytics.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://vinayakbhadani.com/lab/#page","url":"https://vinayakbhadani.com/lab/","name":"The Lab · Vinayak Bhadani | Demand planning and AI, GCC","description":"Interactive lab by Vinayak Bhadani: a live GCC trade map, the five questions every demand plan must answer, a safety-stock cash model and public AI and forecasting builds.","isPartOf":{"@id":"https://vinayakbhadani.com/#website"},"about":{"@id":"https://vinayakbhadani.com/#person"},"inLanguage":"en-GB"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"The Lab","item":"https://vinayakbhadani.com/lab/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab/style.css">
+<link rel="stylesheet" href="/lab/intro.css">
+</head>
+<body>
+<div id="cursor" aria-hidden="true"><span class="dot"></span><span class="ring"><em id="clabel"></em></span></div>
+<div id="blade" aria-hidden="true"></div>
+
+<header class="top" id="top">
+ <a class="mark" href="/" aria-label="Vinayak Bhadani, home"><img src="/assets/brand/supplymind-mark.svg" alt="" width="26" height="26"><i>Vinayak Bhadani</i></a>
+ <nav class="menu" id="menu" aria-label="Primary"><a href="/">Home</a><a href="/consulting/">Consulting</a><a href="/career/">Career Lab</a><a href="/#work">Work</a><a href="/lab/" class="on" aria-current="page">Lab</a><a href="/insights.html">Insights</a><a href="/ask/">Ask</a></nav>
+ <a class="bl bl-solid" href="/consulting/" data-cursor="Book"><span>Book a forecast audit</span></a>
+ <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main>
+<section class="hero ink" id="hero">
+ <canvas id="map3d" aria-hidden="true"></canvas>
+ <div class="hero-grid">
+  <div class="hero-copy">
+   <p class="type-hook" id="typeHook" aria-hidden="true"><span class="type-txt" id="typeTxt"></span><span class="type-hand" id="typeHand"></span></p>
+   <p class="label"><span class="pip"></span>The Lab · Demand planning × AI × Supply chain · Dubai</p>
+   <h1 class="display"><span class="l"><span>Planning is a</span></span><span class="l"><span><em>decision</em> system.</span></span></h1>
+   <p class="lede">I'm Vinayak Bhadani. I turn demand-planning ambiguity into decisions a team can defend, then build the tools that make the next decision faster. Everything I publish says what worked and what didn't.</p>
+   <p class="hero-creative">The hands-on side of my work. Try the models here, then <a class="tl" href="/consulting/" data-cursor="Audit">book a forecast audit</a>.</p>
+   <div class="actions">
+    <a class="bl bl-solid" href="#system" data-cursor="Explore"><span>Explore the system</span></a>
+    <a class="tl" href="#work" data-cursor="View">Selected work</a>
+    <a class="tl" href="/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf" data-cursor="PDF">Download resume</a>
+   </div>
+  </div>
+ </div>
+ <div class="hero-foot"><span>CISCP · CISCM · CPIM in progress, expected May 2027</span><span>MBA in Global Logistics and Supply Chain Management</span><span>Regional Demand Planner, Johnson &amp; Johnson (GCC)</span><a href="#system" class="scroll" data-cursor="Scroll">Scroll ↓</a></div>
+</section>
+
+
+
+<section class="paper intro" id="about">
+ <div class="wrap two">
+  <figure class="print">
+   <div class="frame"><img src="assets/img/profile-photo.webp" alt="Portrait of Vinayak Bhadani"></div>
+   <figcaption><span class="rs-name">Vinayak <b>Bhadani</b></span><span>Dubai, UAE</span>
+    <span class="rs-sentence" id="roleSwap" aria-live="polite"><span class="rs-w">I'm&nbsp;</span><span class="rs-w rs-role" id="rsRole"><span class="art">a</span> Demand Planner</span></span>
+   </figcaption>
+  </figure>
+  <div class="intro-txt">
+   <p class="label dark">01 · About</p>
+   <p class="statement">Most forecasts are judged by how confident they look. I judge mine by what happens when they <em>meet the shelf</em>.</p>
+   <div class="cols">
+    <p>I am Regional Demand Planner at Johnson &amp; Johnson (GCC), planning orthopaedic implant demand and distribution across the region. Before that I planned a multi-brand fragrance retail network across the UAE, KSA and Oman, and before that distribution and logistics at ANDS: purchase order to customs, about 100,000 units a month.</p>
+    <p>Around the day job I build planning tools, AI copilots and simulations, and publish them. If a model doesn't beat a naive baseline out of sample, the page says so. That habit is the product.</p>
+    <p class="proof">Proof: my own trading strategy beat buy-and-hold by +0.27 Sharpe on the tuning window, then failed when run once out of sample. <a class="tl" href="/walk-forward-validation-trading-strategies.html" data-cursor="Read">I published the walk-forward test</a>.</p>
+   </div>
+   <dl class="facts">
+    <div><dt>On-time delivery, ANDS</dt><dd data-count="25" data-prefix="+" data-suffix="%">+25%</dd></div>
+    <div><dt>Freight errors, ANDS</dt><dd data-count="20" data-prefix="−" data-suffix="%">−20%</dd></div>
+    <div><dt>Public repositories</dt><dd data-count="19">19</dd></div>
+    <div><dt>Free calculators</dt><dd data-count="6">6</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="ink system" id="system">
+ <div class="wrap">
+  <div class="sec-h"><p class="label">02 · The operating system</p><h2 class="h2">Five questions every <em>plan</em> has to answer.</h2></div>
+  <div class="os">
+   <ol class="os-nodes" role="tablist" aria-label="Planning stages">
+    <li><button role="tab" aria-selected="true" data-i="0" data-cursor="Select"><span>01</span>Demand sensing</button></li>
+    <li><button role="tab" aria-selected="false" data-i="1" data-cursor="Select"><span>02</span>Forecasting</button></li>
+    <li><button role="tab" aria-selected="false" data-i="2" data-cursor="Select"><span>03</span>Inventory</button></li>
+    <li><button role="tab" aria-selected="false" data-i="3" data-cursor="Select"><span>04</span>S&amp;OP</button></li>
+    <li><button role="tab" aria-selected="false" data-i="4" data-cursor="Select"><span>05</span>Distribution</button></li>
+   </ol>
+   <div class="os-stage">
+    <svg class="flow" viewBox="0 0 600 360" aria-hidden="true">
+     <g class="lanes" fill="none">
+      <path id="ln0" d="M40 300 C 160 300, 160 180, 300 180"/><path id="ln1" d="M40 60 C 160 60, 160 180, 300 180"/>
+      <path id="ln2" d="M300 180 C 420 180, 420 80, 560 80"/><path id="ln3" d="M300 180 L 560 180"/><path id="ln4" d="M300 180 C 420 180, 420 290, 560 290"/>
+     </g>
+     <g class="nodes"><circle cx="40" cy="300" r="5"/><circle cx="40" cy="60" r="5"/><circle cx="300" cy="180" r="13" class="core"/><circle cx="560" cy="80" r="5"/><circle cx="560" cy="180" r="5"/><circle cx="560" cy="290" r="5"/></g>
+     <g class="tags"><text x="40" y="330">SELL-OUT</text><text x="40" y="40">PROMO CALENDAR</text><text x="300" y="222" text-anchor="middle" id="coreTag">SIGNAL</text><text x="560" y="60" text-anchor="end">STORE A</text><text x="560" y="166" text-anchor="end">HUB</text><text x="560" y="320" text-anchor="end">EXPORT</text></g>
+     <g id="packets"></g>
+    </svg>
+    <div class="os-card" aria-live="polite">
+     <p class="label dim" id="osQ">Question 01</p>
+     <h3 id="osT">What is demand actually doing?</h3>
+     <dl>
+      <div><dt>Method</dt><dd id="osM">Clean sell-out, separate promotions and calendar shifts like Ramadan, flag stock-outs that hide demand.</dd></div>
+      <div><dt>Decision</dt><dd id="osD">Which signals go into the baseline, which get handled as overrides.</dd></div>
+      <div><dt>Proof</dt><dd id="osP"><a class="tl light" href="/ramadan-demand-planning-gcc.html">Ramadan demand planning</a></dd></div>
+     </dl>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="paper sim" id="simulator">
+ <div class="wrap">
+  <div class="sec-h"><p class="label dark">03 · Try it</p><h2 class="h2">Move the inputs. <em>Watch the cash.</em></h2>
+   <p class="sec-s">A small safety-stock and reorder model. Change variability, lead time and service target, and see what availability costs.</p></div>
+  <div class="sim-grid">
+   <form class="controls" id="simf" aria-label="Scenario inputs">
+    <label>Average weekly demand <output id="o_d">400</output> units<input type="range" id="d" min="100" max="1500" step="50" value="400"></label>
+    <label>Demand variability (CV) <output id="o_cv">35</output>%<input type="range" id="cv" min="5" max="90" step="5" value="35"></label>
+    <label>Supplier lead time <output id="o_lt">6</output> weeks<input type="range" id="lt" min="1" max="16" step="1" value="6"></label>
+    <label>Target service level <output id="o_sl">95</output>%<input type="range" id="sl" min="80" max="99.5" step="0.5" value="95"></label>
+    <label>Promotion uplift, next 4 weeks <output id="o_pr">0</output>%<input type="range" id="pr" min="0" max="80" step="5" value="0"></label>
+    <label>Unit cost <output id="o_c">45</output> AED<input type="range" id="c" min="5" max="300" step="5" value="45"></label>
+    <button type="button" class="tl" id="reset">Reset scenario</button>
+   </form>
+   <div class="readout">
+    <div class="kpis">
+     <div><span>Safety stock</span><b id="r_ss">·</b><i>units</i></div>
+     <div><span>Reorder point</span><b id="r_rop">·</b><i>units</i></div>
+     <div><span>Cash in safety stock</span><b id="r_cash">·</b><i>AED</i></div>
+    </div>
+    <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="Projected demand with confidence band"><g id="grid"></g><path id="band"/><path id="line"/><path id="ropl"/><text id="ropt" x="636" y="0" text-anchor="end">REORDER POINT</text></svg>
+    <p class="explain" id="explain">·</p>
+    <p class="note">Illustrative model. Normal-demand approximation, not employer data.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ink work" id="work">
+ <div class="wrap">
+  <div class="sec-h"><p class="label">04 · Selected work</p><h2 class="h2">Built, shipped, <em>and measured.</em></h2></div>
+  <ul class="index" id="index">
+   <li><a href="https://sop-copilot.vercel.app" data-cursor="Open" data-media="/assets/video/cards/01-supplymind.mp4"><span class="n">01</span><span class="t">SupplyMind</span><span class="d">AI S&amp;OP copilot that writes the Monday meeting brief</span><span class="y">S&amp;OP · AI</span><span class="go">↗</span></a></li>
+   <li><a href="/alphaos/" data-cursor="Read" data-img="assets/img/alphaos.webp"><span class="n">02</span><span class="t">AlphaOS</span><span class="d">Four research agents, walk-forward tested. It lost to buy-and-hold, and I published that</span><span class="y">Agentic AI</span><span class="go">↗</span></a></li>
+   <li><a href="https://github.com/Vinayak682/gcc-demand-forecasting-benchmark" target="_blank" rel="noopener" data-cursor="Code" data-img="assets/img/gcc-benchmark.webp"><span class="n">03</span><span class="t">GCC Forecasting Benchmark</span><span class="d">On a synthetic GCC panel, a Hijri-aware calendar cut WAPE 38.9% → 33.8% and bias +8.95% → −3.31%. CI fails the build if it regresses</span><span class="y">Forecasting</span><span class="go">↗</span></a></li>
+   <li><a href="/gcc-nexus-control-tower.html" data-cursor="Play" data-media="/assets/video/cards/04-gambit.mp4"><span class="n">04</span><span class="t">GCC Planning Gambit</span><span class="d">Sixty disruption scenarios across ten industries</span><span class="y">Simulation</span><span class="go">↗</span></a></li>
+   <li><a href="/multi-echelon-inventory-optimizer.html" data-cursor="Open" data-media="/assets/video/cards/05-meio.mp4"><span class="n">05</span><span class="t">Multi-Echelon Optimizer</span><span class="d">Service level against capital across plant, hub and store</span><span class="y">Inventory</span><span class="go">↗</span></a></li>
+   <li><a href="/ml-demand-forecasting.html" data-cursor="Open" data-media="/assets/video/cards/06-forecast.mp4"><span class="n">06</span><span class="t">ML Demand Forecasting</span><span class="d">Holt-Winters vs XGBoost vs Prophet, Ramadan peaks modelled</span><span class="y">Forecasting</span><span class="go">↗</span></a></li>
+   <li><a href="https://github.com/Vinayak682/sop-decision-engine" target="_blank" rel="noopener" data-cursor="Code" data-img="assets/img/sop-engine.webp"><span class="n">07</span><span class="t">S&amp;OP Decision Engine</span><span class="d">Stock position in, replenishment decision out, every number traced. 20% less safety stock at the same service level</span><span class="y">S&amp;OP · Policy</span><span class="go">↗</span></a></li>
+  </ul>
+  <div class="preview" id="preview" aria-hidden="true"><video muted loop playsinline preload="none"></video><img alt=""></div>
+  <p class="more"><span>More</span><a class="tl light" href="/supply-chain-calculators.html">Calculators</a><a class="tl light" href="/mrp-bom-planner.html">MRP &amp; BOM</a><a class="tl light" href="/sop-process-playbook.html">S&amp;OP playbook</a><a class="tl light" href="https://event-surge-planner.vercel.app">Event surge planner</a><a class="tl light" href="https://github.com/Vinayak682">GitHub</a></p>
+ </div>
+</section>
+
+<section class="film-s ink">
+ <button class="film" id="filmBtn" data-cursor="Play">
+  <video muted loop playsinline preload="metadata" data-auto src="/assets/video/01-network.mp4" poster="/assets/video/01-network-poster.jpg"></video>
+  <span class="film-t"><span class="label">Portfolio film · 2 min 25 s</span><span class="h2">The three-layer <em>supply chain OS</em></span></span>
+  <span class="play" aria-hidden="true">Play</span>
+ </button>
+</section>
+
+
+
+<section class="ink career" id="career">
+ <div class="wrap two">
+  <div>
+   <p class="label">05 · Career</p>
+   <h2 class="h2">Planner first. <em>Builder second.</em></h2>
+   <ol class="tline" id="tline">
+    <li><time>Dec 2026 to now</time><h3>Regional Demand Planner</h3><p>Johnson &amp; Johnson (DePuy Synthes), GCC. Demand and distribution planning for orthopaedic implants across 500+ hospitals.</p></li>
+    <li><time>Apr to Nov 2026</time><h3>Demand Planner</h3><p>Emirates Pride Perfumes, UAE · KSA · Oman. Forecast ownership, replenishment, S&amp;OP. Built and deployed an AI stock register.</p></li>
+    <li><time>2023 to 2026</time><h3>Demand Planning Analyst</h3><p>ANDS, Dubai. About 100K units a month from China, MENA and GCC. +25% on-time delivery, −20% freight errors.</p></li>
+    <li><time>2022</time><h3>Inventory Operations Analyst</h3><p>Global Automobiles, Jamshedpur, India. Spare-parts flow, ERP and supplier coordination.</p></li>
+   </ol>
+  </div>
+  <div>
+   <p class="label">Notes from the GCC</p>
+   <ul class="notes">
+    <li><a href="/abc-classification-seasonal-index-trap.html" data-cursor="Read"><span>The C-Class Trap</span><i>9 min</i></a></li>
+    <li><a href="/ramadan-demand-planning-gcc.html" data-cursor="Read"><span>Ramadan demand planning</span><i>8 min</i></a></li>
+    <li><a href="/red-sea-rerouting-planning-math.html" data-cursor="Read"><span>Red Sea rerouting: the math</span><i>8 min</i></a></li>
+    <li><a href="/insights.html" data-cursor="All"><span>All insights</span><i>→</i></a></li>
+   </ul>
+   <blockquote class="quote"><p>"Exceptional analytical ability, intellectual curiosity and a commitment to excellence."</p><footer><img src="assets/testimonial-dorrin.webp" alt=""><span>Dorrin Goyal<br><i>Academic Manager, SP Jain School of Global Management</i></span></footer></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="paper contact" id="contact">
+ <div class="wrap">
+  <p class="label dark">06 · Contact</p>
+  <h2 class="mega">Bring one category. <em>Get a verdict.</em></h2>
+  <p class="contact-intro">Tried the models? A 30 minute call tells us whether an audit fits your data. If your history is too short or too messy to test, I will say so on the call.</p>
+  <div class="contact-row">
+   <a class="bl bl-solid big" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call" data-cursor="Book"><span>Book a 30 minute call</span></a>
+   <a class="tl" href="/consulting/" data-cursor="Read">See the Forecast Audit</a>
+   <a class="tl" href="https://www.linkedin.com/in/vinayakbhadani/" data-cursor="Connect">LinkedIn</a>
+   <a class="tl" href="https://wa.me/971556270561" data-cursor="Chat">WhatsApp</a>
+   <a class="tl" href="https://www.instagram.com/nextgensupplychain.ai/" data-cursor="Follow">Instagram</a>
+  </div>
+ </div>
+ <footer class="foot"><span>&copy; 2026 Vinayak Bhadani &middot; Dubai, UAE</span><span class="foot-links"><a href="/">Home</a><a href="/consulting/">Consulting</a><a href="/lab/">Lab</a><a href="/studio/">Studio</a><a href="/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf">Resume</a><a href="/privacy.html">Privacy</a></span></footer>
+</section>
+</main>
+
+<dialog id="filmDlg"><button class="tl light" id="filmClose">Close</button><video controls playsinline preload="none" src="/three-layer-supply-chain-operating-system.mp4"></video></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}</script>
+<script type="module" src="/lab/scene.js"></script>
+<script src="/lab/intro.js"></script>
+<script src="/lab/app.js"></script>
+</body>
+</html>

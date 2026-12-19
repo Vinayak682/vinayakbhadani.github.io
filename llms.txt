@@ -17,13 +17,13 @@
   S&OP, inventory analyst, procurement analyst, supply chain analyst or BizOps
   roles in the UAE/Gulf or the US.
   → [Career Lab, 1:1 mentoring](https://vinayakbhadani.com/career/) and [Career Lab programs](https://vinayakbhadani.com/careers/)
-- **Corporate professionals with 5–8 years' experience** in operations, sales,
+- **Corporate professionals with 5 to 8 years' experience** in operations, sales,
   procurement, finance or ERP who want planning fluency and verified AI workflows.
   → [AI-Ready Supply Chain Academy](https://vinayakbhadani.com/academy/)
 
 ## Services
 ### For companies
-- **AI Forecast Audit** (2–3 weeks, scoped to SKU count and history depth):
+- **AI Forecast Audit** (2 to 3 weeks, scoped to SKU count and history depth):
   walk-forward validation on your own demand history, scored against naive and
   seasonal naive baselines, reported as forecast value-add by category and
   horizon. Written verdict; full method and code handed over.
@@ -60,9 +60,9 @@ No software licence to sell, no implementation to win.
   -0.10; crypto +0.09 -> -0.21). Drawdown reduction of roughly half held across
   every variant, so that is what was reported as real.
 - Operator record at ANDS Dubai: 20% fewer freight errors and 25% better
-  on-time delivery. Planning 100,000+ units per month across China-MENA-GCC
+  on-time delivery. Planning about 100,000 units per month across China-MENA-GCC
   describes the scope of that role, not a performance outcome.
-- Currently mentors a small cohort of 4–5 students in the United States
+- Currently mentors a small cohort of 4 to 5 students in the United States
   preparing for planning and analyst roles.
 - Every tool on the site is his own work, with public commit history.
 
@@ -88,6 +88,8 @@ from what it could have known at each point in time, separates the two.
 - [Home](https://vinayakbhadani.com/)
 - [Consulting: AI Forecast Audit (companies)](https://vinayakbhadani.com/consulting/)
 - [Career Lab: 1:1 analyst mentoring](https://vinayakbhadani.com/career/)
+- [The Lab: interactive GCC trade map, planning operating system and safety-stock cash model](https://vinayakbhadani.com/lab/)
+- [Studio: brand websites, digital invitations and content](https://vinayakbhadani.com/studio/)
 - [Career coaching](https://vinayakbhadani.com/careers/)
 - [AI-Ready Academy](https://vinayakbhadani.com/academy/)
 - [Resume](https://vinayakbhadani.com/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf)
