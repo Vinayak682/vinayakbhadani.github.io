@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>How to Audit an AI Forecasting Vendor&#x27;s Accuracy</title>
+<meta name="description" content="A walk-forward audit for AI demand forecasting vendors: test on your own data, at your lead time, against a naive baseline, before you sign any contract."/>
+<meta name="author" content="Vinayak Bhadani"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html"/>
+<meta property="og:title" content="How to Audit an AI Forecasting Vendor&#x27;s Accuracy"/>
+<meta property="og:description" content="A walk-forward audit for AI demand forecasting vendors: test on your own data, at your lead time, against a naive baseline, before you sign any contract."/>
+<meta property="og:image" content="https://vinayakbhadani.com/assets/brand/supplymind-og.png"/>
+<meta property="og:site_name" content="Vinayak Bhadani"/>
+<meta property="og:locale" content="en_GB"/>
+<meta property="article:modified_time" content="2026-12-20"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="How to Audit an AI Forecasting Vendor&#x27;s Accuracy"/>
+<meta name="twitter:description" content="A walk-forward audit for AI demand forecasting vendors: test on your own data, at your lead time, against a naive baseline, before you sign any contract."/>
+<meta name="twitter:image" content="https://vinayakbhadani.com/assets/brand/supplymind-og.png"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <!-- Google Analytics 4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-08JD9489HY"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());try{var _vq=location.search;if(/[?&]internal=off\b/.test(_vq))localStorage.removeItem('vb_internal');else if(/[?&]internal=1\b/.test(_vq))localStorage.setItem('vb_internal','1');if(localStorage.getItem('vb_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(_e){}if(/\/index\.html$/.test(location.pathname)&&history.replaceState)history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.search+location.hash);gtag('config','G-08JD9489HY');document.addEventListener('click',function(e){if(e.target.closest('[id$="-cv-btn"]'))gtag('event','cv_download',{event_category:'engagement'});if(e.target.href&&e.target.href.includes('linkedin'))gtag('event','linkedin_click',{event_category:'engagement'});});</script>
+<style>
+:root{--bg0:#020c1b;--bg1:#0a1628;--bg2:#112240;--bg3:#1d3461;--teal:#00d4a8;--gold:#f59e0b;--purple:#a78bfa;--blue:#60a5fa;--txt:#ccd6f6;--txt2:#8892b0;--white:#e6f1ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg0);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.75}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.nav{position:sticky;top:0;z-index:100;background:rgba(2,12,27,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-brand{font-size:.85rem;font-weight:700;color:var(--white);text-decoration:none}
+.nav-back{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--txt2);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--teal);text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 60%,rgba(96,165,250,.05) 100%);padding:72px 24px 60px;border-bottom:1px solid rgba(96,165,250,.15)}
+.hero-inner{max-width:760px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.3);color:var(--blue);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:22px}
+.hero h1{font-size:clamp(1.75rem,4.5vw,2.75rem);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:18px}
+.hero h1 span{color:var(--blue)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;font-size:.8rem;color:var(--txt2)}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-summary{font-size:1.05rem;color:var(--txt2);line-height:1.8;border-left:3px solid var(--blue);padding-left:18px}
+.article{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+h2{font-size:1.45rem;font-weight:800;color:var(--white);margin:48px 0 14px;line-height:1.3}
+h3{font-size:1.1rem;font-weight:700;color:var(--blue);margin:32px 0 10px}
+p{color:var(--txt);font-size:.97rem;margin-bottom:18px;line-height:1.82}
+strong{color:var(--white)}
+.callout{background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.25);border-radius:10px;padding:20px 22px;margin:28px 0}
+.callout p{margin:0;font-size:.93rem;color:var(--txt2)}
+.callout strong{color:var(--blue)}
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:28px 0}
+.stage{background:var(--bg1);border:1px solid rgba(96,165,250,.15);border-radius:10px;padding:18px 14px;text-align:center}
+.stage-num{font-size:1.6rem;font-weight:800;color:var(--blue);line-height:1}
+.stage-name{font-size:.8rem;font-weight:700;color:var(--white);margin:6px 0 4px}
+.stage-out{font-size:.72rem;color:var(--txt2);line-height:1.5}
+ul,ol{padding-left:22px;margin-bottom:18px}
+li{font-size:.97rem;color:var(--txt);margin-bottom:8px;line-height:1.75}
+hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:44px 0}
+.cta-block{background:var(--bg1);border:1px solid rgba(96,165,250,.25);border-radius:14px;padding:32px;text-align:center;margin-top:56px}
+.cta-block h3{color:var(--white);font-size:1.15rem;font-weight:800;margin:0 0 8px}
+.cta-block p{color:var(--txt2);font-size:.88rem;margin:0 0 22px}
+.btn-cta{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:10px;font-weight:700;font-size:.88rem;text-decoration:none;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.45);color:var(--blue);transition:transform .2s,box-shadow .2s}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(96,165,250,.25);text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.tag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--txt2);font-size:.73rem;padding:4px 12px;border-radius:20px}
+</style>
+<style>.vb-tbl{overflow-x:auto;margin:22px 0}.vb-tbl table{border-collapse:collapse;width:100%;font-size:.9rem}.vb-tbl th,.vb-tbl td{border:1px solid rgba(255,255,255,.12);padding:8px 10px;text-align:left;vertical-align:top}.vb-tbl th{color:var(--white);background:rgba(96,165,250,.08)}</style>
+<style id="vb-geo">
+.vb-qa{max-width:760px;margin:22px auto;padding:18px 20px;border:1px solid rgba(141,176,255,.32);border-left:3px solid #4C7DFF;border-radius:10px;background:rgba(76,125,255,.08);color:inherit;text-align:left;box-sizing:border-box}
+.vb-qa .vb-lbl{display:block;font:700 .72rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8DB0FF;margin:0 0 8px}
+.vb-qa p{margin:0;font-size:1rem;line-height:1.7;color:inherit}
+.vb-qa .vb-upd{display:block;margin-top:10px;font-size:.78rem;opacity:.7}
+.vb-faq,.vb-tool{max-width:760px;margin:40px auto;padding:0 24px;color:inherit;box-sizing:border-box;text-align:left}
+.vb-faq h2,.vb-tool h2{font-size:1.4rem;line-height:1.3;margin:36px 0 12px;color:inherit;text-transform:none;letter-spacing:0}
+.vb-faq h3,.vb-tool h3{font-size:1.05rem;line-height:1.4;margin:22px 0 6px;color:inherit;text-transform:none;letter-spacing:0}
+.vb-faq p,.vb-tool p,.vb-tool li{font-size:.97rem;line-height:1.75;margin:0 0 12px;opacity:.9;color:inherit}
+.vb-tool ul{padding-left:20px;margin:0 0 12px}
+.vb-next{max-width:760px;margin:28px auto;padding:16px 20px;border:1px solid rgba(141,176,255,.22);border-radius:10px;font-size:.93rem;line-height:1.7;box-sizing:border-box;color:inherit;text-align:left}
+.vb-next a,.vb-faq a,.vb-tool a,.vb-qa a{color:#8DB0FF;text-decoration:underline}
+.vb-next .vb-upd{display:block;margin-top:6px;font-size:.78rem;opacity:.7}
+@media(max-width:640px){.vb-faq,.vb-tool{padding:0 18px}.vb-qa,.vb-next{margin-left:18px;margin-right:18px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","jobTitle":"Regional Demand Planner and AI Forward-Deployed Engineer","url":"https://vinayakbhadani.com/","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"sameAs":["https://www.linkedin.com/in/vinayakbhadani/"]},{"@type":"FAQPage","@id":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html#faq","author":{"@id":"https://vinayakbhadani.com/#person"},"mainEntity":[{"@type":"Question","name":"What is walk-forward validation in demand forecasting?","acceptedAnswer":{"@type":"Answer","text":"It is a backtest where the model forecasts each period using only data available before that period, then the forecast date moves forward and the process repeats. It mirrors real use and prevents leakage."}},{"@type":"Question","name":"What baseline should an AI forecast beat?","acceptedAnswer":{"@type":"Answer","text":"At minimum a naive forecast and a seasonal naive forecast (same period last year), scored at the same level and lag. It should also beat your current process, or the switching cost is hard to justify."}},{"@type":"Question","name":"How long should the test period be?","acceptedAnswer":{"@type":"Answer","text":"Long enough to include at least one full seasonal cycle, ideally 12 months of forecast origins, so peaks like Ramadan and year-end are covered."}},{"@type":"Question","name":"Can a vendor fairly refuse to test on our data?","acceptedAnswer":{"@type":"Answer","text":"They can ask for a paid pilot, which is reasonable. Refusing any test on your own holdout is a warning sign."}},{"@type":"Question","name":"Which metric matters most in a vendor audit?","acceptedAnswer":{"@type":"Answer","text":"Forecast value added against a naive baseline, read together with bias. A model that beats naive but consistently over-forecasts will still inflate stock."}}]},{"@type":"Article","@id":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html#article","headline":"How to Audit an AI Forecasting Vendor's Accuracy","description":"A walk-forward audit for AI demand forecasting vendors: test on your own data, at your lead time, against a naive baseline, before you sign any contract.","image":["https://vinayakbhadani.com/assets/brand/supplymind-og.png"],"datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en-GB","author":{"@id":"https://vinayakbhadani.com/#person"},"publisher":{"@id":"https://vinayakbhadani.com/#person"},"mainEntityOfPage":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://vinayakbhadani.com/insights.html"},{"@type":"ListItem","position":3,"name":"How to Audit an AI Forecasting Vendor's Accuracy","item":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html"}]}]}</script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-brand">Vinayak Bhadani</a>
+  <a href="insights.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    All Insights
+  </a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Guide · Forecast audit</div>
+    <h1>How to audit an AI forecasting vendor</h1>
+    <div class="hero-meta">
+      <span>By Vinayak Bhadani</span>
+      <span><time datetime="2026-12-20">Updated 20 Dec 2026</time></span>
+      <span>4 min read</span>
+      <span>Dubai, UAE</span>
+    </div>
+  </div>
+</header>
+
+<article class="article">
+  <div class="vb-qa" style="margin-top:0"><span class="vb-lbl">Quick answer</span><p>To check an AI forecasting vendor's accuracy, run a walk-forward backtest on your own history: the model only sees data available at each forecast date, forecasts at your real lead time, and is scored against a naive baseline with WMAPE, bias and forecast value added. If the vendor cannot pass that test, the demo accuracy number does not mean much.</p></div>
+<h2>Why are vendor accuracy claims hard to trust?</h2>
+<p>Most accuracy numbers in a sales deck come from someone else's data, a hand-picked category, or a backtest where the model saw information it would not have had at the time. Common problems:</p>
+<ul><li>In-sample scoring: the model is tested on the same period it was tuned on.</li><li>Leakage: actual promotions, cleaned history or future prices are fed in as if known in advance.</li><li>Wrong lag: accuracy is measured one week out when your purchase orders are placed three months out.</li><li>Friendly aggregation: category-level accuracy hides SKU-level errors that cancel out.</li><li>No baseline: "92% accurate" without saying what a naive forecast scores on the same data.</li></ul>
+<h2>What is a walk-forward audit?</h2>
+<p>A walk-forward (rolling origin) backtest repeats the same exercise many times. Pick a forecast date, give the model only the data available up to that date, forecast the horizon you care about, record the result, then move the date forward one period and repeat. You end up with dozens of honest forecasts, each made the way it would have been made in real life.</p>
+<h2>How do you run the audit step by step?</h2>
+<ol><li>Agree the decision. Which forecast drives which order? That defines level (SKU, location, week or month) and lag (your supplier lead time).</li><li>Freeze a holdout. Keep the most recent 6 to 12 months away from the vendor until their model configuration is locked.</li><li>Share inputs as they existed. Give history as it looked at each forecast date, with known future events only if you really know them in advance.</li><li>Run the walk-forward. Each forecast origin uses only past data. Same rules for the vendor model and for your baselines.</li><li>Score against baselines. Compare with a naive forecast, a seasonal naive (same period last year), and your current process.</li><li>Use more than one metric. WMAPE for size, bias for direction, FVA for whether the vendor beats the baseline.</li><li>Slice the results. Fast movers, slow and intermittent items, new products, and peak periods such as Ramadan, Eid and summer, each reported separately.</li><li>Translate to stock. Estimate the safety stock and service level each forecast would have supported. That is the number a finance team cares about.</li></ol>
+<h2>Which questions should you ask the vendor?</h2>
+<ul><li>Was this accuracy figure measured walk-forward, at our lead time, on data the model never saw during tuning?</li><li>What does a naive forecast score on the same data and the same periods?</li><li>How do you handle the moving Ramadan and Eid calendar?</li><li>What happens to intermittent SKUs with many zero weeks?</li><li>Can we see SKU-level errors, not only portfolio averages?</li><li>Will you repeat the test on our holdout after configuration is frozen?</li></ul>
+<h2>What are the red flags?</h2>
+<ul><li>Only one accuracy number, with no baseline.</li><li>Accuracy quoted at monthly category level when you buy weekly by SKU.</li><li>Refusal to run on your holdout, or a request to "clean" the holdout first.</li><li>Large gains that disappear when you add a seasonal naive baseline.</li><li>No reporting of bias.</li></ul>
+<h2>What if you do not have a data science team?</h2>
+<p>You can run a smaller version in a spreadsheet with a few hundred SKUs: build the naive and seasonal naive forecasts, collect the vendor's walk-forward output in the same layout, and calculate WMAPE and bias side by side. The <a href="/supply-chain-calculators.html">supply chain calculators</a> and the <a href="/forecast-accuracy-mape-vs-bias-guide.html">MAPE vs bias guide</a> cover the formulas. An independent audit is also available through the <a href="/consulting/">consulting page</a>.</p>
+<h2>FAQ</h2>
+<h3>What is walk-forward validation in demand forecasting?</h3>
+<p>It is a backtest where the model forecasts each period using only data available before that period, then the forecast date moves forward and the process repeats. It mirrors real use and prevents leakage.</p>
+<h3>What baseline should an AI forecast beat?</h3>
+<p>At minimum a naive forecast and a seasonal naive forecast (same period last year), scored at the same level and lag. It should also beat your current process, or the switching cost is hard to justify.</p>
+<h3>How long should the test period be?</h3>
+<p>Long enough to include at least one full seasonal cycle, ideally 12 months of forecast origins, so peaks like Ramadan and year-end are covered.</p>
+<h3>Can a vendor fairly refuse to test on our data?</h3>
+<p>They can ask for a paid pilot, which is reasonable. Refusing any test on your own holdout is a warning sign.</p>
+<h3>Which metric matters most in a vendor audit?</h3>
+<p>Forecast value added against a naive baseline, read together with bias. A model that beats naive but consistently over-forecasts will still inflate stock.</p>
+<h2>Related pages</h2>
+<ul><li><a href="/ai-in-demand-planning-hype-vs-reality.html">AI in demand planning: hype vs reality</a></li><li><a href="/forecast-accuracy-mape-vs-bias-guide.html">Forecast accuracy: MAPE vs bias</a></li><li><a href="/ml-demand-forecasting.html">ML demand forecasting</a></li><li><a href="/ramadan-demand-planning-gcc.html">Ramadan demand planning in the GCC</a></li><li><a href="/hire.html">Hire Vinayak for an audit</a></li><li><a href="/consulting/">Consulting services</a></li></ul>
+  <div class="cta-block">
+    <h3>Want this applied to your own data?</h3>
+    <p>I run independent forecast audits for GCC distributors: naive baselines, walk-forward tests, WAPE, bias and FVA, and a written verdict.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:4px">
+      <a href="/consulting/" class="btn-cta">See the AI forecast audit &rarr;</a>
+      <a href="/supply-chain-calculators.html#calculator-mape" class="btn-cta" style="background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.4);color:#a78bfa">Try the free MAPE and forecast bias calculator &rarr;</a>
+    </div>
+  </div>
+  <p style="margin-top:28px;font-size:.85rem;color:var(--txt2)">More answers in the <a href="/faq.html">demand planning FAQ hub</a>.</p>
+</article>
+<style>
+.vb-author{position:static;max-width:1100px;margin:0 auto;padding:22px 24px 40px;display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:center;
+  gap:14px 20px;border-top:1px solid rgba(255,255,255,.08);font-family:inherit;}
+.vb-author .vb-who{font-size:.82rem;line-height:1.55;opacity:.72;flex:1 1 280px;margin:0;}
+.vb-author .vb-who b{opacity:1;font-weight:700;}
+.vb-author .vb-links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:9px;position:static;width:auto;max-width:none;background:none;backdrop-filter:none;border:0;padding:0;margin:0;inset:auto;z-index:auto;}
+.vb-author .vb-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);text-decoration:none;color:inherit;
+  font-size:.76rem;font-weight:700;letter-spacing:.01em;transition:border-color .18s,background .18s;}
+.vb-author .vb-links a:hover{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.09);}
+@media(max-width:640px){.vb-author{padding:18px 18px 32px;}}
+</style>
+<section class="vb-author">
+  <p class="vb-who"><b>Vinayak Bhadani</b>: demand planning &amp; S&amp;OP in Dubai, building supply chain tooling for GCC operators. Every model here is public: the code and commit history are on GitHub.</p>
+  <div class="vb-links">
+    <a href="/consulting/">Hire me</a>
+    <a href="/">Portfolio</a>
+    <a href="https://github.com/Vinayak682" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/vinayakbhadani/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="./Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf" target="_blank" rel="noopener">CV</a>
+  </div>
+</section>
+</body>
+</html>

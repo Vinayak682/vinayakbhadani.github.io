@@ -1,102 +1,42 @@
 # Vinayak Bhadani
 
-> Demand planner in Dubai (Regional Demand Planner, Johnson & Johnson (GCC),
-> since December 2026; previously Emirates Pride Perfumes) who offers three
-> things: independent validation of AI and statistical demand forecasts for
-> companies, career coaching for people targeting supply chain planning roles,
-> and live training that makes experienced professionals AI-ready in planning.
-> Every engagement starts with a free 15-minute fit check; scope, deliverables,
-> timing and a fixed fee are agreed in writing before anything is bought.
+> Dubai-based Regional Demand Planner and AI Forward-Deployed Engineer. Writes and builds practical tools for demand planning, S&OP, forecast accuracy and AI agents in supply chain, with a focus on GCC markets (UAE, Saudi Arabia and the wider Gulf).
 
-## Who I help
-- **Companies in Dubai, the GCC and beyond** choosing or running an AI or
-  statistical forecasting system, who need an independent answer to "does it
-  actually beat a seasonal naive baseline out-of-sample?"
-  → [AI Forecast Audit consulting](https://vinayakbhadani.com/consulting/)
-- **Supply chain professionals and career switchers** targeting demand planning,
-  S&OP, inventory analyst, procurement analyst, supply chain analyst or BizOps
-  roles in the UAE/Gulf or the US.
-  → [Career Lab, 1:1 mentoring](https://vinayakbhadani.com/career/) and [Career Lab programs](https://vinayakbhadani.com/careers/)
-- **Corporate professionals with 5 to 8 years' experience** in operations, sales,
-  procurement, finance or ERP who want planning fluency and verified AI workflows.
-  → [AI-Ready Supply Chain Academy](https://vinayakbhadani.com/academy/)
+Credentials: B.Tech in Industrial and Systems Engineering; MBA in Global Logistics and Supply Chain Management; CISCP and CISCM. CPIM in progress (expected May 2027).
+Contact and profile: https://www.linkedin.com/in/vinayakbhadani/
 
 ## Services
-### For companies
-- **AI Forecast Audit** (2 to 3 weeks, scoped to SKU count and history depth):
-  walk-forward validation on your own demand history, scored against naive and
-  seasonal naive baselines, reported as forecast value-add by category and
-  horizon. Written verdict; full method and code handed over.
-- **Validation retainer** (monthly, minimum three months): independent scoring
-  each planning cycle through vendor selection and go-live, holding the vendor to
-  the accuracy number they promised.
-- **Planning system build** (project-scoped, usually after an audit): Python
-  forecasting with validated baselines, ERP and Shopify ETL pipelines, Power BI
-  and web planning dashboards, deployed on live data.
 
-No software licence to sell, no implementation to win.
+- [Consulting](https://vinayakbhadani.com/consulting/): Independent demand planning, S&OP and AI automation work for GCC distributors, retailers and FMCG teams.
+- [Hire Vinayak](https://vinayakbhadani.com/hire.html): Forecast accuracy audits and project engagements, with how to get in touch.
+- [AI demand planning consultant in Dubai](https://vinayakbhadani.com/ai-demand-planning-consultant-dubai.html): What the service covers, how engagements run, and FAQs.
+- [S&OP and IBP consulting in the UAE](https://vinayakbhadani.com/sop-ibp-consulting-uae.html): A practical monthly S&OP cycle and how it differs from IBP.
 
-### For individuals (Supply Chain Career Lab, live online)
-- **Evidence rebuild**: resume and LinkedIn rebuilt around target roles and
-  claims you can defend; ATS alignment and a defence drill.
-- **Role-specific interview sprint**: built around one real job description and
-  your interview date; JD teardown, study page and workbook, question bank, live
-  mock interview with feedback.
-- **Supply Chain Career Lab program**: 8 modules, about 32 live small-group
-  sessions across planning, inventory, S&OP, tools and interview preparation.
-- Rule: real experience only, no invented claims. No confidential employer data
-  is required or accepted.
+## Guides
 
-### AI-Ready Supply Chain Academy (live, small group)
-- 8 modules from planning through ERP to interview, 7 video lessons, 2 playbooks,
-  22 interview drills and live tools (reorder point, forecast accuracy, PSI).
-- Rule: AI drafts, you verify.
+- [FAQ hub](https://vinayakbhadani.com/faq.html): Short answers to the 20 questions GCC planning heads, founders and job seekers ask most, with links.
 
-## Why the work is credible
-- [AlphaOS](https://vinayakbhadani.com/alphaos-agentic-trading-platform.html):
-  an agentic multi-market trading platform Vinayak built, then tested with
-  walk-forward validation and published the negative result: the strategies do
-  NOT beat buy-and-hold out-of-sample (in-sample +0.27 Sharpe, out-of-sample
-  -0.10; crypto +0.09 -> -0.21). Drawdown reduction of roughly half held across
-  every variant, so that is what was reported as real.
-- Operator record at ANDS Dubai: 20% fewer freight errors and 25% better
-  on-time delivery. Planning about 100,000 units per month across China-MENA-GCC
-  describes the scope of that role, not a performance outcome.
-- Currently mentors a small cohort of 4 to 5 students in the United States
-  preparing for planning and analyst roles.
-- Every tool on the site is his own work, with public commit history.
+- [How to audit an AI forecasting vendor](https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html): Walk-forward backtest method for checking vendor accuracy on your own data.
+- [Forecast accuracy: MAPE vs bias](https://vinayakbhadani.com/forecast-accuracy-mape-vs-bias-guide.html): MAPE, WMAPE, bias, tracking signal and FVA with a worked example.
+- [AI agents for supply chain in the GCC](https://vinayakbhadani.com/ai-agents-supply-chain-gcc.html): Where planning agents help, where they fail, and how to pilot one.
+- [S&OP process playbook](https://vinayakbhadani.com/sop-process-playbook.html): Step-by-step S&OP cycle with agendas and inputs.
+- [Why S&OP processes fail](https://vinayakbhadani.com/why-sop-processes-fail.html): Common failure points and how to fix them.
+- [AI in demand planning: hype vs reality](https://vinayakbhadani.com/ai-in-demand-planning-hype-vs-reality.html): What AI forecasting does well and where claims outrun evidence.
+- [ML demand forecasting](https://vinayakbhadani.com/ml-demand-forecasting.html): Machine learning approaches to demand forecasting in practice.
+- [Ramadan demand planning in the GCC](https://vinayakbhadani.com/ramadan-demand-planning-gcc.html): Planning for the moving Ramadan and Eid calendar in retail and FMCG.
 
-## The question behind the audit work
-Vendor accuracy figures are usually produced in-sample, on data the model has
-already seen, and are rarely scored against a baseline at all. A model can post a
-strong in-sample number and still lose to a simple seasonal naive forecast on
-data it has not seen. Walk-forward validation, where the model forecasts only
-from what it could have known at each point in time, separates the two.
+## Tools and projects
 
-## Free resources
-- [Supply chain calculators](https://vinayakbhadani.com/supply-chain-calculators.html): safety stock, EOQ, MAPE and more, no signup
-- [MRP / BOM planner](https://vinayakbhadani.com/mrp-bom-planner.html)
-- [S&OP process playbook](https://vinayakbhadani.com/sop-process-playbook.html)
-- [Supply chain execution vs transformation](https://vinayakbhadani.com/execution-vs-transformation-supply-chain.html)
-- [Walk-forward validation write-up](https://vinayakbhadani.com/walk-forward-validation-trading-strategies.html)
-- [AI in demand planning: hype vs reality](https://vinayakbhadani.com/ai-in-demand-planning-hype-vs-reality.html)
-- [AI Supply Chain Copilot](https://vinayakbhadani.com/ai-supply-chain-copilot.html)
-- [Insights](https://vinayakbhadani.com/insights.html)
-- [The Corridor newsletter](https://vinayakbhadani.com/the-corridor.html)
+- [Supply chain calculators](https://vinayakbhadani.com/supply-chain-calculators.html): Free safety stock, reorder point and forecast error calculators.
+- [AI supply chain copilot](https://vinayakbhadani.com/ai-supply-chain-copilot.html): An LLM copilot pattern for planning workflows.
+- [AlphaOS](https://vinayakbhadani.com/alphaos/): Personal AI operating system project.
+- [The Lab](https://vinayakbhadani.com/lab/): Experiments and prototypes in AI and supply chain.
 
-## Key pages
-- [Home](https://vinayakbhadani.com/)
-- [Consulting: AI Forecast Audit (companies)](https://vinayakbhadani.com/consulting/)
-- [Career Lab: 1:1 analyst mentoring](https://vinayakbhadani.com/career/)
-- [The Lab: interactive GCC trade map, planning operating system and safety-stock cash model](https://vinayakbhadani.com/lab/)
-- [Studio: brand websites, digital invitations and content](https://vinayakbhadani.com/studio/)
-- [Career coaching](https://vinayakbhadani.com/careers/)
-- [AI-Ready Academy](https://vinayakbhadani.com/academy/)
-- [Resume](https://vinayakbhadani.com/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf)
-- [Privacy](https://vinayakbhadani.com/privacy.html)
+## Learning and careers
 
-## Contact
-- Free 15-minute fit check: via the forms on the [careers](https://vinayakbhadani.com/careers/#fit-check) and [academy](https://vinayakbhadani.com/academy/) pages, or by email from the [homepage](https://vinayakbhadani.com/#contact) and [consulting](https://vinayakbhadani.com/consulting/) page
-- Email: vinayakbhadani@zohomail.in
-- LinkedIn: https://www.linkedin.com/in/vinayakbhadani/
-- GitHub: https://github.com/Vinayak682
+- [Academy](https://vinayakbhadani.com/academy/): Demand planning learning material and mentoring.
+- [Careers](https://vinayakbhadani.com/careers/): Career guidance for demand planning and S&OP roles.
+
+## Optional
+
+- [Resume (PDF)](https://vinayakbhadani.com/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf)

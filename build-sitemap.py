@@ -17,7 +17,14 @@ TODAY = datetime.date.today().isoformat()
 DEFAULT = (0.6, "monthly")
 RULES = {
     # Hubs and tools — the organic-traffic engine
-    # hire.html now redirects to consulting/ (excluded below)
+    "hire.html": (0.8, "monthly"),
+    "faq.html": (0.8, "monthly"),
+    # 2026-12 GEO answer pages
+    "how-to-audit-an-ai-forecasting-vendor.html": (0.9, "monthly"),
+    "forecast-accuracy-mape-vs-bias-guide.html": (0.9, "monthly"),
+    "ai-demand-planning-consultant-dubai.html": (0.9, "monthly"),
+    "ai-agents-supply-chain-gcc.html": (0.8, "monthly"),
+    "sop-ibp-consulting-uae.html": (0.8, "monthly"),
     "consulting/index.html": (0.9, "weekly"),
     "career/index.html": (0.8, "monthly"),
     "lab/index.html": (0.8, "monthly"),
@@ -78,7 +85,7 @@ RULES = {
 SUBDIRS = ["consulting", "career", "lab", "studio", "careers", "academy", "bizops-crash-course", "bizops-crash-course/arena", "bizops-crash-course/project"]
 
 # Pages that exist but should never be indexed.
-EXCLUDE = {"index.html", "404.html", "hire.html"}  # hire.html redirects to consulting/
+EXCLUDE = {"index.html", "404.html"}  # hire.html is live again (ranks for "forecast audit service")
 
 NOINDEX_RE = re.compile(r'<meta\s+name="robots"[^>]*noindex', re.I)
 

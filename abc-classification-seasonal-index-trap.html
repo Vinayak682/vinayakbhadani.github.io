@@ -77,12 +77,27 @@ td strong{color:var(--white)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
 .tag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--txt2);font-size:.73rem;padding:4px 12px;border-radius:20px}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"The C-Class Trap — When ABC Analysis and a Flat Seasonal Index Misclassify Your Best SKUs","description":"A high-value gifting SKU sells 1–2 units a month, then 18 in the National Day week. ABC calls it C-class and a flat seasonal index buries the spike. Why event-driven SKUs need a monthly seasonal index by category.","image":["https://vinayakbhadani.com/og-preview.png"],"datePublished":"2026-08-05","dateModified":"2026-08-05","wordCount":1740,"inLanguage":"en-GB","author":{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","jobTitle":"Demand Planning Analyst","url":"https://vinayakbhadani.com/","sameAs":["https://www.linkedin.com/in/vinayakbhadani/","https://github.com/Vinayak682","https://www.instagram.com/nextgensupplychain.ai"]},"publisher":{"@type":"Person","name":"Vinayak Bhadani","url":"https://vinayakbhadani.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vinayakbhadani.com/abc-classification-seasonal-index-trap.html"},"keywords":["ABC analysis","ABC XYZ classification","seasonal index","intermittent demand","lumpy demand","event driven demand","demand planning"]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The C-Class Trap — When ABC Analysis and a Flat Seasonal Index Misclassify Your Best SKUs","description":"A high-value gifting SKU sells 1–2 units a month, then 18 in the National Day week. ABC calls it C-class and a flat seasonal index buries the spike. Why event-driven SKUs need a monthly seasonal index by category.","image":["https://vinayakbhadani.com/og-preview.png"],"datePublished":"2026-08-05","dateModified":"2026-12-20","wordCount":1740,"inLanguage":"en-GB","author":{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","jobTitle":"Regional Demand Planner and AI Forward-Deployed Engineer","url":"https://vinayakbhadani.com/","sameAs":["https://www.linkedin.com/in/vinayakbhadani/","https://github.com/Vinayak682","https://www.instagram.com/nextgensupplychain.ai"]},"publisher":{"@type":"Person","name":"Vinayak Bhadani","url":"https://vinayakbhadani.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vinayakbhadani.com/abc-classification-seasonal-index-trap.html"},"keywords":["ABC analysis","ABC XYZ classification","seasonal index","intermittent demand","lumpy demand","event driven demand","demand planning"]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://vinayakbhadani.com/insights.html"},{"@type":"ListItem","position":3,"name":"The C-Class Trap: When ABC Analysis Gets It Wrong"}]}
 </script>
+<style id="vb-geo">
+.vb-qa{max-width:760px;margin:22px auto;padding:18px 20px;border:1px solid rgba(141,176,255,.32);border-left:3px solid #4C7DFF;border-radius:10px;background:rgba(76,125,255,.08);color:inherit;text-align:left;box-sizing:border-box}
+.vb-qa .vb-lbl{display:block;font:700 .72rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8DB0FF;margin:0 0 8px}
+.vb-qa p{margin:0;font-size:1rem;line-height:1.7;color:inherit}
+.vb-qa .vb-upd{display:block;margin-top:10px;font-size:.78rem;opacity:.7}
+.vb-faq,.vb-tool{max-width:760px;margin:40px auto;padding:0 24px;color:inherit;box-sizing:border-box;text-align:left}
+.vb-faq h2,.vb-tool h2{font-size:1.4rem;line-height:1.3;margin:36px 0 12px;color:inherit;text-transform:none;letter-spacing:0}
+.vb-faq h3,.vb-tool h3{font-size:1.05rem;line-height:1.4;margin:22px 0 6px;color:inherit;text-transform:none;letter-spacing:0}
+.vb-faq p,.vb-tool p,.vb-tool li{font-size:.97rem;line-height:1.75;margin:0 0 12px;opacity:.9;color:inherit}
+.vb-tool ul{padding-left:20px;margin:0 0 12px}
+.vb-next{max-width:760px;margin:28px auto;padding:16px 20px;border:1px solid rgba(141,176,255,.22);border-radius:10px;font-size:.93rem;line-height:1.7;box-sizing:border-box;color:inherit;text-align:left}
+.vb-next a,.vb-faq a,.vb-tool a,.vb-qa a{color:#8DB0FF;text-decoration:underline}
+.vb-next .vb-upd{display:block;margin-top:6px;font-size:.78rem;opacity:.7}
+@media(max-width:640px){.vb-faq,.vb-tool{padding:0 18px}.vb-qa,.vb-next{margin-left:18px;margin-right:18px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://vinayakbhadani.com/abc-classification-seasonal-index-trap.html#faq","author":{"@id":"https://vinayakbhadani.com/#person"},"mainEntity":[{"@type":"Question","name":"What is the C-class trap?","acceptedAnswer":{"@type":"Answer","text":"It is when ABC analysis ranks a low-unit, high-value, event-driven SKU as a C item, a flat seasonal index smooths its peaks, and the system recommends carrying almost none of it, so it stocks out in the only weeks that matter."}},{"@type":"Question","name":"Why does ABC misclassify these SKUs?","acceptedAnswer":{"@type":"Answer","text":"Classic ABC ranks SKUs by annual consumption value and cuts at roughly 80/15/5. A low annual unit count can land the item in C, which brings a lower service level target, less frequent review and minimal safety stock, all applied automatically."}},{"@type":"Question","name":"What goes wrong with a flat seasonal index?","acceptedAnswer":{"@type":"Answer","text":"In the worked example, 64 units a year averages to about 5.3 a month. That over-forecasts the eight quiet months, where demand is 1 to 2 units, and under-forecasts the four event months, where demand is 8 to 18."}},{"@type":"Question","name":"Why do the KPIs not show the loss?","acceptedAnswer":{"@type":"Answer","text":"Line fill rate is dominated by fast movers, and unit-based service level treats one missed gift set like one missed carton. The report says the month went fine even when, in the example, about AED 77,000 of sales were lost on one SKU."}},{"@type":"Question","name":"How should you think about event-driven demand?","acceptedAnswer":{"@type":"Answer","text":"An average is a bad description of a distribution with two modes. The SKU has an off state and an event state, and planning it with a single rate guarantees error in every month."}}]}</script>
+<meta property="article:modified_time" content="2026-12-20">
 </head>
 <body>
 
@@ -195,8 +210,9 @@ td strong{color:var(--white)}
 </div>
 
 <article class="article">
+<div class="vb-qa" style="margin-top:0"><span class="vb-lbl">Quick answer</span><p>Low-velocity, high-value SKUs whose demand sits in two or three calendar events get classed as C items, and a flat seasonal index averages their peaks away. The system then overstocks the quiet months and stocks out in the event weeks. Plan these SKUs as an off state and an event state, not as one demand rate.</p><span class="vb-upd">Updated 20 Dec 2026 · By Vinayak Bhadani</span></div>
 
-  <h2>The SKU that breaks the model</h2>
+  <h2>Which kind of SKU breaks ABC analysis?</h2>
 
   <p>Picture a premium corporate gifting item. Call it a presentation set — high perceived value, priced around AED 2,400, the kind of thing bought as a gesture rather than a routine purchase.</p>
 
@@ -235,7 +251,7 @@ td strong{color:var(--white)}
 
   <p>Worse, these are not deferrable sales. Nobody buys a National Day gift in October. The demand does not queue — it evaporates, and frequently it walks to a competitor who had stock.</p>
 
-  <h2>What is actually going on, in planning terms</h2>
+  <h2>What is going on, in planning terms?</h2>
 
   <p>Two distinct failures are being conflated, and separating them is what makes the problem solvable.</p>
 
@@ -252,7 +268,7 @@ td strong{color:var(--white)}
 
   <p>The formal name for the demand pattern is <strong>lumpy demand</strong> — infrequent occurrence combined with high variability in size when it does occur. It is the hardest of the four standard demand classes to forecast, and it is precisely the class that conventional systems demote to the lowest tier of attention.</p>
 
-  <h2>The fix, in four moves</h2>
+  <h2>How do you fix the C-class trap?</h2>
 
   <h3>1. Add a second axis: ABC × XYZ</h3>
 
@@ -309,7 +325,7 @@ Seasonal index<sub>m</sub>  =  average demand in month m  ÷  average monthly de
     </div>
   </div>
 
-  <h2>Where this breaks</h2>
+  <h2>Where does this fix break?</h2>
 
   <p><strong>You need enough event history.</strong> Two or three observations of one event is a thin basis for an index. Where history is short, borrow the shape from a comparable SKU in the same sub-category and scale it — an assumption you state openly rather than a number you pretend is measured.</p>
 
@@ -346,6 +362,7 @@ Seasonal index<sub>m</sub>  =  average demand in month m  ÷  average monthly de
   </aside>
 </article>
 
+<section class="vb-faq" id="faq"><h2>Frequently asked questions</h2><h3>What is the C-class trap?</h3><p>It is when ABC analysis ranks a low-unit, high-value, event-driven SKU as a C item, a flat seasonal index smooths its peaks, and the system recommends carrying almost none of it, so it stocks out in the only weeks that matter.</p><h3>Why does ABC misclassify these SKUs?</h3><p>Classic ABC ranks SKUs by annual consumption value and cuts at roughly 80/15/5. A low annual unit count can land the item in C, which brings a lower service level target, less frequent review and minimal safety stock, all applied automatically.</p><h3>What goes wrong with a flat seasonal index?</h3><p>In the worked example, 64 units a year averages to about 5.3 a month. That over-forecasts the eight quiet months, where demand is 1 to 2 units, and under-forecasts the four event months, where demand is 8 to 18.</p><h3>Why do the KPIs not show the loss?</h3><p>Line fill rate is dominated by fast movers, and unit-based service level treats one missed gift set like one missed carton. The report says the month went fine even when, in the example, about AED 77,000 of sales were lost on one SKU.</p><h3>How should you think about event-driven demand?</h3><p>An average is a bad description of a distribution with two modes. The SKU has an off state and an event state, and planning it with a single rate guarantees error in every month.</p></section><aside class="vb-next"><strong>Next step:</strong> want a second opinion on your own numbers? See the <a href="/consulting/">independent AI forecast audit for GCC distributors</a>, or run the math yourself with the <a href="/supply-chain-calculators.html#calculator-safety-stock">free safety stock calculator</a>.</aside>
 <style>
 .vb-author{position:static;max-width:1100px;margin:0 auto;padding:22px 24px 40px;display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:center;
   gap:14px 20px;border-top:1px solid rgba(255,255,255,.08);font-family:inherit;}

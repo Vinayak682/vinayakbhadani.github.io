@@ -5,6 +5,28 @@
 # The legacy copy in the Vinayak682/vinayak682.github.io repo is no longer
 # authoritative for this site - it only governs https://vinayak682.github.io/.
 
+# AI search and assistant crawlers: explicitly allowed so answers can cite this site.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 
