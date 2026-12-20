@@ -25,6 +25,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/relaunch/home.css">
+<script>/* Conductor hero hook gate: first home visit per session only. Returning visitors never fetch it. */
+(function(){try{var q=location.search;if(/[?&](static=1|hook=off)/.test(q))return;
+if(!/[?&]hook=1/.test(q)&&sessionStorage.getItem('conductor-v2-played')==='1')return;
+var d=document,h=d.documentElement;h.classList.add('hook-on');sessionStorage.setItem('vb-splash','1');
+var l=d.createElement('link');l.rel='stylesheet';l.href='/assets/conductor/conductor.css';d.head.appendChild(l);
+var s=d.createElement('script');s.src='/assets/conductor/home-hook.js';s.async=true;d.head.appendChild(s);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/relaunch/dp-demo.css">
 <link rel="stylesheet" href="/assets/relaunch/vb-cards.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","jobTitle":"Regional Demand Planner","description":"Regional Demand Planner at Johnson & Johnson (GCC) in Dubai. Independent forecast validation and AI planning systems for GCC distributors. CPIM in progress, expected May 2027.","worksFor":{"@type":"Organization","name":"Johnson & Johnson","url":"https://www.jnj.com/"},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"MBA, Global Logistics and Supply Chain Management","credentialCategory":"degree"},{"@type":"EducationalOccupationalCredential","name":"CISCP","credentialCategory":"certification"},{"@type":"EducationalOccupationalCredential","name":"CISCM","credentialCategory":"certification"}],"url":"https://vinayakbhadani.com/","email":"vinayakbhadani@zohomail.in","telephone":"+971****0561","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"sameAs":["https://www.linkedin.com/in/vinayakbhadani/","https://github.com/Vinayak682","https://www.instagram.com/nextgensupplychain.ai"],"alumniOf":[{"@type":"EducationalOrganization","name":"SP Jain School of Global Management"},{"@type":"EducationalOrganization","name":"Sri Venkateshwara College of Engineering"}],"knowsAbout":["Demand Planning","Forecast Validation","Supply Chain Management","S&OP","Inventory Management","3PL Operations"]}</script>
@@ -435,7 +441,13 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 @media(prefers-reduced-motion:reduce){#briefs *,#bf-theater *,#demos *,#dm-theater *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 /* ux-fixes-20261220: mobile hero proof strip + face chip, one primary CTA, outcome lines, 44px taps */
-#hero-hook[hidden]{display:none}
+/* Conductor hero hook: fixed full-viewport intro over the real hero (no layout shift when it leaves) */
+#hero-hook{display:none}
+html.hook-on{overflow:hidden;scrollbar-gutter:stable}
+html.hook-on #hero-hook{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:95;background:#060A12;transition:opacity .45s ease,visibility .45s}
+html.hook-on #hero-hook.hook-out{opacity:0;visibility:hidden;pointer-events:none}
+html.hook-on #hero-hook .cd-skip{min-height:44px;padding:0 14px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){html.hook-on #hero-hook{transition:none}}
 .hero-proof{display:none}
 .hero .row2{display:contents}
 .typed{white-space:nowrap;overflow:hidden;text-overflow:clip}
@@ -468,6 +480,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 .vb-card__out span{display:block;font:500 10px/1.4 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:2px}
 
 </style></head><body>
+<section id="hero-hook" data-lenis-prevent aria-label="Intro animation: an orchestrator fed by a second brain runs seven agents and asks for one approval. I embed with the team. I ship the agents that run the work. AI Forward-Deployed Engineer, Supply Chain."></section>
 <div class="rl-progress" aria-hidden="true"></div>
 <div class="rl-cursor" aria-hidden="true"><i class="d"></i><i class="r"></i></div>
 <div class="rl-splash" id="rlSplash" hidden aria-hidden="true"><div class="in"><svg viewBox="0 0 64 64" fill="none"><path d="M46 14H24a10 10 0 0 0 0 20h16a10 10 0 0 1 0 20H18" stroke="#8DB0FF" stroke-width="3"/></svg><span class="mono">Vinayak Bhadani &middot; Dubai</span></div><button type="button">Skip</button></div>
@@ -480,8 +493,6 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 <h1 class="disp"><span class="ln"><span>Know if your</span></span><span class="ln"><span>forecast is</span></span><span class="ln"><span><em>right.</em></span></span></h1>
 <p class="typed mono" aria-label="Regional Demand Planner at J&amp;J GCC, forecast validator, AI systems builder"><span class="tw" aria-hidden="true" data-roles='["Regional Demand Planner, J&amp;J GCC","Forecast validator","AI systems builder"]'>Regional Demand Planner, J&amp;J GCC</span><i class="caret" aria-hidden="true"></i></p>
 <p class="lede">Independent forecast validation and AI planning systems for GCC distributors. I test your numbers against honest baselines, then build the daily planning brief your team actually uses.</p>
-<!-- Hero hook mount point: the standalone "Conductor" animation (~/dev/conductor-hook) drops in here. Remove `hidden` when it lands. -->
-<div id="hero-hook" hidden></div>
 <div class="hero-proof" aria-label="Proof from my ANDS role">
 <img id="heroFace" class="hero-face" src="/assets/images/profile-photo-320.webp" width="64" height="64" alt="Vinayak Bhadani" decoding="async">
 <ul class="hero-stats"><li><b>100K</b><span>units a month</span></li><li><b>&minus;20%</b><span>freight errors</span></li><li><b>+25%</b><span>on-time delivery</span></li></ul>
