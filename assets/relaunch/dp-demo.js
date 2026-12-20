@@ -469,7 +469,7 @@ function renderGameRound() {
     var color = "";
     if (gameOtif >= 92 && gameCash >= 15000) {
       rank = "SUPPLY CHAIN MASTER";
-      message = "Outstanding! You balanced cash management and service levels perfectly, demonstrating top-tier S&OP executive thinking. Emirates Pride and ANDS Dubai would hire you on the spot!";
+      message = "Outstanding! You balanced cash management and service levels perfectly, demonstrating top-tier S&OP executive thinking. a UAE fragrance retailer and a Dubai distributor would hire you on the spot!";
       color = "var(--teal)";
     } else if (gameOtif >= 82) {
       rank = "LOGISTICS OPERATIONS LEAD";
