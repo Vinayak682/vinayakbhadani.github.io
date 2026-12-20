@@ -196,7 +196,7 @@ if (canvas) {
   const status = document.createElement('div'); status.className = 'map-status'; status.setAttribute('aria-hidden', 'true');
   status.innerHTML = '<i></i><b>Signal</b><span>Lanes nominal</span>'; canvas.after(status);
   const modes = document.createElement('div'); modes.className = 'map-modes'; modes.setAttribute('aria-hidden', 'true');
-  modes.innerHTML = '<span><i class="m-sea"></i>Sea</span><span><i class="m-road"></i>Road</span><span><i class="m-air"></i>Air</span><span class="m-hint">' + (matchMedia('(pointer:fine)').matches ? 'Hover a port to explore' : 'Tap the map to explore') + '</span>'; status.after(modes);
+  modes.innerHTML = '<span><i class="m-sea"></i>Sea</span><span><i class="m-road"></i>Road</span><span><i class="m-air"></i>Air</span><span class="m-hint">' + (matchMedia('(pointer:fine)').matches ? 'Hover a port to explore' : 'Tap the map<span class="m-x"> to explore</span>') + '</span>'; status.after(modes);
   const setStatus = (cls, b, t) => { status.className = 'map-status in ' + cls; status.querySelector('b').textContent = b; status.querySelector('span').textContent = t; };
   // exception -> decision: the Gulf sea lane to DMM flares (berth congestion), the road corridor through the Saudi border
   // lights up as the decision, a convoy runs it, then the sea lane recovers

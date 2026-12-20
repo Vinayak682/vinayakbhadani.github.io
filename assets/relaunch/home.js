@@ -66,15 +66,17 @@
     const el = D.querySelector('.typed .tw'); if (!el) return;
     const roles = JSON.parse(el.dataset.roles || '[]'); if (!roles.length) return;
     if (!MOTION) { el.textContent = roles[0]; return; }
-    let i = 0, n = 0, del = false;
-    (function step() {
+    // The first role is already in the HTML, so start by holding it, then delete: no half-typed fragment on first paint.
+    let i = 0, n = roles[0].length, del = true;
+    el.textContent = roles[0];
+    setTimeout(function step() {
       const w = roles[i];
       n += del ? -1 : 1; el.textContent = w.slice(0, n);
       let wait = del ? 28 : 52;
       if (!del && n === w.length) { del = true; wait = 1900; }
       else if (del && n === 0) { del = false; i = (i + 1) % roles.length; wait = 320; }
       setTimeout(step, wait);
-    })();
+    }, 4000);
   });
 
   // ---- portrait card: tilt + specular sheen

@@ -307,6 +307,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 .plt-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .plt-headline{font:900 clamp(36px,5.6vw,80px)/1.05 Outfit,Inter,sans-serif;text-transform:none;letter-spacing:-.035em;color:var(--ink);margin-bottom:18px;overflow-wrap:break-word;filter:drop-shadow(0 2px 16px rgba(6,10,18,.9))}
 .plt-headline span{color:var(--blue2)}
+.plt-headline{font-family:var(--fd);text-transform:uppercase;letter-spacing:-.03em}
 .plt-sub{font-size:clamp(16px,1.5vw,19px);color:rgba(244,246,243,.88);max-width:60ch;margin:0 auto;line-height:1.6;text-shadow:0 1px 12px rgba(6,10,18,.92)}
 .plt-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .plt-chip{padding:7px 12px;background:rgba(6,10,18,.62);border:1px solid var(--line2);font:500 11px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
@@ -433,6 +434,39 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 @media(max-width:860px){#dm-theater .dm-tbody{grid-template-columns:1fr;gap:20px}#dm-theater{place-items:start center;padding-top:64px}}
 @media(prefers-reduced-motion:reduce){#briefs *,#bf-theater *,#demos *,#dm-theater *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
+/* ux-fixes-20261220: mobile hero proof strip + face chip, one primary CTA, outcome lines, 44px taps */
+#hero-hook[hidden]{display:none}
+.hero-proof{display:none}
+.hero .row2{display:contents}
+.typed{white-space:nowrap;overflow:hidden;text-overflow:clip}
+@media(max-width:760px){
+ .hero .wrap{padding-top:40px;padding-bottom:40px}
+ .kicker{margin-bottom:18px}
+ .hero h1{font-size:clamp(36px,10.4vw,44px)}
+ .typed{margin-top:14px}
+ .hero p.lede{font-size:16px;line-height:1.55;margin:14px 0 16px}
+ .hero-proof{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:10px 12px 10px 10px;border:1px solid var(--line2);background:rgba(6,10,18,.72)}
+ .hero-face{width:64px;height:64px;flex:0 0 64px;object-fit:cover;object-position:50% 22%;border-radius:50%;border:1px solid var(--blue2)}
+ .hero-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
+ .hero-stats li{display:flex;flex-direction:column;gap:3px;min-width:0}
+ .hero-stats b{font:800 18px/1 var(--fd);color:var(--ink);letter-spacing:-.02em}
+ .hero-stats span{font-size:11px;line-height:1.25;color:var(--mute)}
+ .hero .row{display:grid;grid-template-columns:1fr;gap:10px}
+ .hero .row>.btn{justify-content:center;min-height:52px}
+ .hero .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .hero .row2 .btn{justify-content:center;min-height:44px;padding:10px 8px;font-size:11.5px;letter-spacing:.02em;gap:6px;text-align:center}
+ .hero .pcard-chips{display:none}
+ footer .fl{gap:4px 8px}footer .fl a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+ .card .foot a{display:inline-flex;align-items:center;min-height:44px}
+ .btn{min-height:44px}.vb-chip{min-height:44px}
+ #demos .dm-arrow{width:44px;height:44px}
+ #briefs a,#briefs button,.demo-tab,.idx-chips button,#projects .idx a{min-height:44px}
+ #projects .idx a{display:flex;align-items:center}
+ nav.top .btn.sm{min-height:44px}.burger{min-height:44px;min-width:52px}.brand{min-height:44px;display:flex;align-items:center}
+}
+.vb-card__out{margin:0;font-size:.85rem;line-height:1.5;color:var(--ink);border-left:2px solid var(--blue2);padding-left:10px}
+.vb-card__out span{display:block;font:500 10px/1.4 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:2px}
+
 </style></head><body>
 <div class="rl-progress" aria-hidden="true"></div>
 <div class="rl-cursor" aria-hidden="true"><i class="d"></i><i class="r"></i></div>
@@ -444,9 +478,15 @@ footer .fl{display:flex;flex-wrap:wrap;gap:18px}footer .fl a:hover{color:var(--i
 <div class="hero-grid"><div class="hero-copy">
 <div class="kicker mono"><span class="dot"></span>Dubai &middot; GCC &middot; Taking audit enquiries</div>
 <h1 class="disp"><span class="ln"><span>Know if your</span></span><span class="ln"><span>forecast is</span></span><span class="ln"><span><em>right.</em></span></span></h1>
-<p class="typed mono" aria-label="Regional Demand Planner at J&amp;J GCC, forecast validator, AI systems builder"><span class="tw" aria-hidden="true" data-roles='["Regional Demand Planner, J&amp;J GCC","Forecast validator","AI systems builder"]'></span><i class="caret" aria-hidden="true"></i></p>
+<p class="typed mono" aria-label="Regional Demand Planner at J&amp;J GCC, forecast validator, AI systems builder"><span class="tw" aria-hidden="true" data-roles='["Regional Demand Planner, J&amp;J GCC","Forecast validator","AI systems builder"]'>Regional Demand Planner, J&amp;J GCC</span><i class="caret" aria-hidden="true"></i></p>
 <p class="lede">Independent forecast validation and AI planning systems for GCC distributors. I test your numbers against honest baselines, then build the daily planning brief your team actually uses.</p>
-<div class="row"><a class="btn" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a call <span class="ar">&rarr;</span></a><a class="btn ghost" href="/consulting/">See the Forecast Audit</a><a class="btn ghost film-btn" href="#vid-section" data-film-open><span class="pl" aria-hidden="true">&#9654;</span> Watch the film</a></div>
+<!-- Hero hook mount point: the standalone "Conductor" animation (~/dev/conductor-hook) drops in here. Remove `hidden` when it lands. -->
+<div id="hero-hook" hidden></div>
+<div class="hero-proof" aria-label="Proof from my ANDS role">
+<img id="heroFace" class="hero-face" src="/assets/images/profile-photo-320.webp" width="64" height="64" alt="Vinayak Bhadani" decoding="async">
+<ul class="hero-stats"><li><b>100K</b><span>units a month</span></li><li><b>&minus;20%</b><span>freight errors</span></li><li><b>+25%</b><span>on-time delivery</span></li></ul>
+</div>
+<div class="row"><a class="btn" href="mailto:vinayakbhadani@zohomail.in?subject=Forecast%20Audit%20call">Book a call <span class="ar">&rarr;</span></a><span class="row2"><a class="btn ghost" href="/consulting/">See the Forecast Audit</a><a class="btn ghost film-btn" href="#vid-section" data-film-open><span class="pl" aria-hidden="true">&#9654;</span> Watch the film</a></span></div>
 </div>
 <figure class="pcard" aria-label="Vinayak Bhadani">
 <div class="pcard-in"><span class="pcard-corner a"></span><span class="pcard-corner b"></span>
@@ -579,6 +619,112 @@ Your browser does not support the video tag.
     </div>
 </div></section>
 
+<div class="plt-section plt-lit plt-minor" style="--con:1.28;--b:0.28;--mo:plt-pull;--dur:32s;" data-vstart="280" data-vwindow="9" data-poster="assets/video/05-neural-engine-poster.jpg">
+<video class="plt-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/video/05-neural-engine-poster.jpg"><source src="assets/video/05-operating-system.mp4" type="video/mp4"></video>
+<div class="plt-overlay"></div><div class="plt-scrim"></div>
+<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+<div class="plt-content"><div class="plt-badge">All projects</div>
+<h2 class="plt-headline">Selected<br><span>work</span></h2>
+<p class="plt-sub">Selected tools, models and simulators across supply chain and AI. Most run live in your browser.</p>
+<div class="plt-chips"><span class="plt-chip">Live tools</span><span class="plt-chip">Public code</span><span class="plt-chip">Synthetic data</span></div></div>
+</div>
+<section class="s" id="systems"><div class="wrap"><div class="vb-projects">
+<div class="sh rv"><span class="mono">Selected work</span><h2 class="disp">Six systems you can open.</h2><p>Five run in your browser. The sixth is open code on GitHub.</p></div>
+<div class="vb-filters" role="group" aria-label="Filter selected work by category"><button class="vb-chip" type="button" data-filter="all" aria-pressed="true">ALL</button><button class="vb-chip" type="button" data-filter="sop" aria-pressed="false">S&amp;OP</button><button class="vb-chip" type="button" data-filter="agentic" aria-pressed="false">AGENTIC AI</button><button class="vb-chip" type="button" data-filter="simulation" aria-pressed="false">SIMULATION</button><button class="vb-chip" type="button" data-filter="inventory" aria-pressed="false">INVENTORY</button><button class="vb-chip" type="button" data-filter="forecasting" aria-pressed="false">FORECASTING</button></div>
+<div class="vb-grid" id="vbGrid">
+<a class="vb-card" data-cat="sop" href="https://sop-copilot.vercel.app">
+          <div class="vb-card__media">
+            <span class="vb-tag">01 · S&amp;OP</span>
+            <span class="vb-live"><i></i>Live</span>
+            <div class="vb-card__clip">
+              <video src="/assets/video/cards/01-supplymind.mp4" poster="/assets/video/cards/01-supplymind.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="vb-card__body">
+            <div class="vb-card__name">SupplyMind, AI S&amp;OP copilot</div>
+            <p class="vb-card__desc">An S&amp;OP copilot and event surge demand planner, built for GCC manufacturers and FMCG brands.</p>
+            <p class="vb-card__out"><span>What it does</span>Writes the Monday S&amp;OP meeting brief.</p>
+            <div class="vb-card__foot"><span class="vb-card__stack">S&amp;OP &middot; AI</span><span class="vb-card__go">OPEN &rarr;</span></div>
+          </div>
+        </a>
+<a class="vb-card" data-cat="agentic" href="/alphaos/">
+          <div class="vb-card__media">
+            <span class="vb-tag">02 · AGENTIC AI</span>
+            <span class="vb-live"><i></i>Live</span>
+            <div class="vb-card__clip">
+              <img src="/lab/assets/img/alphaos.webp" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="vb-card__body">
+            <div class="vb-card__name">AlphaOS</div>
+            <p class="vb-card__desc">Five markets on one paper-trading desk, with live data on crypto and gold today. Walk-forward tested and open source.</p>
+            <p class="vb-card__out"><span>Result</span>+0.27 Sharpe in tuning, then failed out of sample. Published as a negative result.</p>
+            <div class="vb-card__foot"><span class="vb-card__stack">WALK-FORWARD &middot; PAPER BY DEFAULT</span><span class="vb-card__go">OPEN &rarr;</span></div>
+          </div>
+        </a>
+<a class="vb-card" data-cat="agentic" href="https://github.com/Vinayak682/ai-supply-chain-platform" target="_blank" rel="noopener">
+          <div class="vb-card__media">
+            <span class="vb-tag">03 · AGENTIC AI</span>
+            <span class="vb-live"><i></i>Code</span>
+            <div class="vb-card__clip">
+              <video src="/assets/video/cards/03-aisc.mp4" poster="/assets/video/cards/03-aisc.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="vb-card__body">
+            <div class="vb-card__name">AI Supply Chain Platform</div>
+            <p class="vb-card__desc">An OTIF compliance copilot and an exception brain that ranks disruptions by priority, led by revenue impact, before they escalate.</p>
+            <p class="vb-card__out"><span>What it does</span>Ranks disruptions by revenue impact before they escalate.</p>
+            <div class="vb-card__foot"><span class="vb-card__stack">OTIF COPILOT &middot; CLAUDE API</span><span class="vb-card__go">OPEN &rarr;</span></div>
+          </div>
+        </a>
+<a class="vb-card" data-cat="simulation" href="/gcc-nexus-control-tower.html">
+          <div class="vb-card__media">
+            <span class="vb-tag">04 · SIMULATION</span>
+            <span class="vb-live"><i></i>Live</span>
+            <div class="vb-card__clip">
+              <video src="/assets/video/cards/04-gambit.mp4" poster="/assets/video/cards/04-gambit.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="vb-card__body">
+            <div class="vb-card__name">The GCC Planning Gambit</div>
+            <p class="vb-card__desc">Sixty supply chain cases across the GCC and MENA. Every move has consequences for what becomes possible next.</p>
+            <p class="vb-card__out"><span>What it does</span>Every move changes service, cash, inventory and risk.</p>
+            <div class="vb-card__foot"><span class="vb-card__stack">60 SCENARIOS</span><span class="vb-card__go">OPEN &rarr;</span></div>
+          </div>
+        </a>
+<a class="vb-card" data-cat="inventory" href="/multi-echelon-inventory-optimizer.html">
+          <div class="vb-card__media">
+            <span class="vb-tag">05 · INVENTORY</span>
+            <span class="vb-live"><i></i>Live</span>
+            <div class="vb-card__clip">
+              <video src="/assets/video/cards/05-meio.mp4" poster="/assets/video/cards/05-meio.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="vb-card__body">
+            <div class="vb-card__name">Multi-Echelon Inventory Optimizer</div>
+            <p class="vb-card__desc">Stock buffers across supplier, hub and store, updating live as you change the inputs. Move the service level and watch the capital tied up move with it.</p>
+            <p class="vb-card__out"><span>What it does</span>Shows the capital a service level ties up across three tiers.</p>
+            <div class="vb-card__foot"><span class="vb-card__stack">MEIO · 3 ECHELONS</span><span class="vb-card__go">OPEN &rarr;</span></div>
+          </div>
+        </a>
+<a class="vb-card" data-cat="forecasting" href="/ml-demand-forecasting.html">
+          <div class="vb-card__media">
+            <span class="vb-tag">06 · FORECASTING</span>
+            <span class="vb-live"><i></i>Live</span>
+            <div class="vb-card__clip">
+              <video src="/assets/video/cards/06-forecast.mp4" poster="/assets/video/cards/06-forecast.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="vb-card__body">
+            <div class="vb-card__name">ML Demand Forecasting Engine</div>
+            <p class="vb-card__desc">Holt-Winters against XGBoost, with price elasticity and a Ramadan peak modelled in.</p>
+            <p class="vb-card__out"><span>What it does</span>Statistical and ML forecasts on the same history, side by side.</p>
+            <div class="vb-card__foot"><span class="vb-card__stack">HOLT-WINTERS &middot; XGBOOST</span><span class="vb-card__go">OPEN &rarr;</span></div>
+          </div>
+        </a>
+</div>
+</div></div></section>
+
 <section class="s"><div class="wrap"><div class="sh rv"><span class="mono">01 / Proof</span><h2 class="disp">Planner first. Builder second.</h2><p>I run demand planning inside a regulated healthcare business every day. The audits use the same discipline: baselines first, no claim without a test.</p></div>
 <div class="proof rv"><div><div class="n" data-count="19">19</div><div class="l">Public repositories, every build open to inspect</div></div><div><div class="n">GCC</div><div class="l">Regional demand planning, medical implants</div></div><div><div class="n" data-count="4">4</div><div class="l">Error tests in every audit: WAPE, bias, FVA, naive</div></div><div><div class="n" data-count="3">3</div><div class="l">Mentoring clients: United States, Spain. One placed at Samsung</div></div></div>
 <p class="note">MBA in Global Logistics and Supply Chain &middot; CISCP &middot; CISCM &middot; CPIM in progress, expected May 2027</p></div></section>
@@ -612,7 +758,7 @@ Your browser does not support the video tag.
 <div class="plt-chips"><span class="plt-chip">About 100,000 units a month</span><span class="plt-chip">20% fewer freight errors</span><span class="plt-chip">MENA &middot; GCC &middot; South Asia</span><span class="plt-chip">3PL &middot; Freight &middot; Customs</span></div></div>
 </div>
 <section class="route" id="route" aria-label="China to Jebel Ali freight lane">
-<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/video/route-ambient.mp4"></video>
+<video muted loop playsinline preload="none" poster="/assets/video/route-ambient-poster.jpg" aria-hidden="true" tabindex="-1" data-src="/assets/video/route-ambient.mp4"></video>
 <div class="wrap">
 <div class="rv"><span class="mono" style="color:var(--blue2)">The lane I ran &middot; ANDS Dubai</span><h2 class="disp" style="font-size:clamp(34px,5vw,64px);margin:18px 0">China to Jebel Ali. Then Oman.</h2>
 <p style="color:var(--mute);font-size:18px;max-width:46ch">At ANDS Dubai I managed China to UAE and Oman imports with 3PL partners: purchase order to customs, about 100,000 units a month.</p>
@@ -678,105 +824,6 @@ Your browser does not support the video tag.
 </div>
 </div></section>
 
-<div class="plt-section plt-lit plt-minor" style="--con:1.28;--b:0.28;--mo:plt-pull;--dur:32s;" data-vstart="280" data-vwindow="9" data-poster="assets/video/05-neural-engine-poster.jpg">
-<video class="plt-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/video/05-neural-engine-poster.jpg"><source src="assets/video/05-operating-system.mp4" type="video/mp4"></video>
-<div class="plt-overlay"></div><div class="plt-scrim"></div>
-<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
-<div class="plt-content"><div class="plt-badge">All projects</div>
-<h2 class="plt-headline">Selected<br><span>work</span></h2>
-<p class="plt-sub">Selected tools, models and simulators across supply chain and AI. Most run live in your browser.</p>
-<div class="plt-chips"><span class="plt-chip">Live tools</span><span class="plt-chip">Public code</span><span class="plt-chip">Synthetic data</span></div></div>
-</div>
-<section class="s" id="systems"><div class="wrap"><div class="vb-projects">
-<div class="sh rv"><span class="mono">Selected work</span><h2 class="disp">Six systems you can open.</h2><p>Five run in your browser. The sixth is open code on GitHub.</p></div>
-<div class="vb-filters" role="group" aria-label="Filter selected work by category"><button class="vb-chip" type="button" data-filter="all" aria-pressed="true">ALL</button><button class="vb-chip" type="button" data-filter="sop" aria-pressed="false">S&amp;OP</button><button class="vb-chip" type="button" data-filter="agentic" aria-pressed="false">AGENTIC AI</button><button class="vb-chip" type="button" data-filter="simulation" aria-pressed="false">SIMULATION</button><button class="vb-chip" type="button" data-filter="inventory" aria-pressed="false">INVENTORY</button><button class="vb-chip" type="button" data-filter="forecasting" aria-pressed="false">FORECASTING</button></div>
-<div class="vb-grid" id="vbGrid">
-<a class="vb-card" data-cat="sop" href="https://sop-copilot.vercel.app">
-          <div class="vb-card__media">
-            <span class="vb-tag">01 · S&amp;OP</span>
-            <span class="vb-live"><i></i>LIVE</span>
-            <div class="vb-card__clip">
-              <video src="/assets/video/cards/01-supplymind.mp4" poster="/assets/video/cards/01-supplymind.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            </div>
-          </div>
-          <div class="vb-card__body">
-            <div class="vb-card__name">SupplyMind, AI S&amp;OP copilot</div>
-            <p class="vb-card__desc">An S&amp;OP copilot and event surge demand planner, built for GCC manufacturers and FMCG brands.</p>
-            <div class="vb-card__foot"><span class="vb-card__stack">S&amp;OP &middot; AI</span><span class="vb-card__go">OPEN &rarr;</span></div>
-          </div>
-        </a>
-<a class="vb-card" data-cat="agentic" href="/alphaos/">
-          <div class="vb-card__media">
-            <span class="vb-tag">02 · AGENTIC AI</span>
-            <span class="vb-live"><i></i>LIVE</span>
-            <div class="vb-card__clip">
-              <img src="/lab/assets/img/alphaos.webp" alt="" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <div class="vb-card__body">
-            <div class="vb-card__name">AlphaOS</div>
-            <p class="vb-card__desc">Five markets on one paper-trading desk, with live data on crypto and gold today. Walk-forward tested and open source.</p>
-            <div class="vb-card__foot"><span class="vb-card__stack">WALK-FORWARD &middot; PAPER BY DEFAULT</span><span class="vb-card__go">OPEN &rarr;</span></div>
-          </div>
-        </a>
-<a class="vb-card" data-cat="agentic" href="https://github.com/Vinayak682/ai-supply-chain-platform" target="_blank" rel="noopener">
-          <div class="vb-card__media">
-            <span class="vb-tag">03 · AGENTIC AI</span>
-            <span class="vb-live"><i></i>CODE</span>
-            <div class="vb-card__clip">
-              <video src="/assets/video/cards/03-aisc.mp4" poster="/assets/video/cards/03-aisc.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            </div>
-          </div>
-          <div class="vb-card__body">
-            <div class="vb-card__name">AI Supply Chain Platform</div>
-            <p class="vb-card__desc">An OTIF compliance copilot and an exception brain that ranks disruptions by priority, led by revenue impact, before they escalate.</p>
-            <div class="vb-card__foot"><span class="vb-card__stack">OTIF COPILOT &middot; CLAUDE API</span><span class="vb-card__go">OPEN &rarr;</span></div>
-          </div>
-        </a>
-<a class="vb-card" data-cat="simulation" href="/gcc-nexus-control-tower.html">
-          <div class="vb-card__media">
-            <span class="vb-tag">04 · SIMULATION</span>
-            <span class="vb-live"><i></i>LIVE</span>
-            <div class="vb-card__clip">
-              <video src="/assets/video/cards/04-gambit.mp4" poster="/assets/video/cards/04-gambit.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            </div>
-          </div>
-          <div class="vb-card__body">
-            <div class="vb-card__name">The GCC Planning Gambit</div>
-            <p class="vb-card__desc">Sixty supply chain cases across the GCC and MENA. Every move has consequences for what becomes possible next.</p>
-            <div class="vb-card__foot"><span class="vb-card__stack">60 SCENARIOS</span><span class="vb-card__go">OPEN &rarr;</span></div>
-          </div>
-        </a>
-<a class="vb-card" data-cat="inventory" href="/multi-echelon-inventory-optimizer.html">
-          <div class="vb-card__media">
-            <span class="vb-tag">05 · INVENTORY</span>
-            <span class="vb-live"><i></i>LIVE</span>
-            <div class="vb-card__clip">
-              <video src="/assets/video/cards/05-meio.mp4" poster="/assets/video/cards/05-meio.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            </div>
-          </div>
-          <div class="vb-card__body">
-            <div class="vb-card__name">Multi-Echelon Inventory Optimizer</div>
-            <p class="vb-card__desc">Stock buffers across supplier, hub and store, updating live as you change the inputs. Move the service level and watch the capital tied up move with it.</p>
-            <div class="vb-card__foot"><span class="vb-card__stack">MEIO · 3 ECHELONS</span><span class="vb-card__go">OPEN &rarr;</span></div>
-          </div>
-        </a>
-<a class="vb-card" data-cat="forecasting" href="/ml-demand-forecasting.html">
-          <div class="vb-card__media">
-            <span class="vb-tag">06 · FORECASTING</span>
-            <span class="vb-live"><i></i>LIVE</span>
-            <div class="vb-card__clip">
-              <video src="/assets/video/cards/06-forecast.mp4" poster="/assets/video/cards/06-forecast.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            </div>
-          </div>
-          <div class="vb-card__body">
-            <div class="vb-card__name">ML Demand Forecasting Engine</div>
-            <p class="vb-card__desc">Holt-Winters against XGBoost, with price elasticity and a Ramadan peak modelled in.</p>
-            <div class="vb-card__foot"><span class="vb-card__stack">HOLT-WINTERS &middot; XGBOOST</span><span class="vb-card__go">OPEN &rarr;</span></div>
-          </div>
-        </a>
-</div>
-</div></div></section>
 
 
 <div class="plt-section plt-lit plt-major" style="--con:1.28;--b:0.27;--mo:plt-push;--dur:24s;" data-vstart="71" data-vwindow="10" data-poster="assets/video/03-execution-void-poster.jpg">

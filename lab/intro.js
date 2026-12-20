@@ -3,6 +3,8 @@
 // name typed -> collapses to "o" -> "Your" -> o becomes pupil -> eye opens, iris dilates to slit ->
 // "Supply Chain" through the eye -> role carousel with icons -> name -> wordmark -> panel lifts into hero.
 // Skip: button, Esc. Off for ?static and prefers-reduced-motion.
+// ux-fixes-20261220: the visitor sees a ~2 s cut of it (eye -> role burst -> lift), hard-capped at 2.5 s,
+// once per session; any wheel, scroll, touch, pointer or key press dismisses it at once. ?intro=full plays all 13 s.
 (function () {
   const qs = new URLSearchParams(location.search);
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,6 +14,7 @@
   // Plays once per browser session, and never on phones (keeps first words fast there).
   let seen = false; try { seen = sessionStorage.getItem('vb-lab-intro') === '1'; sessionStorage.setItem('vb-lab-intro', '1'); } catch (e) { }
   if ((seen && !qs.has('intro')) || innerWidth < 760) { resolveDone(); return; }
+  if (performance.now() > 1500 && qs.get('intro') !== 'full') { resolveDone(); return; } // slow load: content first
 
   const root = document.documentElement;
   root.classList.add('intro-on');
@@ -93,6 +96,7 @@
   </div>
   <button class="in-skip" id="inSkip" type="button" aria-label="Skip intro">Skip intro <kbd>Esc</kbd></button>`;
   document.body.prepend(el);
+  const T0 = performance.now(); window.__introT0 = T0;
 
   const $ = id => document.getElementById(id);
   const txt = $('inTxt'), caret = $('inCaret'), type = $('inType');
@@ -218,15 +222,38 @@
     if (done) return; done = true;
     root.classList.remove('intro-on'); root.classList.add('intro-played');
     resolveDone();
-    setTimeout(() => { tl.kill(); el.remove(); }, 700);
+    clearTimeout(capTimer); window.__introEnd = performance.now();
+    ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'].forEach(t => removeEventListener(t, skip, OPT));
+    setTimeout(() => { tl.kill(); el.remove(); }, 400);
   }
-  const skip = () => { if (done) return; tl.seek('lift', false); tl.play(); };
+  // Immediate dismissal: no lift animation, the page is usable on the same frame.
+  let master = null;
+  const skip = (e) => { if (done) return; window.__introSkippedBy = e ? e.type : 'cap'; master && master.kill(); tl.pause(); G.to(el, { autoAlpha: 0, duration: .12, overwrite: true }); finish();
+    if (e && e.type === 'wheel' && e.deltaY) scrollBy(0, e.deltaY); };  // the dismissing wheel still scrolls the page
   $('inSkip').addEventListener('click', skip);
-  addEventListener('keydown', e => { if (e.key === 'Escape') skip(); });
+  const OPT = { passive: true, capture: true };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'].forEach(t => addEventListener(t, skip, OPT));
+  // Hard cap: the overlay is never on screen for more than 2.4 s (measured from when it was inserted).
+  const CAP = 2400;
+  const capTimer = setTimeout(skip, Math.max(0, CAP - (performance.now() - T0)));
   addEventListener('resize', () => { if (!done) guideToType(); });
   window.__intro = tl; // debug/QA: __intro.seek(t)
 
-  const start = () => tl.play(0);
-  if (qs.has('introAt')) { tl.seek(parseFloat(qs.get('introAt')), false); tl.pause(); return; }
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(start, 150));
+  // Short cut: eye opens and "Supply Chain" wipes in (1.15 s), three roles flash (0.5 s), panel lifts (0.3 s).
+  const start = () => {
+    if (done) return;
+    if (qs.get('intro') === 'full') { clearTimeout(capTimer); tl.play(0); return; }
+    tl.seek('eye', false); tl.pause();
+    const left = CAP - (performance.now() - T0) - 80;     // time budget still available
+    const k = Math.min(1, Math.max(.5, left / 1950));     // squeeze a little if fonts were slow
+    master = G.timeline({ onComplete: finish })
+      .add(tl.tweenFromTo('eye', 8.95, { duration: 1.15 * k, ease: 'none' }))
+      .call(() => tl.seek(9.2, false))
+      .add(tl.tweenFromTo(9.2, 10.4, { duration: .5 * k, ease: 'none' }))
+      .call(() => tl.seek('lift', false))
+      .add(tl.tweenFromTo('lift', 14.2, { duration: .3 * k, ease: 'none' }));
+  };
+  if (qs.has('introAt')) { clearTimeout(capTimer); tl.seek(parseFloat(qs.get('introAt')), false); tl.pause(); return; }
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsReady, new Promise(r => setTimeout(r, 350))]).then(() => setTimeout(start, 30));
 })();

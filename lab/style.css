@@ -383,6 +383,40 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus::-webkit-s
 .map-modes i.m-air{border-top:1.5px dotted var(--teal);transform:translateY(-3px) rotate(-14deg)}
 .static .map-modes{display:none}
 @media(max-width:899px){.map-modes{top:126px;left:var(--pad);right:auto}}
+/* ux-fixes-20261220: map legibility, CTA above the fold, tap targets */
+.map-status{font-size:12px}
+.map-modes{font-size:12px}
+.map-modes .m-hint{color:rgba(244,241,234,.82)}
+.map-labels span{font-size:12px;text-shadow:0 0 3px #0A0F17,0 0 6px #0A0F17,0 1px 2px #0A0F17}
+.map-labels span.port,.map-labels span.hub{color:rgba(244,241,234,.92)}
+.map-labels span.hub{color:var(--amber)}
+.map-labels span.land{font-size:10px;color:rgba(244,241,234,.4)}
+@media(max-width:899px){
+ .map-status{top:78px;font-size:12px;padding:8px 10px;background:rgba(10,15,23,.88);border-color:rgba(244,241,234,.22)}
+ .map-status span{color:rgba(244,241,234,.85)}
+ /* legend sits on a scrim strip at the foot of the map band, clear of the coastline */
+ section.hero{padding-top:calc(110px + min(78vw,360px))}
+ .map-modes{left:0;right:0;top:calc(96px + min(78vw,360px) - 38px);justify-content:flex-start;gap:14px;padding:9px var(--pad);font-size:12px;letter-spacing:.12em;color:rgba(244,241,234,.86);background:linear-gradient(180deg,rgba(10,15,23,.55),rgba(10,15,23,.92));border-top:1px solid rgba(244,241,234,.12);flex-wrap:nowrap;row-gap:0}
+ .map-modes i{width:14px}
+ .map-modes .m-hint{flex-basis:auto;margin-left:auto;padding-left:12px;border-left:1px solid rgba(244,241,234,.2);color:var(--teal);letter-spacing:.08em}
+ .map-labels span{font-size:12px;letter-spacing:.1em}
+ .hero .hero-copy{display:flex;flex-direction:column}
+ .hero .type-hook{order:0}.hero .label{order:1}.hero .display{order:2}.hero .actions{order:3;margin:18px 0 6px}.hero .lede{order:4}.hero .hero-creative{order:5}
+ .hero .actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+ .hero .actions .bl-solid{flex:1 1 100%;justify-content:center;text-align:center;min-height:52px}
+ .hero .actions .bl:not(.bl-solid){min-height:44px}
+ .tl{display:inline-flex;align-items:center;min-height:44px}
+ p .tl,.cols .tl,.proof .tl,.hero-creative .tl{display:inline;min-height:0}
+ .more{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+ .controls input[type=range]{height:44px}
+ .scroll{display:inline-flex;align-items:center;min-height:44px}
+ .foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+ .mark{min-height:44px}
+ .more .tl{display:inline-flex;min-height:44px}
+ .foot a{padding:0 8px}
+}
+@media(max-width:520px){.map-modes .m-x{display:none}.map-modes .m-hint{white-space:nowrap}}
+@media(max-width:380px){.map-modes{gap:10px;font-size:11.5px}.map-modes .m-hint{letter-spacing:.04em}}
 .intro-txt .proof{grid-column:1/-1;margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;color:inherit}
 .intro-txt .proof .tl{margin-left:4px}
 
