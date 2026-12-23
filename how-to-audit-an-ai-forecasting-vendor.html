@@ -80,6 +80,7 @@ hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:44px 0}
 @media(max-width:640px){.vb-faq,.vb-tool{padding:0 18px}.vb-qa,.vb-next{margin-left:18px;margin-right:18px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","jobTitle":"Regional Demand Planner and AI Forward-Deployed Engineer","url":"https://vinayakbhadani.com/","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"sameAs":["https://www.linkedin.com/in/vinayakbhadani/"]},{"@type":"FAQPage","@id":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html#faq","author":{"@id":"https://vinayakbhadani.com/#person"},"mainEntity":[{"@type":"Question","name":"What is walk-forward validation in demand forecasting?","acceptedAnswer":{"@type":"Answer","text":"It is a backtest where the model forecasts each period using only data available before that period, then the forecast date moves forward and the process repeats. It mirrors real use and prevents leakage."}},{"@type":"Question","name":"What baseline should an AI forecast beat?","acceptedAnswer":{"@type":"Answer","text":"At minimum a naive forecast and a seasonal naive forecast (same period last year), scored at the same level and lag. It should also beat your current process, or the switching cost is hard to justify."}},{"@type":"Question","name":"How long should the test period be?","acceptedAnswer":{"@type":"Answer","text":"Long enough to include at least one full seasonal cycle, ideally 12 months of forecast origins, so peaks like Ramadan and year-end are covered."}},{"@type":"Question","name":"Can a vendor fairly refuse to test on our data?","acceptedAnswer":{"@type":"Answer","text":"They can ask for a paid pilot, which is reasonable. Refusing any test on your own holdout is a warning sign."}},{"@type":"Question","name":"Which metric matters most in a vendor audit?","acceptedAnswer":{"@type":"Answer","text":"Forecast value added against a naive baseline, read together with bias. A model that beats naive but consistently over-forecasts will still inflate stock."}}]},{"@type":"Article","@id":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html#article","headline":"How to Audit an AI Forecasting Vendor's Accuracy","description":"A walk-forward audit for AI demand forecasting vendors: test on your own data, at your lead time, against a naive baseline, before you sign any contract.","image":["https://vinayakbhadani.com/assets/brand/supplymind-og.png"],"datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en-GB","author":{"@id":"https://vinayakbhadani.com/#person"},"publisher":{"@id":"https://vinayakbhadani.com/#person"},"mainEntityOfPage":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://vinayakbhadani.com/insights.html"},{"@type":"ListItem","position":3,"name":"How to Audit an AI Forecasting Vendor's Accuracy","item":"https://vinayakbhadani.com/how-to-audit-an-ai-forecasting-vendor.html"}]}]}</script>
+<link rel="stylesheet" href="/assets/brand/supplyminds-footer.css">
 </head>
 <body>
 
@@ -164,5 +165,12 @@ hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:44px 0}
     <a href="./Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf" target="_blank" rel="noopener">CV</a>
   </div>
 </section>
+<!-- Shared SupplyMinds footer credit -->
+<aside class="supplyminds-credit" aria-label="Website credit">
+  <a href="https://vinayakbhadani.com/">
+    <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
+    <span>POWERED AND DEVELOPED BY SUPPLYMINDS</span>
+  </a>
+</aside>
 </body>
 </html>

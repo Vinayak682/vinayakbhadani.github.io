@@ -49,7 +49,8 @@ form.bar input:focus{border-color:var(--gold)}
 form.bar button{border:0;background:var(--gold);color:var(--ink);border-radius:22px;padding:0 18px;font-weight:700;cursor:pointer}
 .foot{font-size:11.5px;color:var(--mute);text-align:center;padding:0 16px 10px;background:#fff}
 [hidden]{display:none!important}
-</style></head><body>
+</style><link rel="stylesheet" href="/assets/brand/supplyminds-footer.css">
+</head><body>
 <div class="top"><img class="av" src="/assets/signature/ask-avatar.png" alt="Vinayak Bhadani">
   <div><b>Vinayak Bhadani</b><small><span class="dot"></span>AI persona · Demand Planning &amp; AI Supply Chain · Dubai</small></div>
   <a class="home" href="/"><img src="/assets/brand/supplymind-mark.svg" alt="">vinayakbhadani.com</a></div>
@@ -129,4 +130,11 @@ $("#nm").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
 $("#bar").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(!v)return;$("#q").value="";document.querySelectorAll(".chips").forEach(c=>c.remove());ask(v)};
 const P=new URLSearchParams(location.search);
 if(P.get("demo")){start("Sara").then(async()=>{for(const q of ["What AI tools have you built?","Notice period and salary?"]){await sleep(300);await ask(q)}})}
-</script></body></html>
+</script><!-- Shared SupplyMinds footer credit -->
+<aside class="supplyminds-credit" aria-label="Website credit">
+  <a href="https://vinayakbhadani.com/">
+    <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
+    <span>POWERED AND DEVELOPED BY SUPPLYMINDS</span>
+  </a>
+</aside>
+</body></html>

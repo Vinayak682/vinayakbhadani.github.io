@@ -80,6 +80,7 @@ hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:44px 0}
 @media(max-width:640px){.vb-faq,.vb-tool{padding:0 18px}.vb-qa,.vb-next{margin-left:18px;margin-right:18px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","jobTitle":"Regional Demand Planner and AI Forward-Deployed Engineer","url":"https://vinayakbhadani.com/","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"sameAs":["https://www.linkedin.com/in/vinayakbhadani/"]},{"@type":"FAQPage","@id":"https://vinayakbhadani.com/forecast-accuracy-mape-vs-bias-guide.html#faq","author":{"@id":"https://vinayakbhadani.com/#person"},"mainEntity":[{"@type":"Question","name":"Is a lower MAPE always better?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. A forecast can lower MAPE by consistently under-forecasting low-volume items. Check bias and FVA alongside it."}},{"@type":"Question","name":"What is a good forecast accuracy percentage?","acceptedAnswer":{"@type":"Answer","text":"There is no universal target. It depends on volume, volatility, lead time and level of aggregation. Compare against your own naive baseline instead of an industry figure."}},{"@type":"Question","name":"Should forecast accuracy be measured at SKU or category level?","acceptedAnswer":{"@type":"Answer","text":"At the level and lag where purchase and stock decisions are made, usually SKU by location. Category numbers are useful for reporting but hide offsetting errors."}},{"@type":"Question","name":"What is the difference between MAPE and WMAPE?","acceptedAnswer":{"@type":"Answer","text":"MAPE averages percentage errors equally across periods or items. WMAPE weights by volume, so it handles low and zero actuals and reflects where most stock value sits."}},{"@type":"Question","name":"How do I calculate forecast value added?","acceptedAnswer":{"@type":"Answer","text":"Pick a naive baseline, calculate its error, then calculate the error after each process step. FVA is the naive error minus the step's error. Positive means the step helped."}}]},{"@type":"Article","@id":"https://vinayakbhadani.com/forecast-accuracy-mape-vs-bias-guide.html#article","headline":"MAPE vs Bias: How to Measure Forecast Accuracy","description":"MAPE, WMAPE, bias, tracking signal and forecast value added explained with a worked example. Which metric to use for which decision, from a demand planner.","image":["https://vinayakbhadani.com/assets/brand/supplymind-og.png"],"datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en-GB","author":{"@id":"https://vinayakbhadani.com/#person"},"publisher":{"@id":"https://vinayakbhadani.com/#person"},"mainEntityOfPage":"https://vinayakbhadani.com/forecast-accuracy-mape-vs-bias-guide.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://vinayakbhadani.com/insights.html"},{"@type":"ListItem","position":3,"name":"MAPE vs Bias: How to Measure Forecast Accuracy","item":"https://vinayakbhadani.com/forecast-accuracy-mape-vs-bias-guide.html"}]}]}</script>
+<link rel="stylesheet" href="/assets/brand/supplyminds-footer.css">
 </head>
 <body>
 
@@ -176,5 +177,12 @@ hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:44px 0}
     <a href="./Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf" target="_blank" rel="noopener">CV</a>
   </div>
 </section>
+<!-- Shared SupplyMinds footer credit -->
+<aside class="supplyminds-credit" aria-label="Website credit">
+  <a href="https://vinayakbhadani.com/">
+    <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
+    <span>POWERED AND DEVELOPED BY SUPPLYMINDS</span>
+  </a>
+</aside>
 </body>
 </html>

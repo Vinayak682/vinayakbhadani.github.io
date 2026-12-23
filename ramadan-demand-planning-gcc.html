@@ -90,6 +90,7 @@ hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:44px 0}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://vinayakbhadani.com/ramadan-demand-planning-gcc.html#faq","author":{"@id":"https://vinayakbhadani.com/#person"},"mainEntity":[{"@type":"Question","name":"Why does Ramadan move every year?","acceptedAnswer":{"@type":"Answer","text":"The Islamic calendar is lunar. Twelve lunar months run about 354 days against the Gregorian 365, so every Islamic date drifts roughly eleven days earlier each year."}},{"@type":"Question","name":"Why do Holt-Winters and SARIMA miss the Ramadan peak?","acceptedAnswer":{"@type":"Answer","text":"They learn a repeating pattern indexed to a fixed calendar position. When Ramadan moves from March to February, the model forecasts a March peak that never arrives and misses the February one that does. Parameter tuning does not fix it, because the parameters are attached to the wrong axis."}},{"@type":"Question","name":"How can I test whether my seasonality index is wrong?","acceptedAnswer":{"@type":"Answer","text":"Plot two years of weekly demand for a Ramadan-sensitive category aligned on Gregorian week number, then re-plot the same data aligned on days from the start of Ramadan. If the peaks snap into alignment, your seasonality index has been fitted to noise."}},{"@type":"Question","name":"When does the biggest volume movement happen?","acceptedAnswer":{"@type":"Answer","text":"Usually before Ramadan begins, roughly 14 to 3 days ahead, when households buy staples such as rice, oil, flour, sugar and dates in bulk and retailers build displays."}},{"@type":"Question","name":"Why does Eid need its own plan?","acceptedAnswer":{"@type":"Answer","text":"Eid al-Fitr has its own category profile: gifting, confectionery, apparel, fragrance, electronics and toys. For non-food retail it is often the largest week of the year, and arriving late means the demand is gone, not deferred."}}]}</script>
 <meta property="article:modified_time" content="2026-12-20">
+<link rel="stylesheet" href="/assets/brand/supplyminds-footer.css">
 </head>
 <body>
 
@@ -272,5 +273,12 @@ hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:44px 0}
     <a href="./Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf" target="_blank" rel="noopener">CV</a>
   </div>
 </section>
+<!-- Shared SupplyMinds footer credit -->
+<aside class="supplyminds-credit" aria-label="Website credit">
+  <a href="https://vinayakbhadani.com/">
+    <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
+    <span>POWERED AND DEVELOPED BY SUPPLYMINDS</span>
+  </a>
+</aside>
 </body>
 </html>

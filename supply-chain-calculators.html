@@ -187,6 +187,7 @@ footer a{color:var(--teal);}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://vinayakbhadani.com/supply-chain-calculators.html#faq","author":{"@id":"https://vinayakbhadani.com/#person"},"mainEntity":[{"@type":"Question","name":"How is safety stock calculated here?","acceptedAnswer":{"@type":"Answer","text":"With the combined variability model: SS = Z × √(LT × σd² + D̄² × σLT²), where Z is the service level z-score, LT the average lead time, σd the daily demand standard deviation, D̄ the average daily demand and σLT the lead time standard deviation."}},{"@type":"Question","name":"What is the reorder point formula?","acceptedAnswer":{"@type":"Answer","text":"Reorder point = average daily demand × lead time + safety stock. The calculator also gives a conservative maximum reorder point for A-class SKUs or suppliers with unreliable lead times."}},{"@type":"Question","name":"How does the EOQ calculator work?","acceptedAnswer":{"@type":"Answer","text":"It uses the Wilson formula, EOQ = √(2 × D × S / H), where D is annual demand, S the cost per order and H the annual holding cost per unit, and shows total annual cost, orders per year and the order cycle."}},{"@type":"Question","name":"How is forecast accuracy calculated?","acceptedAnswer":{"@type":"Answer","text":"Enter actuals and forecasts for up to 12 periods. MAPE = (1/n) × Σ |Actual − Forecast| / Actual × 100%, and forecast accuracy is 1 − MAPE. The calculator also reports bias and MAE."}},{"@type":"Question","name":"Why use higher holding costs in Dubai?","acceptedAnswer":{"@type":"Answer","text":"The page notes that warehouse rents in free zones such as JAFZA and DIP push holding costs to around 25 to 35% of unit cost, above the global benchmark of 20 to 25%. Use that when estimating H from unit cost."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Supply Chain Calculators","description":"Free supply chain calculators: safety stock, EOQ, reorder point, MAPE forecast accuracy, inventory turnover and carrying cost. GCC formulas, no signup.","image":["https://vinayakbhadani.com/og-preview.png"],"datePublished":"2026-07-27","dateModified":"2026-12-20","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","url":"https://vinayakbhadani.com/","jobTitle":"Regional Demand Planner and AI Forward-Deployed Engineer"},"publisher":{"@id":"https://vinayakbhadani.com/#person"},"mainEntityOfPage":"https://vinayakbhadani.com/supply-chain-calculators.html"}</script>
 <meta property="article:modified_time" content="2026-12-20">
+<link rel="stylesheet" href="/assets/brand/supplyminds-footer.css">
 </head>
 <body>
 
@@ -939,5 +940,12 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 </script>
+<!-- Shared SupplyMinds footer credit -->
+<aside class="supplyminds-credit" aria-label="Website credit">
+  <a href="https://vinayakbhadani.com/">
+    <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
+    <span>POWERED AND DEVELOPED BY SUPPLYMINDS</span>
+  </a>
+</aside>
 </body>
 </html>

@@ -1,0 +1,36 @@
+/* Shared, normal-flow credit; intentionally isolated from host footer styles. */
+.supplyminds-credit {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 101; /* Keep normal-flow credit readable below tall sticky headers. */
+  clear: both;
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #263247;
+  background: #060a12;
+  color: #c4cddd;
+  text-align: center;
+}
+.supplyminds-credit > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 44px;
+  color: #c4cddd;
+  font: 600 11px/1.6 Arial, sans-serif;
+  letter-spacing: .07em;
+  text-decoration: none;
+}
+.supplyminds-credit > a:hover { color: #fff; }
+.supplyminds-credit > a:focus-visible { outline: 2px solid #8db0ff; outline-offset: 6px; }
+.supplyminds-credit img { display: block; flex: 0 0 30px; width: 30px; height: 30px; margin: 0; }
+.supplyminds-credit span { min-width: 0; text-wrap: balance; }
+@media (max-width: 480px) {
+  .supplyminds-credit { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .supplyminds-credit > a { font-size: 10px; letter-spacing: .04em; }
+}
