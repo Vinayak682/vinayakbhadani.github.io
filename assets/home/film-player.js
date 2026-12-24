@@ -15,14 +15,14 @@
   var FILM=PHONE?{
     src:'./gcc-supply-chain-operating-system-vertical.mp4',
     poster:'./gcc-operating-system-vertical-poster.jpg',
-    ratio:'9 / 16', dur:'1 min 25 sec', vtt:null,   // captions are burned into this cut
+    ratio:'9 / 16', dur:'1 min 19 sec', vtt:null,   // captions are burned into this cut
     title:'The GCC Supply Chain Operating System',
     sub:'Vinayak Bhadani &nbsp;·&nbsp; Four pillars: retail scale, governance, inventory science, measurable scale',
     suite:'vidSuiteVertical'
   }:{
     src:'./three-layer-supply-chain-operating-system.mp4',
     poster:'./three-layer-operating-system-poster.jpg',
-    ratio:'16 / 9', dur:'2 min 25 sec', vtt:'./three-layer-supply-chain-operating-system.en.vtt',
+    ratio:'16 / 9', dur:'2 min 13 sec', vtt:'./three-layer-supply-chain-operating-system.en.vtt',
     title:'The Three-Layer Supply Chain Operating System',
     sub:'Vinayak Bhadani &nbsp;·&nbsp; Physical, digital and governance layers into one operating plan',
     suite:'vidSuiteLandscape'
