@@ -314,6 +314,12 @@
     G.from(row.querySelectorAll('.cr-index,.case-meta,h3,.case-summary,.case-details>div,.bl'), { opacity: 0, y: 22, duration: .8, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 70%', once: true } });
   });
   } catch (err) { if (err !== SKIP) console.warn('[lab] skipped: case rows: frame unmasks on scroll, copy', err.message); }
+  // ---- analytics: About reached, and how the visitor got there (completed, partial, skipped, jumped, or no_route when the voyage is off)
+  try { const about = document.getElementById('about'); if (!about || STATIC || !window.IntersectionObserver) throw SKIP;
+  const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); const v = window.vbVoyage;
+    if (window.vbAnalytics) window.vbAnalytics.track('lab_about_reached', { route_status: !v ? 'no_route' : v.furthest >= v.stops ? 'completed' : v.skipped ? 'skipped' : v.furthest ? 'partial' : 'jumped', furthest_stop: v ? v.furthest : 0 });
+  }, { rootMargin: '0px 0px -35% 0px' }); io.observe(about);
+  } catch (err) { if (err !== SKIP) console.warn('[lab] skipped: about analytics', err.message); }
   // ---- page lane: after the hero voyage, the sections are the ports and a small vessel tracks the scroll
   try { if (!document.querySelector('#voyage') || STATIC) throw SKIP;
   const LANE = [['about', 'About'], ['system', 'Operating system'], ['simulator', 'Try it'], ['work', 'Work'], ['career', 'Career'], ['contact', 'Contact']].map(([id, n]) => ({ el: document.getElementById(id), id, n })).filter(o => o.el);

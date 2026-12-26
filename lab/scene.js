@@ -377,6 +377,17 @@ if (canvas) {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.round(u) - 1 + (e.key === 'ArrowRight' ? 1 : -1)); } });
   if (VOY && heroEl) heroEl.addEventListener('click', e => { if (e.target.closest('a,button') || !FINE || !foc) return; const i = STOP_OF[foc.k]; if (i !== undefined) goTo(i); });
 
+  // ---- route analytics: a stop only counts after 0.6 s on it, so jumps that fly past the route never register.
+  // app.js reads window.vbVoyage when About comes into view.
+  const log = { on: VOY, stops: NS, furthest: 0, skipped: false }; let dwell = 0, dwellAt = -1; if (VOY) window.vbVoyage = log;
+  const track = (n, p) => { if (window.vbAnalytics) window.vbAnalytics.track(n, p); };
+  function stepLog(dt) { if (stopI !== dwellAt) { dwellAt = stopI; dwell = 0; } if (stopI < 0 || dwell > .6 || heroEl.getBoundingClientRect().bottom < innerHeight * .6) return; dwell += dt; if (dwell <= .6) return;
+    if (!log.furthest) track('lab_route_start', { stop_number: stopI + 1 }); log.furthest = Math.max(log.furthest, stopI + 1); }
+  if (VOY && heroEl) heroEl.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return;
+    if (a.classList.contains('vy-skip')) { if (!log.skipped) track('lab_route_skip', { furthest_stop: log.furthest }); if (log.furthest < NS) log.skipped = true; }
+    else if (a.classList.contains('scroll')) { e.preventDefault(); e.stopPropagation(); goTo(0); } // "Scroll to set sail" starts the route instead of jumping past it
+  }, true);
+
   const lonlat = p => { const m = -p.z / K + M0; return [p.x / K + LON0, (Math.atan(Math.exp(m * deg)) - Math.PI / 4) * 2 / deg]; };
   const fmtLL = p => { const [lo, la] = lonlat(p); return la.toFixed(2) + '° N  ' + lo.toFixed(2) + '° E'; };
   function stepVoyage(dt) {
@@ -465,7 +476,7 @@ if (canvas) {
     dotMat.opacity = .24 * Math.min(1, Math.max(0, (drawT - .3) / 1.4));
     draws.forEach(d => { const p = Math.min(1, Math.max(0, (drawT - d.delay) / 1.4)); const e = 1 - Math.pow(1 - p, 3); d.l.geometry.setDrawRange(0, Math.ceil(d.n * e)); });
     mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
-    stepVoyage(dt); stepCamera(dt);
+    stepVoyage(dt); if (VOY) stepLog(dt); stepCamera(dt);
     const live = drawT > 1.8, go = live && !RM ? 1 : 0;
     const near = fr ? Math.max(.42, Math.min(1, view.H / (fr.t - fr.b) * 1.5)) : 1; // background traffic shrinks as the camera closes in
     movers.forEach(s => { s.t = (s.t + s.sp * dt * go) % 1; s.g.visible = live; s.g.scale.setScalar(near * (s.mode === 'sea' ? .85 : 1)); place(s.g, s.cv, s.t, s.mode); });
