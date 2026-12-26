@@ -314,4 +314,21 @@
     G.from(row.querySelectorAll('.cr-index,.case-meta,h3,.case-summary,.case-details>div,.bl'), { opacity: 0, y: 22, duration: .8, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 70%', once: true } });
   });
   } catch (err) { if (err !== SKIP) console.warn('[lab] skipped: case rows: frame unmasks on scroll, copy', err.message); }
+  // ---- page lane: after the hero voyage, the sections are the ports and a small vessel tracks the scroll
+  try { if (!document.querySelector('#voyage') || STATIC) throw SKIP;
+  const LANE = [['about', 'About'], ['system', 'Operating system'], ['simulator', 'Try it'], ['work', 'Work'], ['career', 'Career'], ['contact', 'Contact']].map(([id, n]) => ({ el: document.getElementById(id), id, n })).filter(o => o.el);
+  const nav = document.createElement('nav'); nav.className = 'lane'; nav.setAttribute('aria-label', 'Page sections');
+  nav.innerHTML = '<i class="ln-track"></i><i class="ln-done"></i><svg class="ln-ship" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 25 L12 18 V2 H2 V18 Z"/><path d="M4 5h6M4 9h6M4 13h6"/></svg>' + LANE.map(o => `<a href="#${o.id}"><span>${o.n}</span></a>`).join('');
+  document.body.appendChild(nav);
+  const as = $('a', nav), ship = nav.querySelector('.ln-ship'); let on = -1, prev = 0;
+  as.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: tops()[i], behavior: motion ? 'smooth' : 'auto' }); history.replaceState(null, '', '#' + LANE[i].id); }));
+  // pinned sections sit inside a spacer, so measure the spacer when there is one
+  const tops = () => LANE.map(o => { const p = o.el.parentElement; return (p.classList.contains('pin-spacer') ? p : o.el).getBoundingClientRect().top + scrollY; });
+  let queued = false; const upd = () => { queued = false; const y = scrollY + innerHeight * .4, T = tops(), end = document.documentElement.scrollHeight - innerHeight * .6;
+    nav.classList.toggle('in', y > T[0]); let i = 0; while (i < T.length - 1 && y >= T[i + 1]) i++;
+    const k = Math.max(0, Math.min(1, (y - T[i]) / ((T[i + 1] || end) - T[i]))), pos = Math.min(LANE.length - 1, i + k) / (LANE.length - 1);
+    nav.style.setProperty('--p', pos.toFixed(4)); if (Math.abs(scrollY - prev) > 2) ship.classList.toggle('back', scrollY < prev); prev = scrollY;
+    if (i !== on) { on = i; as.forEach((a, k) => { a.classList.toggle('on', k === i); a.classList.toggle('done', k < i); }); } };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true }); addEventListener('resize', upd); upd();
+  } catch (err) { if (err !== SKIP) console.warn('[lab] skipped: page lane', err.message); }
 })();

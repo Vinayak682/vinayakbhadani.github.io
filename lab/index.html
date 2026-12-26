@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lab/style.css">
 <link rel="stylesheet" href="/lab/intro.css">
+<link rel="stylesheet" href="/lab/voyage.css?v=20261226">
 <link rel="stylesheet" href="/assets/brand/supplyminds-footer.css">
 </head>
 <body>
@@ -43,6 +44,7 @@
 </header>
 
 <main>
+<div class="voyage" id="voyage">
 <section class="hero ink" id="hero">
  <canvas id="map3d" aria-hidden="true"></canvas>
  <div class="hero-grid">
@@ -60,10 +62,27 @@
    </div>
   </div>
  </div>
- <div class="hero-foot"><span>CISCP · CISCM · CPIM in progress, expected May 2027</span><span>MBA in Global Logistics and Supply Chain Management</span><span>Regional Demand Planner, Dubai</span><a href="#system" class="scroll" data-cursor="Scroll">Scroll ↓</a></div>
+ <div class="hero-foot"><span>CISCP · CISCM · CPIM in progress, expected May 2027</span><span>MBA in Global Logistics and Supply Chain Management</span><span>Regional Demand Planner, Dubai</span><a href="#about" class="scroll" data-cursor="Scroll">Scroll to set sail ↓</a></div>
+ <div class="vy-ui">
+  <ol class="vy-card" aria-label="Route: nine stops across the GCC network">
+   <li class="vy-stop"><p class="vy-n"><b>01</b> / 09<span class="m-sea">Port of departure</span></p><h2>Jebel Ali</h2><p class="vy-c">Jebel Ali Port · Dubai</p><p class="vy-p">Where Gulf stock usually lands first. The plan splits here: sea for volume, road for speed inside the GCC, air for whatever the forecast missed.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>02</b> / 09<span class="m-sea">Arrived by sea</span></p><h2>Dammam</h2><p class="vy-c">King Abdulaziz Port · Saudi Arabia</p><p class="vy-p">A short Gulf leg from Jebel Ali. When the berth backs up, the truck corridor through the Saudi border is the fallback, so both lead times belong in the plan.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>03</b> / 09<span class="m-road">Arrived by road</span></p><h2>Riyadh</h2><p class="vy-c">Riyadh Dry Port · ✈︎ King Khalid Intl</p><p class="vy-p">Demand sits inland. Boxes clear at the dry port after the coast, so the lead time to plan for is port plus inland leg, never port alone.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>04</b> / 09<span class="m-road">Arrived by road</span></p><h2>Jeddah</h2><p class="vy-c">Jeddah Islamic Port · ✈︎ King Abdulaziz Intl</p><p class="vy-p">The Red Sea gateway. Ramadan and Hajj move with the Hijri calendar, so last year's week numbers point at the wrong weeks.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>05</b> / 09<span class="m-sea">Arrived by sea</span></p><h2>Bab el-Mandeb</h2><p class="vy-c">Strait · Red Sea to Gulf of Aden</p><p class="vy-p">No cargo is handled here, yet it sets the calendar. When carriers avoid the strait, lead time moves before demand does.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>06</b> / 09<span class="m-sea">Arrived by sea</span></p><h2>Salalah</h2><p class="vy-c">Port of Salalah · Oman</p><p class="vy-p">A transshipment port on the open Arabian Sea. Cargo from the east gets here without passing Hormuz or Bab el-Mandeb.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>07</b> / 09<span class="m-sea">Arrived by sea</span></p><h2>Muscat</h2><p class="vy-c">✈︎ Muscat Intl · Oman</p><p class="vy-p">Close on the map, separate in the plan: its own customs border, its own buffer, and a road option back to the UAE.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>08</b> / 09<span class="m-air">Arrived by air</span></p><h2>Al Maktoum</h2><p class="vy-c">✈︎ Al Maktoum Intl · beside Jebel Ali</p><p class="vy-p">Seaport and airport side by side. Move a late container from ship to plane here and a missed week can still be saved, at a price.</p></li>
+   <li class="vy-stop"><p class="vy-n"><b>09</b> / 09<span class="m-air">Arrived by air</span></p><h2>Mumbai</h2><p class="vy-c">Nhava Sheva · ✈︎ Chhatrapati Shivaji Maharaj Intl</p><p class="vy-p">One origin, two lead times. Sea and air need two reorder points, and the gap between them is what a bad forecast costs.</p></li>
+  </ol>
+  <div class="vy-bar">
+   <p class="vy-telem" aria-hidden="true"></p>
+   <a class="tl light vy-skip" href="#about" data-cursor="Skip">Skip the route</a>
+   <nav class="vy-route" aria-label="Ports on the route"><button type="button" aria-label="Travel to Jebel Ali" data-cursor="Go"><span>JEA</span></button><i class="m-sea"></i><button type="button" aria-label="Travel to Dammam" data-cursor="Go"><span>DMM</span></button><i class="m-road"></i><button type="button" aria-label="Travel to Riyadh" data-cursor="Go"><span>RUH</span></button><i class="m-road"></i><button type="button" aria-label="Travel to Jeddah" data-cursor="Go"><span>JED</span></button><i class="m-sea"></i><button type="button" aria-label="Travel to Bab el-Mandeb" data-cursor="Go"><span>BAB</span></button><i class="m-sea"></i><button type="button" aria-label="Travel to Salalah" data-cursor="Go"><span>SLL</span></button><i class="m-sea"></i><button type="button" aria-label="Travel to Muscat" data-cursor="Go"><span>MCT</span></button><i class="m-air"></i><button type="button" aria-label="Travel to Al Maktoum" data-cursor="Go"><span>DWC</span></button><i class="m-air"></i><button type="button" aria-label="Travel to Mumbai" data-cursor="Go"><span>BOM</span></button></nav>
+  </div>
+ </div>
 </section>
-
-
+</div>
 
 <section class="paper intro" id="about">
  <div class="wrap two">
@@ -228,9 +247,9 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}</script>
-<script type="module" src="/lab/scene.js"></script>
+<script type="module" src="/lab/scene.js?v=20261226"></script>
 <script src="/lab/intro.js"></script>
-<script src="/lab/app.js"></script>
+<script src="/lab/app.js?v=20261226"></script>
 <!-- Shared SupplyMinds footer credit -->
 <aside class="supplyminds-credit" aria-label="Website credit">
   <a href="https://vinayakbhadani.com/">

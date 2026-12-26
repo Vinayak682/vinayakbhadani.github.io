@@ -1,7 +1,9 @@
 // Fig. 01: an engineering-drawing style 3D network on a real map. Line work only, no glow.
 // Natural Earth coastlines (Mercator), halftone land, borders and graticule; sea lanes (solid), road corridors (dashed)
 // and air arcs (dotted, lifted) in semantic colour: teal validated / amber watch / red exception.
-// Wireframe vessels, trucks and aircraft, a container yard and gantry at Jebel Ali.
+// Wireframe vessels, trucks and aircraft; seaport, airport and dry-port models that rise as you reach them.
+// Two ways to travel: the cursor moves you across the overview map and pulls you into the nearest port;
+// scrolling pins the hero and carries one shipment along nine stops, by sea, road and air.
 import * as THREE from 'three';
 import { COAST, BORDER, DOTS, BOX } from './geo-data.js';
 
@@ -139,22 +141,87 @@ if (canvas) {
   const roadDmm = routes.find(r => r.mode === 'road' && r.k === 'dmm');
   const convoy = [0, .07, .14].map(o => { const g = truck(TEAL); g.visible = false; root.add(g); return { g, cv: roadDmm.cv, t: -o, o }; });
 
-  // container yard at Jebel Ali (sits on the land side, south-east of the quay)
-  const yard = new THREE.Group();
-  for (let r = 0; r < 6; r++) for (let c2 = 0; c2 < 3; c2++) {
-    const h = 1 + ((r * 3 + c2) % 3);
-    const b = wbox(.8, .45 * h, 1.4, (r + c2) % 5 === 0 ? AMBER : CLOUD, .75);
-    b.position.set(2 + r * 1, .225 * h, -2 + c2 * 1.7); yard.add(b);
+  // ---- port models: hidden-line solids (dark fill + edges), merged to a few draw calls per place ----
+  const fillM = new THREE.MeshBasicMaterial({ color: 0x0b1220, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 });
+  const edgeM = { c: mat(CLOUD, .8), d: mat(SLATE, .8), t: mat(TEAL, .95), b: mat(AMBER, .95) };
+  function kit() {
+    const F = [], L = { c: [], d: [], t: [], b: [] };
+    const k = {
+      seg(c, ...p) { for (let i = 0; i < p.length - 1; i++) L[c].push(...p[i], ...p[i + 1]); return k; },
+      flat(poly, y, c) { for (let i = 1; i < poly.length - 1; i++) [poly[0], poly[i], poly[i + 1]].forEach(([x, z]) => F.push(x, y, z)); if (c) k.seg(c, ...poly.map(([x, z]) => [x, y, z]), [poly[0][0], y, poly[0][1]]); return k; },
+      prism(poly, y0, y1, c, top = 1) { const n = poly.length;
+        for (let i = 0; i < n; i++) { const [ax, az] = poly[i], [bx, bz] = poly[(i + 1) % n], tx = a => a * top;
+          F.push(ax, y0, az, bx, y0, bz, tx(bx), y1, tx(bz), ax, y0, az, tx(bx), y1, tx(bz), tx(ax), y1, tx(az)); k.seg(c, [ax, y0, az], [bx, y0, bz]); k.seg(c, [ax, y0, az], [tx(ax), y1, tx(az)]); }
+        return k.flat(poly.map(([x, z]) => [x * top, z * top]), y1, c); },
+      box(x, y, z, w, h, d, c) { return k.prism([[x - w / 2, z - d / 2], [x + w / 2, z - d / 2], [x + w / 2, z + d / 2], [x - w / 2, z + d / 2]], y, y + h, c); },
+      build() { const g = new THREE.Group(); const bg = a => { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); return b; };
+        if (F.length) g.add(new THREE.Mesh(bg(F), fillM)); Object.keys(L).forEach(c => { if (L[c].length) g.add(new THREE.LineSegments(bg(L[c]), edgeM[c])); }); return g; } };
+    return k;
   }
-  yard.scale.setScalar(.55); yard.position.set(J.x + .3, 0, J.z + 1.9); root.add(yard);
-  // gantry crane
-  const crane = new THREE.Group();
-  [[-1, -1.2], [-1, 1.2], [1, -1.2], [1, 1.2]].forEach(([x, z]) => { const l = wbox(.12, 5, .12, AMBER); l.position.set(x, 2.5, z); crane.add(l); });
-  const beam = wbox(2.3, .2, 3, AMBER); beam.position.y = 5; crane.add(beam);
-  const boom = wbox(6, .15, .3, AMBER); boom.position.set(-2.5, 5.1, 0); crane.add(boom);
-  const trolley = wbox(.5, .3, .5, CLOUD); crane.add(trolley);
-  const cable = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, -1, 0)]), mat(CLOUD, .6)); crane.add(cable);
-  crane.scale.setScalar(.6); crane.position.set(J.x + .2, 0, J.z + 1.2); root.add(crane);
+  const rnd = n => Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1;
+  function hull(k, x, z, len, w, c, seed) { // berthed box ship, bow towards +x
+    const a = x - len / 2, b = x + len / 2, h = w / 2;
+    k.prism([[a, z - h], [b - w * .9, z - h], [b, z], [b - w * .9, z + h], [a, z + h]], 0, .2, 'c');
+    k.box(a + .22, .2, z, .2, .42, w * .8, 'c');
+    for (let i = 0; i < Math.floor((len - 1) / .3); i++) k.box(a + .52 + i * .3, .2, z, .25, .12 + .1 * Math.floor(rnd(seed + i) * 3), w * .82, i % 3 === 0 ? 'b' : i % 3 === 1 ? 't' : 'c');
+  }
+  // local axes: quay runs along x, open water is -z, land is +z
+  function seaport(seed, bays = 6) {
+    const k = kit(); k.box(0, 0, 1.0, 4.6, .07, 1.9, 'c');
+    [-1.45, -.1, 1.25].forEach(x => { // ship-to-shore cranes, booms out over the vessel
+      [[-.2, .2], [.2, .2], [-.2, .62], [.2, .62]].forEach(([dx, z]) => k.box(x + dx, .07, z, .05, 1.0, .05, 'b'));
+      k.box(x, 1.07, .41, .46, .07, .5, 'b'); k.box(x, 1.16, -.18, .1, .06, 1.9, 'b'); k.seg('b', [x, 1.14, .2], [x, 1.62, .3], [x, 1.22, -1.1]); k.seg('b', [x, 1.62, .3], [x, 1.22, .75]);
+    });
+    for (let r = 0; r < 3; r++) for (let c = 0; c < bays * 2; c++) { const n = seed + r * 17 + c, h = Math.floor(rnd(n) * 4); if (h) k.box(-2.02 + c * (4.04 / (bays * 2 - 1)), .07, 1.02 + r * .34, .27, .13 * h, .22, rnd(n + 5) > .8 ? 'b' : rnd(n + 9) > .72 ? 't' : 'd'); }
+    hull(k, .1, -.42, 3.1, .5, 'c', seed);
+    for (let i = 0; i < 6; i++) [-.42, .42].forEach(x => k.seg('t', [2.5 + i * .5, .02, -1.0 + x - i * .28], [2.62 + i * .5, .02, -1.07 + x - i * .28])); // buoyed channel
+    return k.build();
+  }
+  const craftPlane = (k, x, y, z, s, c) => { // nose towards +z
+    const P2 = a => a.map(([px, pz]) => [x + px * s, z + pz * s]);
+    k.prism(P2([[-.06, -.55], [.06, -.55], [.08, .35], [0, .62], [-.08, .35]]), y, y + .13 * s, c);
+    k.flat(P2([[.06, .2], [.72, -.12], [.72, -.24], [.06, -.06]]), y + .05 * s, c); k.flat(P2([[-.06, .2], [-.72, -.12], [-.72, -.24], [-.06, -.06]]), y + .05 * s, c);
+    k.flat(P2([[0, -.38], [.26, -.54], [.26, -.62], [0, -.55], [-.26, -.62], [-.26, -.54]]), y + .1 * s, c);
+    k.seg(c, [x, y + .13 * s, z - .3 * s], [x, y + .38 * s, z - .58 * s], [x, y + .13 * s, z - .55 * s]); };
+  // local axes: runway along x, terminal on +z
+  function airport(seed) {
+    const k = kit(); const R = 2.5; k.flat([[-R, -.2], [R, -.2], [R, .2], [-R, .2]], .02, 'c');
+    for (let x = -R + .55; x < R - .5; x += .36) k.seg('c', [x, .03, 0], [x + .18, .03, 0]);
+    [-1, 1].forEach(s => { for (let i = -2; i <= 2; i++) k.seg('c', [s * (R - .1), .03, i * .07], [s * (R - .36), .03, i * .07]); for (let i = 1; i < 6; i++) k.seg('b', [s * (R + i * .2), .02, -.1], [s * (R + i * .2), .02, .1]); });
+    k.seg('d', [-R + .2, .02, .2], [-R + .5, .02, .62], [R - .5, .02, .62], [R - .2, .02, .2]); k.seg('d', [-.5, .02, .2], [-.2, .02, .62]);
+    k.box(0, 0, 1.62, 2.7, .24, .34, 'c'); [-.95, 0, .95].forEach(x => k.box(x, 0, 1.26, .12, .16, .42, 'c'));
+    k.seg('d', [-1.35, .24, 1.62], [0, .33, 1.62], [1.35, .24, 1.62]);
+    [-1.3, -.55, .45, 1.32].forEach((x, i) => craftPlane(k, x, .03, 1.02, .42, i === (seed % 4) ? 'b' : 'c'));
+    k.prism([[1.78, 1.3], [1.9, 1.3], [1.9, 1.42], [1.78, 1.42]], 0, .72, 'c'); k.box(1.84, .72, 1.36, .26, .13, .26, 'b'); k.seg('b', [1.84, .85, 1.36], [1.84, 1.06, 1.36]);
+    const g = k.build(), a = kit(); craftPlane(a, 0, 0, 0, .55, 'b'); const jet = a.build(); g.add(jet); g.userData.jet = jet; g.userData.ph = rnd(seed); return g;
+  }
+  function dryport(seed) {
+    const k = kit(); k.box(0, 0, .8, 4.2, .05, 1.5, 'c');
+    [-.28, -.12].forEach(z => k.seg('c', [-3.4, .03, z], [3.4, .03, z])); for (let x = -3.4; x <= 3.4; x += .2) k.seg('d', [x, .02, -.34], [x, .02, -.06]);
+    for (let i = 0; i < 9; i++) k.box(-2.3 + i * .46, .06, -.2, .4, i ? .16 : .24, .19, i ? (i % 3 ? 't' : 'b') : 'c');
+    [-1.1, 1.1].forEach(x => { [[-.18, -.45], [.18, -.45], [-.18, 1.0], [.18, 1.0]].forEach(([dx, z]) => k.box(x + dx, 0, z, .05, .8, .05, 'b')); k.box(x, .8, .28, .42, .08, 1.6, 'b'); });
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 11; c++) { const h = Math.floor(rnd(seed + r * 13 + c) * 3.6); if (h) k.box(-1.9 + c * .38, .05, .32 + r * .36, .3, .13 * h, .24, rnd(seed + c + r) > .75 ? 't' : 'd'); }
+    return k.build();
+  }
+  function strait() { // traffic separation scheme: two opposed lanes with chevrons
+    const k = kit(); [-1, 1].forEach(s => { for (let i = -5; i < 5; i++) k.seg('b', [i * .7, .03, s * .5], [i * .7 + .4, .03, s * .5]);
+      for (let i = -2; i <= 2; i++) { const x = i * 1.35, d = s * .16; k.seg('b', [x - d, .03, s * .82 - .14], [x, .03, s * .82], [x - d, .03, s * .82 + .14]); } });
+    k.box(-1.6, 0, -.82, .001, .001, .001, 'd'); return k.build();
+  }
+  const models = [];
+  function put(make, k, dx, dz, sea, sc = 1, always = false) { // `sea`: compass direction [east, north] the model's -z side faces
+    const g = make, p = V(k); g.position.set(p.x + dx, 0, p.z + dz); g.rotation.y = Math.atan2(-sea[0], sea[1]); g.userData.sc = sc; g.visible = false; root.add(g);
+    models.push({ g, p: g.position.clone(), a: 0, always }); return g.position.clone(); }
+  P.bab = [43.35, 12.6];
+  const at = {
+    jea: put(seaport(3), 'jebel', .35, .35, [-.72, .7], .8, true), dwc: put(airport(1), 'jebel', 1.0, 3.5, [.06, 1], .78),
+    dmm: put(seaport(21), 'dammam', -.45, .1, [.93, .36], .8),
+    ruh: put(dryport(8), 'riyadh', .1, .9, [.1, 1], .85), ruhA: put(airport(2), 'ruh', .1, -1.7, [.2, -1], .8),
+    jed: put(seaport(40), 'jeddah', .5, .1, [-1, .12], .8), jedA: put(airport(3), 'jedA', 2.3, -2.1, [-.85, .5], .75),
+    bab: put(strait(), 'bab', 0, 0, [.72, .7], .9),
+    sll: put(seaport(66), 'salalah', 0, -.35, [.12, -1], .8),
+    mct: put(airport(5), 'mct', .5, 1.1, [.42, .9], .8),
+    nsa: put(seaport(90), 'mumbai', .55, .75, [-1, -.1], .75), bom: put(airport(6), 'bom', 1.9, -1.7, [-.9, .4], .8) };
 
   // packets on sea and air lanes (shared geometry + one material per colour)
   const pkG = new THREE.BoxGeometry(.26, .26, .26), pkM = {};
@@ -196,7 +263,7 @@ if (canvas) {
   const status = document.createElement('div'); status.className = 'map-status'; status.setAttribute('aria-hidden', 'true');
   status.innerHTML = '<i></i><b>Signal</b><span>Lanes nominal</span>'; canvas.after(status);
   const modes = document.createElement('div'); modes.className = 'map-modes'; modes.setAttribute('aria-hidden', 'true');
-  modes.innerHTML = '<span><i class="m-sea"></i>Sea</span><span><i class="m-road"></i>Road</span><span><i class="m-air"></i>Air</span><span class="m-hint">' + (matchMedia('(pointer:fine)').matches ? 'Hover a port to explore' : 'Tap the map<span class="m-x"> to explore</span>') + '</span>'; status.after(modes);
+  modes.innerHTML = '<span><i class="m-sea"></i>Sea</span><span><i class="m-road"></i>Road</span><span><i class="m-air"></i>Air</span><span class="m-hint">' + (matchMedia('(pointer:fine)').matches ? 'Move the cursor to travel' : 'Scroll<span class="m-x"> to travel</span>') + '</span>'; status.after(modes);
   const setStatus = (cls, b, t) => { status.className = 'map-status in ' + cls; status.querySelector('b').textContent = b; status.querySelector('span').textContent = t; };
   // exception -> decision: the Gulf sea lane to DMM flares (berth congestion), the road corridor through the Saudi border
   // lights up as the decision, a convoy runs it, then the sea lane recovers
@@ -213,14 +280,15 @@ if (canvas) {
   // touch: tap the map to zoom into a place, it eases back out after a few seconds
   if (!FINE && !RM) addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('a,button,input,textarea,dialog')) return; aim(e); tapT = 5; }, { passive: true });
   // hover-to-explore: focus place, smoothed zoom + pan anchor
-  let foc = null, focT = 0, zc = 1, fr = null; const focP = new THREE.Vector3(J.x, 0, J.z), camP = new THREE.Vector3();
+  let foc = null, focT = 0, zc = 1, fr = null; const focP = new THREE.Vector3(J.x, 0, J.z), aimP = new THREE.Vector3(J.x, 0, J.z);
   const tmp = new THREE.Vector3(), q = new THREE.Vector3(), q2 = new THREE.Vector3();
   // keep-out zones: labels never sit on the headline, copy, CTAs or the photo card
-  let zones = [], zoneT = 0; const ZSEL = '.hero .display .l > span,.hero .lede,.hero .actions,.hero .label,.hero-creative,.type-hook,.legend,.hero-foot,.top,.map-status,.map-modes';
-  const refreshZones = () => { const c = canvas.getBoundingClientRect(); zones = [...document.querySelectorAll(ZSEL)].map(e => { const r = e.getBoundingClientRect(); return [r.left - c.left - 14, r.top - c.top - 14, r.right - c.left + 14, r.bottom - c.top + 14]; }).filter(z => z[2] - z[0] > 4); };
+  let zones = [], zoneT = 0; const ZSEL_V = '.vy-card,.vy-bar,.top,.map-status', ZSEL = '.hero .display .l > span,.hero .lede,.hero .actions,.hero .label,.hero-creative,.type-hook,.legend,.hero-foot,.top,.map-status,.map-modes';
+  const refreshZones = () => { const c = canvas.getBoundingClientRect(); zones = [...document.querySelectorAll(vk > .5 ? ZSEL_V : ZSEL)].map(e => { const r = e.getBoundingClientRect(); return [r.left - c.left - 14, r.top - c.top - 14, r.right - c.left + 14, r.bottom - c.top + 14]; }).filter(z => z[2] - z[0] > 4); };
 
   // camera: isometric-ish orthographic; panoramic Suez -> Malacca reads left to right, slight yaw keeps the 3D depth
-  let zoom = 1;
+  const YAW0 = Math.atan2(8, 28), PIT0 = Math.atan2(46, Math.hypot(8, 28)), DIST = Math.hypot(8, 46, 28);
+  const ov = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 200); // the overview frame: cursor picking always reads from this one, so travel never feeds back on itself
   const look = new THREE.Vector3(ncx, 0, ncz); const base = look.clone().add(new THREE.Vector3(8, 46, 28));
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false);
@@ -236,13 +304,149 @@ if (canvas) {
     const k = Math.max((x1 - x0) / (availW * w), (y1 - y0) / (availH * h)); // world units per pixel
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     cam.left = cx - k * w * (padL + availW / 2); cam.right = cam.left + k * w; cam.top = cy + k * h * (padT + availH / 2); cam.bottom = cam.top - k * h;
-    cam.updateProjectionMatrix(); zoom = 1; fr = { l: cam.left, r: cam.right, t: cam.top, b: cam.bottom };
+    cam.updateProjectionMatrix(); fr = { l: cam.left, r: cam.right, t: cam.top, b: cam.bottom };
+    ov.position.copy(cam.position); ov.quaternion.copy(cam.quaternion); Object.assign(ov, { left: fr.l, right: fr.r, top: fr.t, bottom: fr.b }); ov.updateMatrixWorld(); ov.updateProjectionMatrix();
+    layoutVoyage();
   }
+  // ===== the voyage: scroll carries one shipment through nine stops; hero is pinned while it runs =====
+  const heroEl = document.getElementById('hero'), wrapEl = document.getElementById('voyage'), VOY = !!wrapEl && !RM && !STATIC;
+  const lerp = (a, b, k) => a + (b - a) * k, cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+  const deg = Math.PI / 180;
+  // yaw/pitch in degrees, w = map width (world units) that must stay in frame on arrival
+  const STOPS = [
+    { at: at.jea.clone().lerp(at.dwc, .25), yaw: 38, pit: 36, w: 13 }, { at: at.dmm, yaw: -24, pit: 36, w: 13 }, { at: at.ruh.clone().lerp(at.ruhA, .45), yaw: 20, pit: 38, w: 14 },
+    { at: at.jed.clone().lerp(at.jedA, .3), yaw: 52, pit: 36, w: 14 }, { at: at.bab, yaw: -14, pit: 42, w: 17 }, { at: at.sll, yaw: 24, pit: 34, w: 13 },
+    { at: at.mct, yaw: -20, pit: 36, w: 12 }, { at: at.dwc.clone().lerp(at.jea, .3), yaw: 6, pit: 38, w: 13 }, { at: at.bom.clone().lerp(at.nsa, .45), yaw: 40, pit: 36, w: 15 }];
+  const NS = STOPS.length;
+  ['jebel', 'dammam', 'riyadh', 'jeddah', 'bab', 'salalah', 'mct', 'dwc', 'mumbai'].forEach((k, i) => STOPS[i].ll = V(k)); // real coordinates for the readout
+  const STOP_OF = { jebel: 0, dammam: 1, ruh: 2, riyadh: 2, jeddah: 3, jedA: 3, 'Bab el-Mandeb': 4, salalah: 5, mct: 6, muscat: 6, dwc: 7, bom: 8, mumbai: 8 };
+  const flat = v => new THREE.Vector3(v.x, .3, v.z);
+  const arcTo = (a, b, h) => { const A = flat(a), B = flat(b), M = A.clone().lerp(B, .5); M.y = h; return new THREE.QuadraticBezierCurve3(A, M, B); };
+  const JW = SEA.find(s => s.k === 'jed').w, bi = JW.findIndex(w => w[0] === 43.35);
+  const LEGS = [
+    { mode: 'sea', cv: routeCurve(SEA.find(s => s.k === 'dmm').w, .1) },
+    { mode: 'road', cv: routeCurve([[50.1, 26.38], [49.95, 26.0], [49.6, 25.35], [48.2, 25.0], [46.72, 24.69]], .1) },
+    { mode: 'road', cv: routeCurve(ROAD.find(r => r.k === 'jed').w, .1) },
+    { mode: 'sea', cv: routeCurve(JW.slice(0, bi + 1), .1) }, { mode: 'sea', cv: routeCurve(JW.slice(bi), .1) },
+    { mode: 'sea', cv: routeCurve([[54.0, 16.75], [55.6, 16.6], [57.6, 17.6], [59.3, 19.4], [60.35, 21.3], [60.15, 22.9], [59.0, 23.95], [58.4, 23.78]], .1) },
+    { mode: 'air', cv: arcTo(at.mct, at.dwc, 4.2) }, { mode: 'air', cv: arcTo(at.dwc, at.bom, 11) }];
+  LEGS.forEach(L => { L.len = L.cv.getLength();
+    // travelled track: a thin flat ribbon, revealed behind the shipment
+    const n = 160, pos = new Float32Array((n + 1) * 6), idx = [], a = new THREE.Vector3(), b = new THREE.Vector3(), hw = .035;
+    for (let i = 0; i <= n; i++) { L.cv.getPointAt(i / n, a); L.cv.getPointAt(Math.min(1, i / n + .004), b); if (i === n) L.cv.getPointAt(1 - .004, b).sub(a).multiplyScalar(-1).add(a); const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1, ox = -dz / l * hw, oz = dx / l * hw;
+      pos.set([a.x + ox, a.y + .02, a.z + oz, a.x - ox, a.y + .02, a.z - oz], i * 6); if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx); g.setDrawRange(0, 0);
+    L.rib = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: AMBER, transparent: true, opacity: .95, side: THREE.DoubleSide, depthWrite: false })); L.rib.renderOrder = 3; L.n = n; root.add(L.rib); });
+  // the shipment itself, one body per mode
+  const craft = { sea: (() => { const k = kit(); hull(k, 0, 0, 2.3, .46, 'c', 7); return k.build(); })(),
+    road: (() => { const k = kit(); k.box(-.2, .08, 0, 1.0, .34, .34, 'b'); k.box(.48, .06, 0, .26, .3, .32, 'c'); [-.55, -.35, .45].forEach(x => [-.17, .17].forEach(z => k.box(x, 0, z, .12, .1, .05, 'c'))); return k.build(); })(),
+    air: (() => { const k = kit(); craftPlane(k, 0, 0, 0, 1.25, 'b'); return k.build(); })() };
+  Object.values(craft).forEach(g => { g.visible = false; g.renderOrder = 4; root.add(g); });
+  const drop = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 1, 0)]), mat(AMBER, .5)); drop.visible = false; root.add(drop); // altitude line under the aircraft
+  // cursor travel: a hop between the last port and the one you moved to
+  const hop = { cv: null, p: 9, from: null, l: new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(61 * 3), 3)), mat(AMBER, 1)), g: (() => { const k = kit(); craftPlane(k, 0, 0, 0, .8, 'b'); return k.build(); })() };
+  hop.l.frustumCulled = false; hop.l.visible = hop.g.visible = false; root.add(hop.l, hop.g);
+  function startHop(a, b) { const d = a.distanceTo(b); if (d < 1.5) return; hop.cv = arcTo(a, b, Math.min(9, 1.2 + d * .28)); hop.p = 0; const arr = hop.l.geometry.attributes.position; hop.cv.getPoints(60).forEach((p, i) => arr.setXYZ(i, p.x, p.y, p.z)); arr.needsUpdate = true; }
+
+  // ---- voyage HUD (markup lives in index.html)
+  const $q = s => heroEl ? [...heroEl.querySelectorAll(s)] : [];
+  const cards = $q('.vy-stop'), dots = $q('.vy-route button'), segs = $q('.vy-route i'), telem = $q('.vy-telem')[0], ui = $q('.vy-ui')[0];
+  const cur = document.getElementById('cursor'), clab = document.getElementById('clabel');
+  let sheet = 0, vk = 0, u = 0, uT = 0, lead = 0, step = 1, ew = 0, stopI = -1, legNow = null, flip = 0, uPrev = 0, tween = null;
+  const cp = new THREE.Vector3(), view = { T: new THREE.Vector3(ncx, 0, ncz), H: 60 };
+  function layoutVoyage() {
+    if (!VOY) return; const w = canvas.clientWidth; document.documentElement.classList.add('voyage-on');
+    const h = heroEl.clientHeight, foot = heroEl.querySelector('.hero-foot');
+    const bottom = foot ? foot.offsetTop + foot.offsetHeight : h; sheet = w < 900 ? bottom : 0;
+    // copy taller than the screen scrolls through before the route starts; on phones it slides off as an opaque sheet
+    lead = sheet ? sheet - h * .45 : Math.max(h * .12, bottom + 24 - h); step = h * (w < 900 ? .62 : .56);
+    const tall = Math.round(h + lead + (NS + .3) * step); if (Math.abs(tall - ew) < 2) return; ew = tall; wrapEl.style.height = tall + 'px'; readScroll();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+  const topOf = () => wrapEl.getBoundingClientRect().top + scrollY;
+  const readScroll = () => { if (!VOY) return; const s = scrollY - topOf(), h = heroEl.clientHeight; uT = Math.max(0, Math.min(NS + .3, (s - lead) / step));
+    const c = Math.max(0, s); heroEl.style.setProperty('--cy', -Math.min(c, sheet || lead + h * .5).toFixed(1) + 'px'); heroEl.style.setProperty('--cp', sheet ? 1 : (1 - cl((c - Math.max(0, lead - h * .12)) / (h * .34))).toFixed(3)); heroEl.classList.toggle('copy-off', c > (sheet || lead + h * .3)); };
+  addEventListener('scroll', readScroll, { passive: true });
+  const stopTween = () => { if (tween) { cancelAnimationFrame(tween); tween = null; } };
+  ['wheel', 'touchstart', 'pointerdown'].forEach(e => addEventListener(e, stopTween, { passive: true, capture: true }));
+  function goTo(i) { // travel, not teleport: longer routes take longer, capped
+    if (!VOY) return; stopTween(); i = Math.max(0, Math.min(NS - 1, i)); const from = scrollY, to = topOf() + lead + (i + 1) * step, legs = Math.abs(to - from) / step, T = Math.min(3600, 900 + legs * 420), t0 = performance.now();
+    (function run(now) { const k = cl((now - t0) / T), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo({ top: from + (to - from) * e, behavior: 'instant' }); tween = k < 1 ? requestAnimationFrame(run) : null; })(t0); }
+  dots.forEach((b, i) => b.addEventListener('click', () => goTo(i)));
+  addEventListener('keydown', e => { if (!VOY || vk < .5 || !visible || e.altKey || e.metaKey || e.ctrlKey || (e.target.closest && e.target.closest('input,textarea,select,[role=tab],dialog'))) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.round(u) - 1 + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  if (VOY && heroEl) heroEl.addEventListener('click', e => { if (e.target.closest('a,button') || !FINE || !foc) return; const i = STOP_OF[foc.k]; if (i !== undefined) goTo(i); });
+
+  const lonlat = p => { const m = -p.z / K + M0; return [p.x / K + LON0, (Math.atan(Math.exp(m * deg)) - Math.PI / 4) * 2 / deg]; };
+  const fmtLL = p => { const [lo, la] = lonlat(p); return la.toFixed(2) + '° N  ' + lo.toFixed(2) + '° E'; };
+  function stepVoyage(dt) {
+    if (!VOY) return; u += (uT - u) * (1 - Math.exp(-dt * 7)); if (Math.abs(uT - u) < .0005) u = uT;
+    vk = sm(u); const v = u - uPrev; uPrev = u; if (Math.abs(v) > .0006) flip += ((v < 0 ? 1 : 0) - flip) * (1 - Math.exp(-dt * 9)); else flip += (0 - flip) * (1 - Math.exp(-dt * 3));
+    const pos = Math.max(0, Math.min(NS - 1, u - 1)), i = Math.min(NS - 2, Math.floor(pos)), f = sm((pos - i - .14) / .72), L = LEGS[i];
+    legNow = { i, f, L };
+    LEGS.forEach((l, k) => l.rib.geometry.setDrawRange(0, vk < .3 ? 0 : k < i ? l.n * 6 : k === i ? Math.floor(l.n * f) * 6 : 0));
+    // body swaps with a quick scale at each port, where the mode changes
+    const raw = pos - i, s = u < 1 ? sm((u - .8) / .2) : Math.min(sm(raw / .1 + (i === 0 ? 1 : 0)), sm((1 - raw) / .1 + (i === NS - 2 ? 1 : 0)));
+    Object.keys(craft).forEach(m => { const g = craft[m]; g.visible = m === L.mode && s > .02 && vk > .3; if (!g.visible) return; place(g, L.cv, Math.min(.998, f), m); g.rotateY(flip * Math.PI); g.scale.setScalar(Math.max(.001, s)); });
+    L.cv.getPointAt(f, cp); drop.visible = L.mode === 'air' && craft.air.visible && cp.y > .5; if (drop.visible) { drop.position.set(cp.x, 0, cp.z); drop.scale.y = cp.y; }
+    // HUD
+    const si = u < .55 ? -1 : Math.round(pos);
+    if (si !== stopI) { stopI = si; cards.forEach((c, k) => { c.classList.toggle('on', k === si); c.classList.toggle('past', k < si); }); dots.forEach((b, k) => { b.classList.toggle('on', k === si); b.classList.toggle('done', k < si); if (k === si) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      if (si >= 0) { ring(STOPS[si].at, AMBER, 4.2, 1.5); setTimeout(() => ring(STOPS[Math.max(0, stopI)].at, TEAL, 3, 1.3), 260); } heroEl.classList.toggle('sailing', si >= 0); }
+    segs.forEach((e, k) => e.style.setProperty('--f', k < i ? 1 : k === i ? f.toFixed(3) : 0));
+    if (telem && si >= 0) { const moving = f > .01 && f < .99; L.cv.getPointAt(Math.min(1, f + .01), q); const [a1, b1] = lonlat(cp), [a2, b2] = lonlat(q); const hd = (Math.atan2((a2 - a1) * Math.cos(b1 * deg), b2 - b1) / deg + (flip > .5 ? 540 : 360)) % 360;
+      const tx = moving ? { sea: 'At sea', road: 'On the road', air: 'In the air' }[L.mode] + '   ' + fmtLL(cp) + (canvas.clientWidth < 900 ? '' : '   HDG ' + String(Math.round(hd) % 360).padStart(3, '0') + '°') : 'In port   ' + fmtLL(STOPS[si].ll); if (telem.textContent !== tx) telem.textContent = tx; }
+  }
+  // cursor: on the overview it travels (the map opens up under it and leans into the nearest port); on the route it steers the camera
+  const lean = { x: 0, y: 0, on: 0 }; let open = false; // open: cursor is over the map but clear of any port
+  let hintT = 0; const hintEl = modes.querySelector('.m-hint'), hint0 = hintEl.innerHTML;
+  function stepPointer(dt) {
+    const over = zones.some(z => ptr.x > z[0] && ptr.x < z[2] && ptr.y > z[1] && ptr.y < z[3]), inside = ndc.x < 2 && Math.abs(ndc.y) <= 1 && !over; lean.on = inside ? 1 : 0;
+    if (vk < .02) { open = false;
+      if (inside) { ray.setFromCamera(ndc, ov); if (ray.ray.intersectPlane(plane0, hit)) { let best = null, bd = 7.5; labels.forEach(L => { if (L.c) return; const d = L.p.distanceTo(hit); if (d < bd) { bd = d; best = L; } });
+        if (best) { aimP.copy(hit).lerp(best.p, sm(1.25 * (1 - bd / 7.5)) * .92); aimP.y = 0;
+          if (best !== foc && best.pick && probeCool <= 0) { ring(best.p, AMBER, 2.6, 1.1); probeCool = .35; if (hop.from && hop.from !== best) startHop(hop.from.p, best.p); hop.from = best; }
+          foc = best; focT = .7; }
+        open = Math.abs(hit.x - ncx) < nhx * 1.05 && Math.abs(hit.z - ncz) < nhz * 1.05; if (!best && open) aimP.copy(hit); } }
+      hintT -= dt; if (hintT <= 0 && FINE) { hintT = .08; const h = foc && inside ? fmtLL(aimP) : ''; if (h) hintEl.textContent = h; else if (hintEl.innerHTML !== hint0) hintEl.innerHTML = hint0; }
+    } else { let best = null; if (inside && FINE && vk > .9) { ray.setFromCamera(ndc, cam); if (ray.ray.intersectPlane(plane0, hit)) { let bd = view.H * .14; labels.forEach(L => { if (STOP_OF[L.k] === undefined) return; const d = L.p.distanceTo(hit); if (d < bd) { bd = d; best = L; } }); } }
+      if (best && best !== foc) ring(best.p, AMBER, 1.8, .9); foc = best; focT = best ? .2 : 0; }
+    // the site cursor says what a click does
+    const can = VOY && FINE && inside && foc && STOP_OF[foc.k] !== undefined && focT > 0 && !(vk > .5 && STOP_OF[foc.k] === stopI);
+    if (cur && can !== cur._map) { cur._map = can; if (can) clab.textContent = 'Go'; cur.classList.toggle('on', !!can); cur.classList.toggle('map', !!can); }
+    heroEl.classList.toggle('exploring', vk < .02 && zc > 1.25);
+  }
+  const sT = new THREE.Vector3(), oP = new THREE.Vector3();
+  function stepCamera(dt) {
+    if (!fr) return; const asp = canvas.clientWidth / canvas.clientHeight, mob = canvas.clientWidth < 900, H0 = fr.t - fr.b;
+    const near = foc && focT > 0, on = (near || open) && vk < .02 && drawT > 2; zc += ((on ? (!near ? 1.55 : FINE ? 2.5 : 1.9) : 1) - zc) * (1 - Math.exp(-dt * (on ? 2.6 : 3.4))); focP.lerp(aimP, 1 - Math.exp(-dt * 4.2));
+    // overview: whatever is under the cursor stays under it while the map opens around that point
+    oP.copy(focP).project(ov); let ax = (oP.x + 1) / 2, ay = (1 - oP.y) / 2, H = H0 / zc; const z1 = (zc - 1) / 1.5, sway = RM || STATIC ? 0 : Math.sin(t * .07) * .03;
+    let yaw = YAW0 + mouse.x * .05 + sway + z1 * mouse.x * .22, pit = PIT0 - mouse.y * .03 - z1 * .2; view.T.copy(focP);
+    if (vk > 0) { const { i, f, L } = legNow, A = STOPS[i], B = STOPS[i + 1], Ha = A.w / asp, Hb = B.w / asp, lo = mob ? 16 : 11.5;
+      sT.copy(cp); sT.y *= .55; sT.lerp(A.at, 1 - sm(f / .3)); sT.lerp(B.at, sm((f - .7) / .3));
+      let h = Math.exp(lerp(Math.log(Math.max(Ha, lo)), Math.log(Math.max(Hb, lo)), f)); const wide = Math.max(h, L.len * .62 / Math.min(1, asp)); h *= Math.exp(Math.log(wide / h) * Math.sin(Math.PI * f));
+      const y2 = lerp(A.yaw, B.yaw, f) * deg + mouse.x * .2, p2 = (lerp(A.pit, B.pit, f) + 9 * Math.sin(Math.PI * f)) * deg - mouse.y * .1;
+      // steering: the cursor pushes the frame towards what you are looking at
+      const st = 1 - Math.exp(-dt * 3.5), FX = FINE ? lean.on : 0; // resting on the controls recentres the frame
+      lean.x += (mouse.tx * FX - lean.x) * st; lean.y += (mouse.ty * FX - lean.y) * st;
+      const rx = Math.cos(y2), rz = -Math.sin(y2), px = lean.x * h * asp * .34, py = lean.y * h * .46; sT.x += rx * px - rz * py; sT.z += rz * px + rx * py;
+      view.T.lerp(sT, vk); H = Math.exp(lerp(Math.log(H), Math.log(h), vk)); yaw = lerp(yaw, y2, vk); pit = lerp(pit, p2, vk); ax = lerp(ax, mob ? .5 : .63, vk); ay = lerp(ay, mob ? .33 : .47, vk); }
+    view.H = H; const T = view.T, W = H * asp; cam.position.set(T.x + DIST * Math.cos(pit) * Math.sin(yaw), T.y + DIST * Math.sin(pit), T.z + DIST * Math.cos(pit) * Math.cos(yaw)); cam.lookAt(T);
+    cam.left = -ax * W; cam.right = (1 - ax) * W; cam.top = ay * H; cam.bottom = -(1 - ay) * H; cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  }
+  function stepModels(dt, live) {
+    const deep = fr && view.H < (fr.t - fr.b) * .68;
+    models.forEach(m => { const want = live && (m.always || (deep && m.p.distanceTo(view.T) < Math.max(6, view.H * .62))) ? 1 : 0; m.a += (want - m.a) * (1 - Math.exp(-dt * (want ? 4.2 : 7))); m.g.visible = m.a > .02; if (!m.g.visible) return;
+      const s = m.g.userData.sc; m.g.scale.set(s, s * Math.max(.001, m.a), s); const j = m.g.userData.jet;
+      if (j) { const c = (t * .13 + m.g.userData.ph) % 1, k = c / .62; j.visible = c < .62 && !RM; if (j.visible) { const e = k * k, x = -2.2 + e * 7.5, y = .05 + Math.max(0, x - .9) * .3; j.position.set(x, y, 0); j.rotation.set(0, Math.PI / 2, 0); j.rotateX(-(x > .9 ? .26 : Math.max(0, (x - .3) / .6) * .2)); j.scale.setScalar(1 - sm((k - .86) / .14)*.999); } } });
+    if (hop.p < 2) { hop.p += dt * .95; const e = 1 - Math.pow(1 - cl(hop.p), 3), show = vk < .1; hop.l.visible = show; hop.l.geometry.setDrawRange(0, Math.ceil(61 * e)); hop.l.material.opacity = hop.p < 1 ? 1 : Math.max(0, 2 - hop.p); hop.g.visible = show && hop.p < 1.02; if (hop.g.visible) { place(hop.g, hop.cv, Math.min(.995, e), 'air'); } } else hop.l.visible = hop.g.visible = false;
+  }
+
   addEventListener('resize', resize); resize();
   if (document.fonts) document.fonts.ready.then(resize); addEventListener('load', resize);
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   if (matchMedia('(pointer:fine)').matches && !RM) addEventListener('pointermove', e => { mouse.tx = (e.clientX / innerWidth - .5); mouse.ty = (e.clientY / innerHeight - .5); });
-  let sp = 0; addEventListener('scroll', () => { sp = Math.min(1, scrollY / innerHeight); }, { passive: true });
 
   // vehicles ride their curve; air banks with the arc, ground vehicles stay flat
   const place = (g, cv, t, mode) => { cv.getPointAt(t, q); cv.getPointAt(Math.min(.999, t + .01), q2);
@@ -261,18 +465,12 @@ if (canvas) {
     dotMat.opacity = .24 * Math.min(1, Math.max(0, (drawT - .3) / 1.4));
     draws.forEach(d => { const p = Math.min(1, Math.max(0, (drawT - d.delay) / 1.4)); const e = 1 - Math.pow(1 - p, 3); d.l.geometry.setDrawRange(0, Math.ceil(d.n * e)); });
     mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
-    const e3 = sp * sp * (3 - 2 * sp), sway = RM || STATIC ? 0 : Math.sin(t * .07) * 2.2;
-    cam.position.set(base.x + mouse.x * 1.6 + sway * .5 - e3 * 14, base.y + mouse.y * 1.2 + e3 * 14, base.z - mouse.x * 1.6 - e3 * 9);
-    cam.lookAt(look.x, look.y - sp * 2, look.z);
-    // zoom toward the focused place: it stays put on screen while the map expands around it
-    { const ease = 1 - Math.exp(-dt * 3.2); zc += ((foc && sp < .05 ? (FINE ? 1.65 : 1.6) : 1) - zc) * ease; if (foc) focP.lerp(foc.p, 1 - Math.exp(-dt * 5));
-      if (fr) { cam.updateMatrixWorld(); camP.copy(focP).applyMatrix4(cam.matrixWorldInverse); const k2 = 1 - 1 / zc, ox = (camP.x - (fr.l + fr.r) / 2) * k2, oy = (camP.y - (fr.t + fr.b) / 2) * k2;
-        cam.left = fr.l + ox; cam.right = fr.r + ox; cam.top = fr.t + oy; cam.bottom = fr.b + oy; cam.zoom = zc; cam.updateProjectionMatrix(); } }
+    stepVoyage(dt); stepCamera(dt);
     const live = drawT > 1.8, go = live && !RM ? 1 : 0;
-    movers.forEach(s => { s.t = (s.t + s.sp * dt * go) % 1; s.g.visible = live; place(s.g, s.cv, s.t, s.mode); });
-    pk.forEach(p => { p.t = (p.t + dt * p.sp * go) % 1; p.cv.getPointAt(p.t, p.m.position); p.m.visible = live; });
-    const tx = -2.5 + (Math.sin(t * .6) * .5 + .5) * 4; trolley.position.set(tx - 2.5, 4.85, 0);
-    const drop = 1.2 + (Math.sin(t * 1.2) * .5 + .5) * 2.2; cable.position.set(tx - 2.5, 4.7, 0); cable.scale.y = drop;
+    const near = fr ? Math.max(.42, Math.min(1, view.H / (fr.t - fr.b) * 1.5)) : 1; // background traffic shrinks as the camera closes in
+    movers.forEach(s => { s.t = (s.t + s.sp * dt * go) % 1; s.g.visible = live; s.g.scale.setScalar(near * (s.mode === 'sea' ? .85 : 1)); place(s.g, s.cv, s.t, s.mode); });
+    pk.forEach(p => { p.t = (p.t + dt * p.sp * go) % 1; p.cv.getPointAt(p.t, p.m.position); p.m.visible = live; p.m.scale.setScalar(near * near + .04); });
+    stepModels(dt, live);
     if (go) {
       // pulses
       pulses.forEach(p => { p.t = (p.t + p.sp * dt) % 1.35; const head = Math.min(1, p.t), len = 24, st = Math.max(0, Math.floor(head * p.n) - len);
@@ -295,11 +493,7 @@ if (canvas) {
       // pointer probe
       if (tapT > 0) { tapT -= dt; if (tapT <= 0) ndc.set(9, 9); }
       probeCool -= dt; focT -= dt;
-      const overText = zones.some(z => ptr.x > z[0] && ptr.x < z[2] && ptr.y > z[1] && ptr.y < z[3]);
-      if (ndc.x < 2 && !overText && sp < .05) { ray.setFromCamera(ndc, cam); if (ray.ray.intersectPlane(plane0, hit)) { root.worldToLocal(hit);
-        const th = 6.5 / Math.sqrt(zc); let best = null, bd = th; labels.forEach(L => { const d = L.p.distanceTo(hit); if (d < bd) { bd = d; best = L; } });
-        if (best) { if (best !== foc && probeCool <= 0 && best.pick) { ring(best.p, AMBER, 2.4, 1.1); probeCool = .5; } foc = best; focT = .9; }
-        else if (foc && foc.p.distanceTo(hit) < th * 2.2) focT = Math.max(focT, .3); } }
+      stepPointer(dt);
       if (focT <= 0) foc = null; probe = foc;
     }
     chokes.forEach((m, i) => { m.material.opacity = .7 * Math.min(1, Math.max(0, (drawT - 1.2) / 1)) * (RM ? 1 : .75 + .25 * Math.sin(t * 1.6 + i)); if (!RM) m.rotation.y += dt * .25; });
@@ -315,7 +509,7 @@ if (canvas) {
         if (L.w) for (const o of [0, 13, -13, 26]) { const yy = y + o;
           const c = L.c ? [x - L.w / 2 - 4, yy - 10, x + L.w / 2 + 4, yy + 10] : [x - 2, yy - 26, x + L.w + 14, yy - 8];
           if (!placed.some(p => c[0] < p[2] && c[2] > p[0] && c[1] < p[3] && c[3] > p[1])) { b = c; dy = o; break; } }
-        const near = foc && zc > 1.15 && L.p.distanceTo(focP) < 10.5;
+        const near = (vk > .35 || (foc && zc > 1.15)) && L.p.distanceTo(view.T) < view.H * (vk > .35 ? .62 : .42);
         const blocked = !near || !b || b[0] < 4 || b[2] > w - 4 || b[1] < 56 || zones.some(z => b[0] < z[2] && b[2] > z[0] && b[1] < z[3] && b[3] > z[1]);
         if (!blocked) placed.push(b); L.e.classList.toggle('hide', blocked);
         L.e.style.transform = `translate(${x.toFixed(1)}px,${(y + dy).toFixed(1)}px)`; L.e.classList.toggle('on', L === probe); L.e.classList.toggle('alert', L.k === 'dammam' && lastPhase === 'alert'); });
@@ -323,5 +517,6 @@ if (canvas) {
     renderer.render(scene, cam);
   }
   if (/qa/.test(location.search)) window.__geoPt = name => { const L = labels.find(l => l.k === name || l.e.textContent === name); if (!L) return null; tmp.copy(L.p).project(cam); const r = canvas.getBoundingClientRect(); return [r.left + (tmp.x * .5 + .5) * r.width, r.top + (-tmp.y * .5 + .5) * r.height]; };
+  if (/qa/.test(location.search)) window.__voy = { goTo, get u() { return u; }, set u(v) { u = v; }, view, t: v => { drawT = 99; }, get foc() { return foc && foc.k; } };
   frame();
 }
