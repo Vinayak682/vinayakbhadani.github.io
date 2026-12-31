@@ -119,8 +119,8 @@ header{margin-bottom:36px;}
   </a>
 
   <header>
-    <h1 class="title">AI Supply Chain Copilot (LLM Agent)</h1>
-    <p class="subtitle">An advanced prototype of a Large Language Model supply chain copilot. The agent operates under the **ReAct (Reasoning + Acting) Agent Framework**, dynamically querying local databases, running safety stock algorithms, and drafting printable S&amp;OP purchase orders.</p>
+    <h1 class="title">AI Supply Chain Copilot (Scripted Demo)</h1>
+    <p class="subtitle">A scripted walkthrough of how a supply chain copilot could check stock, draft a purchase order and report store status. The replies are pre-written on sample data. No AI model or database runs on this page.</p>
   </header>
 
   <div class="grid">
@@ -132,13 +132,13 @@ header{margin-bottom:36px;}
       <div class="chat-window">
         <div class="chat-body" id="chatBody">
           <div class="chat-msg bot">
-            Hello! I am your AI Supply Chain Copilot. I have real-time read access to your GCC Inventory logs, vendor transits, and demand projections. Click one of the pre-set prompts below or ask me a custom question!
+            Hello! This is a scripted demo on sample data. Click one of the three prompts below to see how a copilot could work through each one.
           </div>
         </div>
         
         <!-- Input footer -->
         <div class="chat-footer">
-          <input type="text" class="chat-input" id="chatInput" placeholder="Ask about safety stocks, transits, or PO drafts..." onkeydown="if(event.key==='Enter')sendUserMessage()">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Try: Muscat, purchase order or Riyadh" onkeydown="if(event.key==='Enter')sendUserMessage()">
           <button class="chat-send-btn" onclick="sendUserMessage()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
@@ -156,22 +156,22 @@ header{margin-bottom:36px;}
     <!-- Right Column: Agent Reasoning Loop Console -->
     <div style="display:flex;flex-direction:column;gap:24px;">
       <div class="card" style="display:flex;flex-direction:column;flex:1;">
-        <div class="card-title">🧠 Agent LLM Thought &amp; Action Console (ReAct)</div>
+        <div class="card-title">🧠 Example Reasoning Steps (Scripted)</div>
         <div class="agent-console" id="agentConsole">
-          <div class="agent-line"><span class="agent-thought">[Thought]</span> Agent online. Awaiting system query...</div>
+          <div class="agent-line"><span class="agent-thought">[Thought]</span> Demo ready. Pick a prompt.</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">🔬 Technical Architecture</div>
+        <div class="card-title">🔬 How the Real Version Would Work</div>
         <p style="font-size:.8rem;color:var(--t2);line-height:1.65;margin-bottom:10px;">
-          This copilot operates under the **ReAct (Reasoning + Acting)** framework. Instead of simply generating text, the agent executes reasoning steps to fetch parameters and invoke specialized tools.
+          A working copilot would follow the ReAct (Reasoning + Acting) pattern: reason about the question, fetch the numbers it needs, then call a tool.
         </p>
         <p style="font-size:.8rem;color:var(--t2);line-height:1.65;margin-bottom:10px;">
-          <strong>DB Query Tool</strong>: Queries an in-memory SQL database holding GCC store records, stock counts, and daily replenishment rates.
+          <strong>DB Query Tool</strong>: Would look up store records, stock counts and daily replenishment rates.
         </p>
         <p style="font-size:.8rem;color:var(--t2);line-height:1.65;">
-          <strong>PO Generator</strong>: An automated document compilation tool that calculates exact order sizes using safety stock models and builds structural invoices.
+          <strong>PO Generator</strong>: Would size the order from a safety stock model and draft the document for approval.
         </p>
       </div>
     </div>
@@ -373,7 +373,7 @@ function runFallbackWorkflow(query) {
                        "1. **Muscat Stockout Checks** (triggers Z-score & buffer checks)<br/>" +
                        "2. **Drafting S&OP Purchase Orders** (calculates EOQ and creates document drafts)<br/>" +
                        "3. **Riyadh Store Status Overviews** (aggregates stock, transit, and days of supply)<br/><br/>" +
-                       "Click one of the prompt chips below to see my ReAct reasoning engine in action!";
+                       "Click one of the prompt chips below to see the scripted example.";
         appendMessage(response, 'bot', true);
       }, 600);
     }, 800);
