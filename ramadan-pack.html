@@ -126,9 +126,9 @@
 
     <div class="cd">
       <div class="cd-box">
-        <div class="cd-num mono" id="cd-po">—</div>
-        <div class="cd-lbl">days until the PO deadline</div>
-        <div class="cd-note mono">~19 Oct 2026</div>
+        <div class="cd-num mono">DO THIS NOW</div>
+        <div class="cd-lbl">save a dated copy of your forecast</div>
+        <div class="cd-note mono">before Ramadan starts</div>
       </div>
       <div class="cd-box">
         <div class="cd-num mono" id="cd-ram">—</div>
@@ -182,7 +182,7 @@
     <table>
       <thead><tr><th>Milestone</th><th>Date</th></tr></thead>
       <tbody>
-        <tr class="key"><td>PO placement — the real deadline</td><td class="d">19 Oct 2026</td></tr>
+        <tr class="key"><td>PO placement (now passed)</td><td class="d">19 Oct 2026</td></tr>
         <tr><td>Forecast locked, S&amp;OP signed off</td><td class="d">16 Nov 2026</td></tr>
         <tr><td>DC receipt — available to promise</td><td class="d">25 Jan 2027</td></tr>
         <tr><td>On shelf, displays built</td><td class="d">27 Jan 2027</td></tr>
@@ -191,7 +191,7 @@
       </tbody>
     </table>
     <div class="callout" style="margin-top:20px">
-      <p>Every date is <b>&plusmn;2 days pending moon sighting</b>. The PO row is the one that cannot slip. If you are reading this after it, you are managing a shortfall rather than planning a peak — the Uplift Worksheet will still size the gap.</p>
+      <p>Every date is <b>&plusmn;2 days pending moon sighting</b>. The PO date for this Ramadan has passed, and the Uplift Worksheet will still size any gap. Save a dated copy of your forecast now. It is the only fair way to check it after Eid.</p>
     </div>
   </div>
 </section>
@@ -223,21 +223,17 @@
     var ms = target - new Date();
     return Math.max(0, Math.ceil(ms / 86400000));
   }
-  var po  = new Date(2026, 9, 19);   // 19 Oct 2026 — PO placement
   var ram = new Date(2027, 1, 8);    // 8 Feb 2027 — Ramadan 1448
-  var a = document.getElementById('cd-po'), b = document.getElementById('cd-ram');
-  var dpo = days(po);
-  a.textContent = dpo > 0 ? dpo : 'PASSED';
-  if (dpo === 0) { a.style.color = 'var(--red)'; }
+  var b = document.getElementById('cd-ram');
   b.textContent = days(ram);
 })();
 </script>
 
-<!-- Shared SupplyMinds footer credit -->
+<!-- Shared SupplyMind footer credit -->
 <aside class="supplyminds-credit" aria-label="Website credit">
   <a href="https://vinayakbhadani.com/">
     <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
-    <span>Powered and developed by SupplyMinds</span>
+    <span>Powered and developed by SupplyMind</span>
   </a>
 </aside>
 </body>

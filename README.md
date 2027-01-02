@@ -11,7 +11,6 @@ Visit the portfolio at: [https://vinayakbhadani.com](https://vinayakbhadani.com)
 - Professional profile and bio
 - Educational qualifications (Bachelor's and Master's degrees)
 - Contact information
-- Professional certificates and achievements
 
 ## 🛠️ Technologies Used
 
@@ -22,7 +21,6 @@ Visit the portfolio at: [https://vinayakbhadani.com](https://vinayakbhadani.com)
 ## 📄 Files Included
 
 - `index.html` - Main portfolio page
-- Educational certificates (PDF format)
 - Profile images
 
 ## 📞 Contact

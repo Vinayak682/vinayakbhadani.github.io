@@ -130,11 +130,11 @@ $("#nm").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
 $("#bar").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(!v)return;$("#q").value="";document.querySelectorAll(".chips").forEach(c=>c.remove());ask(v)};
 const P=new URLSearchParams(location.search);
 if(P.get("demo")){start("Sara").then(async()=>{for(const q of ["What AI tools have you built?","How do you handle Ramadan?"]){await sleep(300);await ask(q)}})}
-</script><!-- Shared SupplyMinds footer credit -->
+</script><!-- Shared SupplyMind footer credit -->
 <aside class="supplyminds-credit" aria-label="Website credit">
   <a href="https://vinayakbhadani.com/">
     <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
-    <span>Powered and developed by SupplyMinds</span>
+    <span>Powered and developed by SupplyMind</span>
   </a>
 </aside>
 </body></html>

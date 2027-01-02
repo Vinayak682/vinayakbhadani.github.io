@@ -264,7 +264,7 @@ function runMuscatWorkflow() {
       writeConsole("I must invoke the ROP (Reorder Point) calculator to determine safe buffer.", "action");
       
       setTimeout(() => {
-        writeConsole("ROP calculated: 46 units (incorporating 3-day transit lead time + 14 units safety buffer).", "observation");
+        writeConsole("ROP calculated: 20 units (2 a day x 3-day transit lead time + 14 units safety buffer).", "observation");
         writeConsole("Synthesizing final response bubble.");
         
         setTimeout(() => {
@@ -273,7 +273,7 @@ function runMuscatWorkflow() {
                          "• **SKU**: Desert Rose 50ml (FRGN-003)<br/>" +
                          "• **Current Stock**: 4 units (Days of supply: **2.0 days**)<br/>" +
                          "• **Dubai Transit Lead Time**: 3 days<br/><br/>" +
-                         "**Recommendation**: Order is **Critical**. I recommend placing an immediate stock replenishment transfer of **42 units** from the JAFZA Jebel Ali Hub to Muscat Flagship to meet safety requirements.";
+                         "**Recommendation**: Order is **Critical**. I recommend placing an immediate stock replenishment transfer of **16 units** from the JAFZA Jebel Ali Hub to Muscat Flagship to meet safety requirements.";
           appendMessage(response, 'bot', true);
         }, 600);
       }, 800);
@@ -416,11 +416,11 @@ function runFallbackWorkflow(query) {
     <a href="./Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf" target="_blank" rel="noopener">CV</a>
   </div>
 </section>
-<!-- Shared SupplyMinds footer credit -->
+<!-- Shared SupplyMind footer credit -->
 <aside class="supplyminds-credit" aria-label="Website credit">
   <a href="https://vinayakbhadani.com/">
     <img src="/assets/brand/supplymind-mark.svg" alt="" width="30" height="30" loading="lazy">
-    <span>Powered and developed by SupplyMinds</span>
+    <span>Powered and developed by SupplyMind</span>
   </a>
 </aside>
 </body>
