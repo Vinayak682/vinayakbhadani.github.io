@@ -67,7 +67,6 @@ RULES = {
     "gcc-nexus-control-tower.html": (0.7, "monthly"),
     "demand-forecasting-model.html": (0.7, "monthly"),
     "erp-shopify-etl-pipeline.html": (0.7, "monthly"),
-    "fuso-demand-dashboard.html": (0.7, "monthly"),
     "multi-echelon-inventory-optimizer.html": (0.7, "monthly"),
     "perfume-supply-chain-simulator.html": (0.7, "monthly"),
     # Career coaching mini-site (subdirectory, see SUBDIRS)

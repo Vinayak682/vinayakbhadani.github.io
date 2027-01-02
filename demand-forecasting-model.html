@@ -3,118 +3,54 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Demand Forecasting Model · Vinayak Bhadani · a Dubai distributor</title>
-<meta name="description" content="Comparative analysis of forecasting methods on MENA consumer goods data: naive baseline, moving average and Holt&#39;s double exponential smoothing. 30% MAPE cut."/>
+<title>Does a Ramadan calendar improve a forecast? A GCC benchmark · Vinayak Bhadani</title>
+<meta name="description" content="Two identical forecasting models, one with Ramadan and Eid dates. On synthetic Gulf retail data, error fell from 38.9% to 33.8%. Code, tests and limits are public."/>
 <meta name="author" content="Vinayak Bhadani"/>
 <meta name="robots" content="index,follow"/>
 <link rel="canonical" href="https://vinayakbhadani.com/demand-forecasting-model.html"/>
-<meta property="og:type" content="website"/>
-<meta property="og:title" content="Demand Forecasting Model — 30% MAPE Reduction"/>
-<meta property="og:description" content="Naive vs moving average vs Holt's DES across 5 product categories and 23 months of MENA consumer goods demand. Best MAPE: 6.4%."/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Does a Ramadan calendar improve a forecast? A GCC benchmark"/>
+<meta property="og:description" content="Two identical forecasting models, one with Ramadan and Eid dates. On synthetic Gulf retail data, error fell from 38.9% to 33.8%. Code, tests and limits are public."/>
 <meta property="og:url" content="https://vinayakbhadani.com/demand-forecasting-model.html"/>
 <meta property="og:image" content="https://vinayakbhadani.com/og-preview.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Demand Forecasting Model — 30% MAPE Reduction"/>
+<meta property="og:image:alt" content="Does a Ramadan calendar improve a forecast? A GCC benchmark"/>
 <meta property="og:site_name" content="Vinayak Bhadani"/>
 <meta property="og:locale" content="en_GB"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Demand Forecasting Model — 30% MAPE Reduction"/>
-<meta name="twitter:description" content="Naive vs moving average vs Holt's DES across 5 product categories and 23 months of MENA consumer goods demand. Best MAPE: 6.4%."/>
+<meta name="twitter:title" content="Does a Ramadan calendar improve a forecast? A GCC benchmark"/>
+<meta name="twitter:description" content="Two identical forecasting models, one with Ramadan and Eid dates. On synthetic Gulf retail data, error fell from 38.9% to 33.8%. Code, tests and limits are public."/>
 <meta name="twitter:image" content="https://vinayakbhadani.com/og-preview.png"/>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" crossorigin="anonymous"></script>
 <style>
-:root{
-  --bg0:#020c1b;--bg1:#051629;--bg2:#081e36;--bg3:#0d2544;
-  --teal:#00d4a8;--gold:#f59e0b;--indigo:#6366f1;--rose:#f43f5e;--sky:#38bdf8;--green:#22c55e;
-  --t1:#f1f7ff;--t2:#94a3b8;--t3:#4d6b8a;--brd:rgba(255,255,255,.07);--brd2:rgba(255,255,255,.13);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{font-size:15px;}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg0);color:var(--t1);line-height:1.65;-webkit-font-smoothing:antialiased;}
-
-/* HEADER */
-.page-header{
-  background:linear-gradient(135deg,var(--bg2),var(--bg1));
-  border-bottom:1px solid var(--brd2);padding:28px 32px;
-  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;
-}
-h1.ph-title{margin:0;}
-.ph-title{font-size:1.3rem;font-weight:900;color:var(--t1);letter-spacing:-.02em;}
-.ph-title span{background:linear-gradient(130deg,var(--teal),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.ph-sub{font-size:.8rem;color:var(--t2);margin-top:6px;}
-.ph-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
-.badge.teal{background:rgba(0,212,168,.1);color:var(--teal);border:1px solid rgba(0,212,168,.25);}
-.badge.gold{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.25);}
-.badge.indigo{background:rgba(99,102,241,.1);color:var(--indigo);border:1px solid rgba(99,102,241,.25);}
-
-/* HERO METRICS */
-.hero-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1200px;margin:28px auto;padding:0 24px;}
-.hm-card{
-  background:var(--bg2);border:1px solid var(--brd);border-radius:12px;
-  padding:20px 22px;text-align:center;position:relative;overflow:hidden;
-}
-.hm-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--c);}
-.hm-card.tc{--c:var(--teal)}.hm-card.gc{--c:var(--gold)}.hm-card.ic{--c:var(--indigo)}.hm-card.rc{--c:var(--green)}
-.hm-n{font-size:2rem;font-weight:900;color:var(--t1);line-height:1;}
-.hm-l{font-size:.68rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:6px;}
-.hm-d{font-size:.75rem;color:var(--teal);margin-top:4px;font-weight:600;}
-
-/* CONTENT */
-.page-body{max-width:1200px;margin:0 auto;padding:8px 24px 40px;}
-.section-label{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:28px 0 14px;display:flex;align-items:center;gap:10px;}
-.section-label::after{content:'';flex:1;height:1px;background:var(--brd);}
-
-/* METHOD CARDS */
-.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
-.method-card{background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px 20px;}
-.mc-icon{font-size:1.6rem;margin-bottom:8px;}
-.mc-title{font-size:.85rem;font-weight:800;color:var(--t1);margin-bottom:6px;}
-.mc-formula{font-family:monospace;font-size:.72rem;color:var(--teal);background:var(--bg3);padding:8px 12px;border-radius:6px;margin:8px 0;line-height:1.7;}
-.mc-desc{font-size:.75rem;color:var(--t2);line-height:1.65;}
-.mc-mape{font-size:.8rem;font-weight:700;margin-top:10px;padding:6px 12px;border-radius:6px;display:inline-block;}
-
-/* CHART SECTION */
-.chart-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
-.tab-btn{
-  padding:7px 16px;border-radius:8px;border:1px solid var(--brd2);background:var(--bg2);
-  color:var(--t2);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .2s;
-}
-.tab-btn.active,.tab-btn:hover{background:var(--teal);color:#020c1b;border-color:var(--teal);}
-.chart-card{background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:20px 22px;margin-bottom:14px;}
-.chart-title{font-size:.85rem;font-weight:700;color:var(--t1);margin-bottom:4px;}
-.chart-sub{font-size:.7rem;color:var(--t3);margin-bottom:16px;}
-.chart-wrap{position:relative;height:300px;}
-
-/* MAPE TABLE */
-.mape-table-wrap{overflow-x:auto;}
-.mape-table{width:100%;border-collapse:collapse;font-size:.78rem;}
-.mape-table thead th{padding:10px 14px;text-align:left;background:var(--bg3);color:var(--t2);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--brd2);}
-.mape-table tbody tr{border-bottom:1px solid var(--brd);}
-.mape-table tbody tr:hover{background:var(--bg3);}
-.mape-table tbody td{padding:10px 14px;color:var(--t2);}
-.bar-cell{display:flex;align-items:center;gap:8px;}
-.mini-bar{height:6px;border-radius:3px;min-width:4px;}
-.improve-badge{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.25);padding:2px 8px;border-radius:10px;font-size:.65rem;font-weight:700;}
-
-/* METHODOLOGY NOTES */
-.method-note{background:var(--bg2);border:1px solid var(--brd);border-left:3px solid var(--teal);border-radius:8px;padding:16px 20px;margin-bottom:12px;}
-.mn-title{font-size:.78rem;font-weight:700;color:var(--teal);margin-bottom:6px;}
-.mn-body{font-size:.75rem;color:var(--t2);line-height:1.7;}
-
-/* FOOTER */
-.page-footer{text-align:center;padding:24px;border-top:1px solid var(--brd);font-size:.68rem;color:var(--t3);margin-top:8px;}
-.page-footer a{color:var(--teal);}
-
-@media(max-width:768px){.hero-metrics{grid-template-columns:repeat(2,1fr);}.method-grid{grid-template-columns:1fr;}}
+:root{--bg:#020c1b;--card:#081e36;--ink:#f1f7ff;--mute:#a5b4c8;--line:rgba(255,255,255,.12);--blue:#6d9bff;--grey:#7488a3;}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 24px}
+.top{padding:22px 0;font-size:.88rem}.w a{color:#8DB0FF;text-underline-offset:3px}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:26px 0 16px;text-wrap:balance}
+h2{font-size:1.4rem;line-height:1.3;margin:46px 0 12px;text-wrap:balance}
+p{margin:0 0 16px}.lead{font-size:1.1rem;color:var(--mute)}.lead b{color:var(--ink)}
+.note{border:1px solid rgba(245,191,90,.45);background:rgba(245,191,90,.08);border-radius:10px;padding:12px 16px;font-size:.93rem;margin:22px 0}
+figure{margin:26px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px}
+figcaption{margin-bottom:16px}figcaption b{display:block;font-size:1.02rem}figcaption span{color:var(--mute);font-size:.86rem}
+.bar{position:relative;display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center;padding:7px 0;outline-offset:3px;border-radius:4px}
+.bl{font-size:.88rem;color:var(--mute);line-height:1.3}.hi .bl{color:var(--ink);font-weight:700}
+.bt{display:flex;align-items:center;gap:9px;padding-right:54px;min-width:0}.bt i{display:block;height:16px;background:var(--grey);border-radius:0 4px 4px 0;flex:none}.hi .bt i{background:var(--blue)}
+.bt b{font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip{position:absolute;right:0;bottom:calc(100% - 4px);background:#f1f7ff;color:#0b1526;font-size:.78rem;line-height:1.45;padding:7px 10px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:2}
+.bar:hover .tip,.bar:focus-visible .tip{opacity:1}.bar:hover i{filter:brightness(1.15)}
+.tw{overflow-x:auto;margin:14px 0 18px}table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child{text-align:left}thead th{color:var(--mute);font-weight:600;font-size:.82rem}tbody th{font-weight:500}small{display:block;color:var(--mute);font-size:.78rem}
+ul{padding-left:20px;margin:0 0 16px}li{margin-bottom:8px}pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:.84rem;line-height:1.6}
+@media(max-width:640px){.w{padding:0 18px}figure{padding:18px 16px 14px}.bar{grid-template-columns:1fr;gap:4px;padding:8px 0}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"Demand Forecasting Model"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vinayakbhadani.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://vinayakbhadani.com/insights.html"},{"@type":"ListItem","position":3,"name":"GCC forecasting benchmark"}]}
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Demand Forecasting Model","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","description":"Comparative analysis of forecasting methods on MENA consumer goods data: naive baseline, moving average and Holt&#39;s double exponential smoothing. 30% MAPE cut.","url":"https://vinayakbhadani.com/demand-forecasting-model.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"author":{"@id":"https://vinayakbhadani.com/#person"},"creator":{"@id":"https://vinayakbhadani.com/#person"},"inLanguage":"en-GB"}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Does a Ramadan calendar improve a forecast? A GCC benchmark","description":"Two identical forecasting models, one with Ramadan and Eid dates. On synthetic Gulf retail data, error fell from 38.9% to 33.8%. Code, tests and limits are public.","image":["https://vinayakbhadani.com/og-preview.png"],"datePublished":"2026-07-27","dateModified":"2027-01-02","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","url":"https://vinayakbhadani.com/"},"publisher":{"@id":"https://vinayakbhadani.com/#person"},"mainEntityOfPage":"https://vinayakbhadani.com/demand-forecasting-model.html"}</script>
 <!-- Google Analytics 4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-08JD9489HY"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());try{var _vq=location.search;if(/[?&]internal=off\b/.test(_vq))localStorage.removeItem('vb_internal');else if(/[?&]internal=1\b/.test(_vq))localStorage.setItem('vb_internal','1');if(localStorage.getItem('vb_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(_e){}if(/\/index\.html$/.test(location.pathname)&&history.replaceState)history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.search+location.hash);gtag('config','G-08JD9489HY');document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[id$="-cv-btn"]'))gtag('event','cv_download',{event_category:'engagement'});if(e.target.href&&e.target.href.includes('linkedin'))gtag('event','linkedin_click',{event_category:'engagement'});if(e.target.closest&&e.target.closest('a[href^="mailto:"]'))gtag('event','email_click',{event_category:'engagement'});if(e.target.closest&&e.target.closest('a[href*="wa.me"],a[href*="whatsapp"]'))gtag('event','whatsapp_click',{event_category:'engagement'});});</script>
 <style id="vb-geo">
 .vb-qa{max-width:760px;margin:22px auto;padding:18px 20px;border:1px solid rgba(141,176,255,.32);border-left:3px solid #4C7DFF;border-radius:10px;background:rgba(76,125,255,.08);color:inherit;text-align:left;box-sizing:border-box}
@@ -131,349 +67,49 @@ h1.ph-title{margin:0;}
 .vb-next .vb-upd{display:block;margin-top:6px;font-size:.78rem;opacity:.7}
 @media(max-width:640px){.vb-faq,.vb-tool{padding:0 18px}.vb-qa,.vb-next{margin-left:18px;margin-right:18px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Demand Forecasting Model — Dubai Distribution Portfolio","description":"Comparative analysis of forecasting methods on MENA consumer goods data: naive baseline, moving average and Holt's double exponential smoothing. 30% MAPE cut.","image":["https://vinayakbhadani.com/og-preview.png"],"datePublished":"2026-07-27","dateModified":"2026-12-20","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://vinayakbhadani.com/#person","name":"Vinayak Bhadani","url":"https://vinayakbhadani.com/","jobTitle":"Regional Demand Planner and AI Forward-Deployed Engineer"},"publisher":{"@id":"https://vinayakbhadani.com/#person"},"mainEntityOfPage":"https://vinayakbhadani.com/demand-forecasting-model.html"}</script>
-<meta property="article:modified_time" content="2026-12-20">
+<meta property="article:modified_time" content="2027-01-02">
 <link rel="stylesheet" href="/assets/brand/supplyminds-footer.css">
 </head>
 <body>
+<main class="w">
+<nav class="top" aria-label="Breadcrumb"><a href="/">Vinayak Bhadani</a> / <a href="/insights.html">Insights</a></nav>
+<h1>Does a Ramadan calendar improve a forecast?</h1>
+<p class="lead"><b>Yes, in this test.</b> I ran the same model twice and changed one thing: whether it knew the dates of Ramadan and Eid. Error fell from 38.9% to 33.8%, and the habit of over-forecasting went away.</p>
+<div class="note"><b>The data is synthetic.</b> I generated it to behave like Gulf retail, so this shows that the method works. It does not show what you would save.</div>
 
-<div class="page-header">
-  <div>
-    <h1 class="ph-title">Demand Forecasting Model — <span>Dubai Distribution Portfolio</span></h1>
-    <div class="ph-sub">Comparative analysis of forecasting methods applied to MENA consumer goods supply chain data · Jan 2023 – Nov 2024</div>
-    <div class="ph-badges">
-      <span class="badge teal">📊 Holt's Double Exponential Smoothing</span>
-      <span class="badge gold">📈 Rolling Window Cross-Validation</span>
-      <span class="badge indigo">🤖 5 Product Categories · 23 Months</span>
-    </div>
-  </div>
-  <div style="text-align:right;">
-    <div style="font-size:.75rem;color:var(--t2);">Built by</div>
-    <div style="font-size:.9rem;font-weight:700;color:var(--teal);">Vinayak Bhadani</div>
-    <div style="font-size:.7rem;color:var(--t3);">Demand Planning Analyst · Dubai, UAE</div>
-    <div style="margin-top:8px;">
-      <a href="https://www.linkedin.com/in/vinayakbhadani/" target="_blank" style="color:var(--teal);font-size:.72rem;">LinkedIn ↗</a>
-      &nbsp;·&nbsp;
-      <a href="https://vinayakbhadani.com/" target="_blank" style="color:var(--teal);font-size:.72rem;">Portfolio ↗</a>
-    </div>
-  </div>
-</div>
+<figure aria-label="Forecast error by model. Lower is better.">
+<figcaption><b>Knowing the dates cut error by 5 points</b><span>Units missed as a share of units sold (WAPE). Lower is better. 48 fast-moving series, three 28-day tests.</span></figcaption>
+<div class="bar hi" tabindex="0" aria-label="Model with Ramadan and Eid dates: 33.8% error, bias −3.31%"><span class="bl">Model with Ramadan and Eid dates</span><span class="bt"><i style="width:55.98%"></i><b>33.8%</b></span><span class="tip" aria-hidden="true">AutoARIMA + day of week + GCC calendar<br>Error 33.82% · Bias −3.31%</span></div><div class="bar" tabindex="0" aria-label="Same model, no calendar: 38.9% error, bias +8.95%"><span class="bl">Same model, no calendar</span><span class="bt"><i style="width:64.43%"></i><b>38.9%</b></span><span class="tip" aria-hidden="true">AutoARIMA + day of week<br>Error 38.92% · Bias +8.95%</span></div><div class="bar" tabindex="0" aria-label="Exponential smoothing: 42.7% error, bias +13.27%"><span class="bl">Exponential smoothing</span><span class="bt"><i style="width:70.65%"></i><b>42.7%</b></span><span class="tip" aria-hidden="true">AutoETS<br>Error 42.68% · Bias +13.27%</span></div><div class="bar" tabindex="0" aria-label="28-day average: 43.2% error, bias +10.93%"><span class="bl">28-day average</span><span class="bt"><i style="width:71.51%"></i><b>43.2%</b></span><span class="tip" aria-hidden="true">MovingAvg28<br>Error 43.20% · Bias +10.93%</span></div><div class="bar" tabindex="0" aria-label="Yesterday repeated: 47.6% error, bias −17.58%"><span class="bl">Yesterday repeated</span><span class="bt"><i style="width:78.76%"></i><b>47.6%</b></span><span class="tip" aria-hidden="true">Naive<br>Error 47.58% · Bias −17.58%</span></div><div class="bar" tabindex="0" aria-label="Last week repeated: 60.4% error, bias +17.37%"><span class="bl">Last week repeated</span><span class="bt"><i style="width:100.00%"></i><b>60.4%</b></span><span class="tip" aria-hidden="true">SeasonalNaive<br>Error 60.41% · Bias +17.37%</span></div>
+</figure>
 
-<!-- HERO METRICS -->
-<div class="hero-metrics">
-  <div class="hm-card tc">
-    <div class="hm-n">~30%</div>
-    <div class="hm-l">MAPE Reduction</div>
-    <div class="hm-d">Naive → Holt's Model</div>
-  </div>
-  <div class="hm-card gc">
-    <div class="hm-n">5</div>
-    <div class="hm-l">Product Categories</div>
-    <div class="hm-d">Electronics, PC, Lifestyle, Consumables</div>
-  </div>
-  <div class="hm-card ic">
-    <div class="hm-n">23 mo</div>
-    <div class="hm-l">Time Horizon</div>
-    <div class="hm-d">18 training · 5 validation</div>
-  </div>
-  <div class="hm-card rc">
-    <div class="hm-n">6.4%</div>
-    <div class="hm-l">Best MAPE</div>
-    <div class="hm-d">Consumables · Holt's DES</div>
-  </div>
-</div>
+<h2>What was compared</h2>
+<p>The fair comparison is the top two rows. Both use the same model and both know the day of the week. Only the first is given nine calendar inputs, such as the weeks before Ramadan, the last ten nights and Eid. The other four show how far simpler methods get.</p>
+<div class="tw"><table><thead><tr><th scope="col">Model</th><th scope="col">Error (WAPE)</th><th scope="col">Bias</th><th scope="col">MASE</th></tr></thead><tbody><tr><th scope="row">Model with Ramadan and Eid dates<small>AutoARIMA + day of week + GCC calendar</small></th><td>33.82%</td><td>−3.31%</td><td>0.714</td></tr><tr><th scope="row">Same model, no calendar<small>AutoARIMA + day of week</small></th><td>38.92%</td><td>+8.95%</td><td>0.818</td></tr><tr><th scope="row">Exponential smoothing<small>AutoETS</small></th><td>42.68%</td><td>+13.27%</td><td>0.882</td></tr><tr><th scope="row">28-day average<small>MovingAvg28</small></th><td>43.20%</td><td>+10.93%</td><td>0.905</td></tr><tr><th scope="row">Yesterday repeated<small>Naive</small></th><td>47.58%</td><td>−17.58%</td><td>1.019</td></tr><tr><th scope="row">Last week repeated<small>SeasonalNaive</small></th><td>60.41%</td><td>+17.37%</td><td>1.267</td></tr></tbody></table></div>
+<p>Bias matters most for stock. At +8.95%, the model without the calendar forecasts about 9% too much, and that becomes old stock. With the calendar it leans 3.3% low. MASE below 1 means the model beat a seasonal naive forecast on the same history.</p>
 
-<div class="page-body">
+<h2>The method built for slow sellers lost on slow sellers</h2>
+<p>Croston’s method and its relatives exist for items that sell now and then. I expected them to win there. They lost on both slow-selling groups, and the calendar model won.</p>
+<p>The reason is in my data. Slow sellers here are 1.6 times as likely to sell during a gifting period, and Croston cannot use a calendar. Real slow sellers also have random gaps that I did not simulate. So treat this as a limit of the test, not proof against Croston.</p>
 
-  <!-- METHODOLOGY -->
-  <div class="section-label">Forecasting Methodology</div>
-  <div class="method-grid">
-    <div class="method-card">
-      <div class="mc-icon">📌</div>
-      <div class="mc-title">Naïve Baseline</div>
-      <div class="mc-formula">Ŷₜ₊₁ = Yₜ
-(Last observed value)</div>
-      <div class="mc-desc">Simple benchmark. No trend or pattern recognition. Used as the baseline to measure improvement from statistical models. Performs poorly with seasonal or trending demand.</div>
-      <div class="mc-mape" style="background:rgba(244,63,94,.1);color:#f43f5e;">Avg MAPE: ~14.1%</div>
-    </div>
-    <div class="method-card">
-      <div class="mc-icon">📉</div>
-      <div class="mc-title">Simple Moving Average (3-month)</div>
-      <div class="mc-formula">Ŷₜ₊₁ = (Yₜ + Yₜ₋₁ + Yₜ₋₂) / 3</div>
-      <div class="mc-desc">Smooths out short-term fluctuations by averaging recent periods. Better than Naïve but slow to respond to trend changes. Window = 3 months chosen via cross-validation.</div>
-      <div class="mc-mape" style="background:rgba(245,158,11,.1);color:var(--gold);">Avg MAPE: ~11.6%</div>
-    </div>
-    <div class="method-card" style="border-color:rgba(0,212,168,.25);">
-      <div class="mc-icon">🏆</div>
-      <div class="mc-title">Holt's Double Exponential Smoothing</div>
-      <div class="mc-formula">Lₜ = α·Yₜ + (1−α)(Lₜ₋₁ + Bₜ₋₁)
-Bₜ = β·(Lₜ − Lₜ₋₁) + (1−β)·Bₜ₋₁
-Ŷₜ₊ₕ = Lₜ + h·Bₜ
-α=0.50 · β=0.15 (optimised)</div>
-      <div class="mc-desc">Captures both level and trend. Parameters tuned via rolling-window cross-validation on 18 months of training data. Outperforms Naïve by ~30% MAPE reduction across all categories.</div>
-      <div class="mc-mape" style="background:rgba(0,212,168,.12);color:var(--teal);">Avg MAPE: ~9.9% ✓ Best</div>
-    </div>
-  </div>
+<h2>Do the forecasts add up?</h2>
+<p>Forecast each store and each emirate separately and the totals disagree. In this test the gap reached 56%. Adding up the item forecasts fixes that, but the total gets much worse. Adjusting all levels together (MinTrace) fixed the gap and was the most accurate at every level.</p>
+<div class="tw"><table><thead><tr><th scope="col">Error (WAPE) by level</th><th scope="col">Forecast separately</th><th scope="col">Added up from items</th><th scope="col">Adjusted together</th></tr></thead><tbody><tr><th scope="row">All stores</th><td>11.6%</td><td>27.9%</td><td><b>11.2%</b></td></tr><tr><th scope="row">Emirate</th><td>18.8%</td><td>29.7%</td><td><b>15.4%</b></td></tr><tr><th scope="row">Store</th><td>23.5%</td><td>31.1%</td><td><b>18.6%</b></td></tr><tr><th scope="row">Store and item</th><td>45.7%</td><td>45.7%</td><td><b>37.6%</b></td></tr></tbody></table></div>
 
-  <!-- CHART SECTION -->
-  <div class="section-label">Actual vs. Forecast — Select Product Category</div>
-  <div class="chart-tabs" id="cat-tabs"></div>
-  <div class="chart-card">
-    <div class="chart-title" id="active-chart-title">Electronics Accessories</div>
-    <div class="chart-sub">Training period (Jan–Jun 2024) shown with solid lines. Forecast period (Jul–Nov 2024) shown with dashed lines beyond the training boundary.</div>
-    <div class="chart-wrap"><canvas id="main-chart"></canvas></div>
-  </div>
+<h2>What this does not prove</h2>
+<ul>
+<li>It is not a result from a real company. I chose the Ramadan effect when I made the data.</li>
+<li>The two calendar-test results move by about one point between computers. The gain stays between 13% and 15%.</li>
+<li>Slow sellers were hard for every model. Errors there were above 100%.</li>
+</ul>
 
-  <!-- MAPE COMPARISON TABLE -->
-  <div class="section-label">Model Performance Comparison — Rolling Window MAPE (%)</div>
-  <div class="chart-card">
-    <div class="chart-title">Mean Absolute Percentage Error by Method & Category</div>
-    <div class="chart-sub">Evaluated using 6-period rolling window cross-validation on training data. Lower MAPE = better accuracy.</div>
-    <div class="mape-table-wrap">
-      <table class="mape-table" id="mape-table">
-        <thead>
-          <tr>
-            <th>Product Category</th>
-            <th>Naïve MAPE</th>
-            <th>SMA MAPE (3-mo)</th>
-            <th>Holt's MAPE</th>
-            <th>Improvement</th>
-            <th>Holt's Accuracy</th>
-          </tr>
-        </thead>
-        <tbody id="mape-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- MAPE BAR CHART -->
-  <div class="chart-card">
-    <div class="chart-title">MAPE Comparison Across All Models</div>
-    <div class="chart-sub">Grouped bar chart — lower bar = better forecasting accuracy</div>
-    <div class="chart-wrap" style="height:250px;"><canvas id="mape-bar-chart"></canvas></div>
-  </div>
-
-  <!-- METHODOLOGY NOTES -->
-  <div class="section-label">Key Methodology Notes</div>
-  <div class="method-note">
-    <div class="mn-title">Cross-Validation Approach</div>
-    <div class="mn-body">Rather than a single train/test split, a rolling-window cross-validation was applied: for each month from month 7 onwards, the model was trained on all prior months and evaluated on the next month. This prevents look-ahead bias and provides a robust estimate of real-world performance.</div>
-  </div>
-  <div class="method-note">
-    <div class="mn-title">Parameter Optimisation</div>
-    <div class="mn-body">Holt's model parameters α (level smoothing) and β (trend smoothing) were set to α=0.50 and β=0.15. Higher α gives more weight to recent observations (appropriate for MENA consumer goods with responsive demand). Lower β avoids over-reacting to short-term trend fluctuations.</div>
-  </div>
-  <div class="method-note">
-    <div class="mn-title">Business Context — a Dubai distributor Application</div>
-    <div class="mn-body">This methodology was applied to a Dubai distributor's China-MENA-GCC supply chain. By replacing Naïve (last-month) forecasting with Holt's DES, a ~30% reduction in MAPE was achieved across product categories, translating directly into reduced safety stock requirements, fewer stockouts, and improved S&OP plan accuracy. The 30% forecast accuracy gain reported in the portfolio corresponds to this model migration.</div>
-  </div>
-  <div class="method-note">
-    <div class="mn-title">Next Steps — Advanced Models</div>
-    <div class="mn-body">Future enhancements include: (1) Holt-Winters Seasonal model for products with clear annual seasonality; (2) Facebook Prophet for handling irregular events (Ramadan, DSF promotions); (3) XGBoost with external regressors (price, promotional calendar, market data); (4) Ensemble methods combining statistical and ML forecasts for maximum accuracy.</div>
-  </div>
-
-</div><!-- /page-body -->
-
-<div class="page-footer">
-  Demand Forecasting Model · <a href="https://vinayakbhadani.com/">Vinayak Bhadani Portfolio</a> · Dubai, UAE ·
-  Methodology: Holt's Double Exponential Smoothing · Rolling Window Cross-Validation ·
-  <a href="https://www.linkedin.com/in/vinayakbhadani/">LinkedIn ↗</a>
-</div>
-
-<script>
-const FORECAST_DATA = {"months_train": ["Jan-23", "Feb-23", "Mar-23", "Apr-23", "May-23", "Jun-23", "Jul-23", "Aug-23", "Sep-23", "Oct-23", "Nov-23", "Dec-23", "Jan-24", "Feb-24", "Mar-24", "Apr-24", "May-24", "Jun-24"], "months_full": ["Jan-23", "Feb-23", "Mar-23", "Apr-23", "May-23", "Jun-23", "Jul-23", "Aug-23", "Sep-23", "Oct-23", "Nov-23", "Dec-23", "Jan-24", "Feb-24", "Mar-24", "Apr-24", "May-24", "Jun-24", "Jul-24", "Aug-24", "Sep-24", "Oct-24", "Nov-24"], "results": {"Electronics Accessories": {"actual": [4420, 3435, 3751, 3822, 5132, 3780, 5918, 4593, 4943, 4392, 5001, 3062, 3919, 4029, 5069, 4288, 5089, 4977, 5540, 5751, 4708, 5574, 5198], "naive_mape": 20.1, "sma_mape": 14.3, "holt_mape": 14.1, "holt_forecast": [4858, 4892, 4925, 4959, 4992], "naive_forecast": [4977, 4977, 4977, 4977, 4977], "color": "#00d4a8", "improvement_pct": 29.9}, "Personal Care": {"actual": [4332, 4709, 3319, 6462, 4080, 4986, 6084, 4695, 4688, 4598, 5520, 6724, 4983, 4197, 5666, 5051, 5737, 6829, 5427, 5955, 5125, 5473, 5594], "naive_mape": 17.0, "sma_mape": 15.0, "holt_mape": 11.9, "holt_forecast": [6364, 6530, 6696, 6862, 7028], "naive_forecast": [6829, 6829, 6829, 6829, 6829], "color": "#f59e0b", "improvement_pct": 30.0}, "Lifestyle Products": {"actual": [4325, 3537, 3596, 2629, 4074, 4277, 4550, 4077, 4220, 3586, 2689, 3974, 3921, 4623, 3780, 3843, 4107, 3678, 5494, 3969, 3656, 3988, 4821], "naive_mape": 13.6, "sma_mape": 12.0, "holt_mape": 9.5, "holt_forecast": [3767, 3727, 3686, 3646, 3606], "naive_forecast": [3678, 3678, 3678, 3678, 3678], "color": "#6366f1", "improvement_pct": 30.1}, "Electronics Premium": {"actual": [1761, 1937, 1782, 2336, 2296, 2192, 2445, 2670, 2499, 2032, 2254, 2009, 2104, 2166, 2012, 2528, 2521, 3114, 2997, 2818, 2487, 2549, 2422], "naive_mape": 10.5, "sma_mape": 9.2, "holt_mape": 7.4, "holt_forecast": [2886, 2977, 3068, 3160, 3251], "naive_forecast": [3114, 3114, 3114, 3114, 3114], "color": "#38bdf8", "improvement_pct": 29.5}, "Consumables": {"actual": [6140, 5816, 7307, 6131, 6459, 7297, 6100, 6223, 6512, 6125, 5572, 5979, 5887, 6423, 5420, 6053, 7120, 7577, 5946, 6980, 6076, 6007, 5875], "naive_mape": 9.1, "sma_mape": 7.6, "holt_mape": 6.4, "holt_forecast": [7162, 7287, 7411, 7536, 7661], "naive_forecast": [7577, 7577, 7577, 7577, 7577], "color": "#f43f5e", "improvement_pct": 29.7}}};
-
-const CATS = Object.keys(FORECAST_DATA.results);
-let activeChart = null;
-let activeCat = CATS[0];
-
-/* ── Build tabs ── */
-const tabsEl = document.getElementById('cat-tabs');
-CATS.forEach(cat => {
-  const btn = document.createElement('button');
-  btn.className = 'tab-btn' + (cat === activeCat ? ' active' : '');
-  btn.textContent = cat;
-  btn.onclick = () => { activeCat = cat; renderMainChart(); updateTabs(); };
-  tabsEl.appendChild(btn);
-});
-
-function updateTabs(){
-  document.querySelectorAll('.tab-btn').forEach((b,i) => {
-    b.classList.toggle('active', CATS[i] === activeCat);
-  });
-}
-
-/* ── Main chart ── */
-function renderMainChart(){
-  const r = FORECAST_DATA.results[activeCat];
-  const mFull = FORECAST_DATA.months_full;
-  const mFuture = ['Jul-24','Aug-24','Sep-24','Oct-24','Nov-24'];
-  const allLabels = [...mFull, ...mFuture.slice(mFull.length <= 23 ? 0 : 5)];
-  // actual has 23 points (Jan23–Nov24), labels has 23
-
-  const actualData = r.actual; // 23 months
-  const allMonths  = [...FORECAST_DATA.months_full]; // 23 labels
-
-  // Holt forecast: 5 points from Jul-24 (index 18) to Nov-24 (index 22)
-  // But actual already has those months, so we overlay forecast on future
-  const holtOverlay = Array(18).fill(null).concat(r.holt_forecast);
-  const naiveOverlay= Array(18).fill(null).concat(r.naive_forecast);
-
-  document.getElementById('active-chart-title').textContent = activeCat + ' — Actual Demand vs. Forecast Models';
-
-  if(activeChart) activeChart.destroy();
-  const ctx = document.getElementById('main-chart').getContext('2d');
-  activeChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: allMonths,
-      datasets: [
-        {
-          label: 'Actual Demand',
-          data: actualData,
-          borderColor: r.color,
-          backgroundColor: r.color + '15',
-          borderWidth: 2.5,
-          fill: true,
-          tension: 0.3,
-          pointRadius: 3,
-          pointHoverRadius: 6,
-        },
-        {
-          label: "Holt's DES Forecast",
-          data: holtOverlay,
-          borderColor: '#22c55e',
-          backgroundColor: 'transparent',
-          borderWidth: 2,
-          borderDash: [6,4],
-          fill: false,
-          tension: 0.3,
-          pointRadius: 4,
-          pointStyle: 'triangle',
-          pointHoverRadius: 7,
-        },
-        {
-          label: 'Naïve Baseline',
-          data: naiveOverlay,
-          borderColor: '#f43f5e',
-          backgroundColor: 'transparent',
-          borderWidth: 1.5,
-          borderDash: [3,3],
-          fill: false,
-          tension: 0,
-          pointRadius: 3,
-          pointStyle: 'rect',
-          pointHoverRadius: 5,
-        },
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { labels: { color: '#94a3b8', usePointStyle: true, font: { size: 11 }, padding: 16 }},
-        tooltip: {
-          backgroundColor: '#0d2544',
-          titleColor: '#f1f7ff',
-          bodyColor: '#94a3b8',
-          borderColor: 'rgba(255,255,255,.1)',
-          borderWidth: 1,
-          callbacks: {
-            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y !== null ? ctx.parsed.y.toLocaleString() + ' units' : '—'}`
-          }
-        },
-        annotation: undefined,
-      },
-      scales: {
-        x: {
-          grid: { color: 'rgba(255,255,255,.04)' },
-          ticks: { color: '#4d6b8a', font: { size: 10 } },
-        },
-        y: {
-          grid: { color: 'rgba(255,255,255,.04)' },
-          ticks: { color: '#4d6b8a', font: { size: 10 }, callback: v => v.toLocaleString() },
-          title: { display: true, text: 'Units', color: '#4d6b8a', font: { size: 10 } }
-        }
-      }
-    }
-  });
-
-  // Shade forecast region
-  const trainEnd = 17; // index
-}
-
-/* ── MAPE Table ── */
-function buildMapeTable(){
-  const tbody = document.getElementById('mape-tbody');
-  CATS.forEach(cat => {
-    const r = FORECAST_DATA.results[cat];
-    const maxMape = r.naive_mape;
-    const accuracy = (100 - r.holt_mape).toFixed(1);
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td style="font-weight:600;color:#f1f7ff;">${cat}</td>
-      <td>
-        <div class="bar-cell">
-          <div class="mini-bar" style="width:${(r.naive_mape/25)*120}px;background:#f43f5e;"></div>
-          <span style="color:#f43f5e;font-weight:600;">${r.naive_mape}%</span>
-        </div>
-      </td>
-      <td>
-        <div class="bar-cell">
-          <div class="mini-bar" style="width:${(r.sma_mape/25)*120}px;background:#f59e0b;"></div>
-          <span style="color:#f59e0b;font-weight:600;">${r.sma_mape}%</span>
-        </div>
-      </td>
-      <td>
-        <div class="bar-cell">
-          <div class="mini-bar" style="width:${(r.holt_mape/25)*120}px;background:#00d4a8;"></div>
-          <span style="color:#00d4a8;font-weight:700;">${r.holt_mape}%</span>
-        </div>
-      </td>
-      <td><span class="improve-badge">▼ −${r.improvement_pct}% MAPE</span></td>
-      <td style="color:#22c55e;font-weight:700;">${accuracy}%</td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-/* ── MAPE Bar Chart ── */
-function buildMapeBarChart(){
-  const ctx = document.getElementById('mape-bar-chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: CATS.map(c => c.replace(' Products','').replace(' Accessories','\nAccessories')),
-      datasets: [
-        { label: 'Naïve',    data: CATS.map(c => FORECAST_DATA.results[c].naive_mape), backgroundColor: '#f43f5e99', borderColor:'#f43f5e', borderWidth:1, borderRadius:4 },
-        { label: 'SMA (3mo)',data: CATS.map(c => FORECAST_DATA.results[c].sma_mape),  backgroundColor: '#f59e0b99', borderColor:'#f59e0b', borderWidth:1, borderRadius:4 },
-        { label: "Holt's DES",data:CATS.map(c => FORECAST_DATA.results[c].holt_mape), backgroundColor: '#00d4a899', borderColor:'#00d4a8', borderWidth:1, borderRadius:4 },
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { labels: { color: '#94a3b8', usePointStyle: true, font: { size: 11 }, padding: 14 }},
-        tooltip: { backgroundColor: '#0d2544', titleColor: '#f1f7ff', bodyColor: '#94a3b8',
-          callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}% MAPE` }
-        }
-      },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: '#4d6b8a', font: { size: 10 } } },
-        y: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#4d6b8a', font: { size: 10 }, callback: v => v + '%' },
-          title: { display: true, text: 'MAPE % (lower = better)', color: '#4d6b8a', font: { size: 10 } } }
-      }
-    }
-  });
-}
-
-// Init
-renderMainChart();
-buildMapeTable();
-buildMapeBarChart();
-</script>
+<h2>Run it, or score your own forecast</h2>
+<pre><code>git clone https://github.com/Vinayak682/gcc-demand-forecasting-benchmark
+cd gcc-demand-forecasting-benchmark
+pip install -e .
+gcc-benchmark</code></pre>
+<p>The <a href="https://github.com/Vinayak682/gcc-demand-forecasting-benchmark" target="_blank" rel="noopener">code, tests and full results</a> are on GitHub. For real Ramadan and Eid dates, use the <a href="https://github.com/Vinayak682/gcc-retail-calendar" target="_blank" rel="noopener">GCC Retail Calendar</a>, which ships announced dates for all six Gulf states.</p>
+<p>An earlier version of this page reported results from a static case study. They could not be reproduced from public code, so I removed them.</p>
+</main>
 <style>
 .vb-related{max-width:1100px;margin:56px auto 0;padding:28px 24px 34px;border-top:1px solid rgba(255,255,255,.10);font-family:inherit;}
 .vb-related h2{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.62;margin:0 0 18px;}
@@ -486,8 +122,8 @@ buildMapeBarChart();
 .vb-related .vb-d{display:block;font-size:.76rem;line-height:1.5;opacity:.6;}
 @media(max-width:640px){.vb-related{margin-top:38px;padding:22px 18px 26px;}}
 </style>
-<section class="vb-related"><h2>Related work</h2><ul><li><a href="./why-demand-planning-is-broken-in-gcc.html"><span class="vb-t">Why Demand Planning Is Broken in the GCC</span><span class="vb-d">Most GCC demand planning is still &#39;last year plus a percentage.&#39; Why that fails against Ramadan…</span></a></li><li><a href="./abc-classification-seasonal-index-trap.html"><span class="vb-t">The C-Class Trap: When ABC Analysis Gets It Wrong</span><span class="vb-d">ABC analysis calls event-driven gifting SKUs C-class, and a flat seasonal index buries the spike. Why…</span></a></li><li><a href="./ml-demand-forecasting.html"><span class="vb-t">DEMAND SIGNAL ENGINE — ML-001</span><span class="vb-d">Interactive simulator showing how ML demand forecasting outperforms statistical models by incorporating…</span></a></li></ul></section>
-<aside class="vb-next"><strong>Next step:</strong> want a second opinion on your own numbers? See the <a href="/consulting/">independent AI forecast audit for GCC distributors</a>, or run the math yourself with the <a href="/supply-chain-calculators.html#calculator-mape">free MAPE and forecast bias calculator</a>.<span class="vb-upd">Updated 20 Dec 2026</span></aside>
+<section class="vb-related"><h2>Related work</h2><ul><li><a href="./why-demand-planning-is-broken-in-gcc.html"><span class="vb-t">Why Demand Planning Is Broken in the GCC</span><span class="vb-d">Most GCC demand planning is still &#39;last year plus a percentage.&#39; Why that fails against Ramadan…</span></a></li><li><a href="./abc-classification-seasonal-index-trap.html"><span class="vb-t">The C-Class Trap: When ABC Analysis Gets It Wrong</span><span class="vb-d">ABC analysis calls event-driven gifting SKUs C-class, and a flat seasonal index buries the spike. Why…</span></a></li><li><a href="/forecast-accuracy-mape-vs-bias-guide.html"><span class="vb-t">MAPE vs Bias: How to Measure Forecast Accuracy</span><span class="vb-d">What each error measure hides, and which one to use for planning decisions.</span></a></li></ul></section>
+<aside class="vb-next"><strong>Next step:</strong> want a second opinion on your own numbers? See the <a href="/consulting/">independent AI forecast audit for GCC distributors</a>, or run the math yourself with the <a href="/supply-chain-calculators.html#calculator-mape">free MAPE and forecast bias calculator</a>.<span class="vb-upd">Updated 2 Jan 2027</span></aside>
 <style>
 .vb-author{position:static;max-width:1100px;margin:0 auto;padding:22px 24px 40px;display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:center;
   gap:14px 20px;border-top:1px solid rgba(255,255,255,.08);font-family:inherit;}

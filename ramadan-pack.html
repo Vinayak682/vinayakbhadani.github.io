@@ -154,7 +154,7 @@
 <section>
   <div class="wrap">
     <h2>Why the model breaks</h2>
-    <p>The Islamic calendar is lunar. Twelve lunar months run about 354 days against the Gregorian 365, so every Islamic date drifts roughly eleven days earlier each year. Ramadan 2025 began in early March. In 2026, mid-February. In 2027, around 8 February.</p>
+    <p>The Islamic calendar is lunar. Twelve lunar months run about 354 days against the Gregorian 365, so every Islamic date drifts roughly eleven days earlier each year. Ramadan 2025 began in early March. In 2026, mid-February. In 2027, around 8 February. For announced dates in all six Gulf states, use the free <a href="https://github.com/Vinayak682/gcc-retail-calendar" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">GCC Retail Calendar</a>.</p>
     <p>Holt-Winters, SARIMA and the seasonality components inside most ERP demand modules learn a repeating pattern indexed to a <em>fixed calendar position</em> — month 3 behaves like month 3 did last year. Feed them four years of GCC retail history and they will dutifully learn that March is a high month, because Ramadan happened to fall there once.</p>
     <div class="callout">
       <p>This is not a tuning problem. <b>The parameters are attached to the wrong axis.</b> No amount of parameter tuning fixes a model whose clock disagrees with the demand&rsquo;s clock.</p>
