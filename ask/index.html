@@ -70,8 +70,6 @@ form.bar button{border:0;background:var(--gold);color:var(--ink);border-radius:2
 <div class="foot" id="foot" hidden>AI persona, not Vinayak in person. It never makes commitments on his behalf. · <a href="/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf">Resume</a></div>
 <script>
 const EMAIL="vinayakbhadani@zohomail.in", LI="https://www.linkedin.com/in/vinayakbhadani/", RES="/Vinayak-Bhadani-Resume-Demand-Planning-AI-Supply-Chain.pdf";
-const BOOK="mailto:"+EMAIL+"?subject=Forecast%20Audit%20call";
-const book=`<a href="${BOOK}">Book a free 25-minute call</a> or read <a href="/consulting/">how the audit works</a>.`;
 const contact=`You can reach Vinayak at <a href="mailto:${EMAIL}">${EMAIL}</a> or on <a href="${LI}" target="_blank" rel="noopener">LinkedIn</a>.`;
 // Every answer below is taken from his resume or his public GitHub/portfolio. Nothing is generated.
 const KB=[
@@ -92,14 +90,8 @@ const KB=[
  {k:"location where based dubai uae relocate relocation saudi riyadh abu dhabi",a:"I'm based in Dubai, UAE, and I've planned across the UAE, KSA and Oman. For relocation questions, "+contact.charAt(0).toLowerCase()+contact.slice(1)},
  {k:"salary notice period visa available availability start join expected package compensation",a:"I have a full-time role as a Regional Demand Planner in Dubai, so I don't discuss salary or notice periods here. "+contact},
  {k:"looking open roles hire hiring opportunity fit interested role job position",a:"I have a full-time role as a Regional Demand Planner in Dubai. Alongside it, I test forecasts for companies and coach people into planning jobs. "+contact},
- {k:"audit forecast-audit consulting consultant freelance services service offer company companies business hire check test verify review second opinion",a:"The forecast audit tests whether your forecast, or the AI tool you were sold, beats a simple baseline such as last year's sales copied forward. You get a written verdict for each category: keep, fix or replace.\n\nIt's for GCC distributors in FMCG and fragrance. "+book},
- {k:"audit price cost costs fee fees charge charges rate rates quote budget much expensive",a:"The fee depends on how many categories and SKUs are in scope. I give you the price on a free 25-minute call and agree it in writing before any work starts. "+book},
- {k:"audit data need needs files file share send format export access system systems template require requirements history months",a:"No system access. You export weekly sales and the forecasts you made at the time, ideally 24 months or more: item, week, units sold, forecast and days out of stock. There's a <a href=\"/assets/downloads/forecast-audit-data-template.xlsx\" download>one-page data template</a>. Please leave out customer names and bank details. "+book},
- {k:"audit long take takes weeks timeline duration time when finish deliver",a:"About three weeks for one category, depending on how quickly you can share the history: a scoping call, a data check, the testing, then a readout of the verdict. "+book},
- {k:"audit get receive deliverable deliverables output report memo verdict sample example include included",a:"A two-page verdict memo in plain language, an error scorecard against simple baselines, a review of which manual changes helped, and a 60-minute readout call. You can open a <a href=\"/assets/downloads/sample-forecast-verdict.pdf\">sample verdict</a>, built on invented data. "+book},
- {k:"audit independent commission sell software vendor vendors tool netstock slim4 kinaxis blue yonder recommend keep replace buy bought renew",a:"I don't resell planning software or take commission from anyone who does, so \"keep your spreadsheet\" is a real answer. If you're about to buy or renew a tool, test it against a simple baseline before you sign. "+book},
- {k:"audit data confidential confidentiality secure security safe nda privacy private delete deletion store storage employer conflict",a:"Your files stay under NDA and are used only for your audit. Engagements never involve my employer's data, clients or competitors. "+book},
- {k:"academy offer training teach course courses learn coaching mentoring career interview",a:"For planning careers there's the <a href=\"/career/\">Career Lab</a>, and the free <a href=\"/bizops-crash-course/\">Biz Ops crash course</a> is a good first step."},
+ {k:"freelance consulting audit services work with project client",a:"Beyond my full-time role I offer independent AI forecast audits (does your forecast beat a seasonal naive baseline?) at <a href=\"/hire.html\">vinayakbhadani.com/hire</a>."},
+ {k:"academy training teach course courses learn coaching mentoring career interview",a:"For planning careers there's the <a href=\"/career/\">Career Lab</a>, and the free <a href=\"/bizops-crash-course/\">Biz Ops crash course</a> is a good first step."},
  {k:"supplymind brand instagram content linkedin",a:"SupplyMind is my supply chain and AI brand: practical tools, writing and short videos on planning in the GCC. It lives at <a href=\"/\">vinayakbhadani.com</a> and on Instagram @nextgensupplychain.ai."},
  {k:"contact email phone reach call meet whatsapp linkedin talk",a:contact+` My resume is <a href="${RES}">here</a>.`},
  {k:"resume cv download pdf",a:`Here's my resume: <a href="${RES}">Vinayak-Bhadani-Resume.pdf</a>.`},
@@ -129,10 +121,10 @@ function chips(list){const c=document.createElement("div");c.className="chips";
 async function ask(q){add(q,true);const a=answer(q);
   await reply(a||("I'd rather not guess on that one, because I only answer from Vinayak's resume and public work. "+contact));
   if(Math.random()<.5)chips(SUG.filter(()=>Math.random()<.35).slice(0,3))}
-const SUG=["What is the forecast audit?","What data does the audit need?","What's your current role?","Tell me about the S&OP work at a Dubai distributor","What AI tools have you built?","Certifications?","How do I contact you?"];
+const SUG=["What's your current role?","Tell me about the S&OP work at a Dubai distributor","What AI tools have you built?","Certifications?","How do I contact you?"];
 async function start(name){who=name;$("#gate").hidden=true;chat.hidden=false;$("#bar").hidden=false;$("#foot").hidden=false;
   await reply((who?`Hi ${who}, thanks for stopping by. `:"Hi, thanks for stopping by. ")+"I'm Vinayak's AI persona. I answer from his resume and public projects only, so you'll get real facts, not a sales pitch.");
-  await reply("What would you like to know?");chips(SUG.slice(0,5));$("#q").focus()}
+  await reply("What would you like to know?");chips(SUG.slice(0,4));$("#q").focus()}
 $("#go").onclick=()=>start(($("#nm").value||"").trim().split(/\s+/)[0].replace(/[<>&"]/g,"").slice(0,24));
 $("#anon").onclick=()=>start("");
 $("#nm").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};

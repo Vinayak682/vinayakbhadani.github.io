@@ -96,9 +96,6 @@ header{background:rgba(2,12,27,.96);backdrop-filter:blur(20px);border-bottom:1px
 .result-mini-val{font-size:.95rem;font-weight:800;}
 .result-mini-lbl{font-size:.6rem;color:var(--t3);}
 
-.result-audit{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--brd);font-size:.74rem;line-height:1.6;color:var(--t2);}
-.result-audit a{color:#8DB0FF;text-decoration:underline;text-underline-offset:2px;}
-
 /* FORMULA BOX */
 .formula-toggle{appearance:none;background:none;border:0;padding:8px 0;min-height:44px;font-family:inherit;font-size:.7rem;color:var(--t3);cursor:pointer;display:flex;align-items:center;gap:4px;margin-top:12px;width:fit-content;}
 .formula-toggle:hover{color:var(--t2);}
@@ -284,7 +281,6 @@ footer a{color:var(--teal);}
           <div class="result-mini"><div class="result-mini-val" id="ss-sl-out">—</div><div class="result-mini-lbl">Service Level</div></div>
           <div class="result-mini"><div class="result-mini-val" id="ss-zsc">—</div><div class="result-mini-lbl">Z-Score Used</div></div>
         </div>
-        <p class="result-audit">This buffer is only as good as the forecast behind it. <a href="/consulting/" onclick="trackCalculator('calculator_audit_click','safety_stock')">Get your forecast tested against last year&rsquo;s sales</a>.</p>
       </div>
       <button type="button" class="formula-toggle" onclick="toggleFormula('ss-f',this)" aria-expanded="false" aria-controls="ss-f">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -356,7 +352,6 @@ footer a{color:var(--teal);}
           <div class="result-mini"><div class="result-mini-val" id="eoq-tc">—</div><div class="result-mini-lbl">Total Annual Cost</div></div>
           <div class="result-mini"><div class="result-mini-val" id="eoq-avg">—</div><div class="result-mini-lbl">Avg Inventory (units)</div></div>
         </div>
-        <p class="result-audit">This order size assumes your demand forecast is right. <a href="/consulting/" onclick="trackCalculator('calculator_audit_click','eoq')">Get your forecast tested against last year&rsquo;s sales</a>.</p>
       </div>
       <button type="button" class="formula-toggle" onclick="toggleFormula('eoq-f',this)" aria-expanded="false" aria-controls="eoq-f">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -428,7 +423,6 @@ footer a{color:var(--teal);}
           <div class="result-mini"><div class="result-mini-val" id="rop-demand-lt">—</div><div class="result-mini-lbl">Demand During LT</div></div>
           <div class="result-mini"><div class="result-mini-val" id="rop-ss-out">—</div><div class="result-mini-lbl">Safety Stock Used</div></div>
         </div>
-        <p class="result-audit">A reorder point inherits every error in the forecast. <a href="/consulting/" onclick="trackCalculator('calculator_audit_click','reorder_point')">Get your forecast tested against last year&rsquo;s sales</a>.</p>
       </div>
       <button type="button" class="formula-toggle" onclick="toggleFormula('rop-f',this)" aria-expanded="false" aria-controls="rop-f">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -479,7 +473,6 @@ footer a{color:var(--teal);}
           <div class="result-mini"><div class="result-mini-val" id="mape-mae">—</div><div class="result-mini-lbl">MAE</div></div>
           <div class="result-mini"><div class="result-mini-val" id="mape-grade">—</div><div class="result-mini-lbl">Accuracy Grade</div></div>
         </div>
-        <p class="result-audit">A score means little until you know what copying last year would have scored. <a href="/consulting/" onclick="trackCalculator('calculator_audit_click','mape')">Get your forecast tested against last year&rsquo;s sales</a>.</p>
       </div>
       <button type="button" class="formula-toggle" onclick="toggleFormula('mape-f',this)" aria-expanded="false" aria-controls="mape-f">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -552,7 +545,6 @@ footer a{color:var(--teal);}
           <div class="result-mini"><div class="result-mini-val" id="ito-wc">—</div><div class="result-mini-lbl">World Class</div></div>
           <div class="result-mini"><div class="result-mini-val" id="ito-perf">—</div><div class="result-mini-lbl">vs GCC Benchmark</div></div>
         </div>
-        <p class="result-audit">Slow turns often start with a forecast that runs high. <a href="/consulting/" onclick="trackCalculator('calculator_audit_click','inventory_turnover')">Get your forecast tested against last year&rsquo;s sales</a>.</p>
       </div>
       <button type="button" class="formula-toggle" onclick="toggleFormula('ito-f',this)" aria-expanded="false" aria-controls="ito-f">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -623,7 +615,6 @@ footer a{color:var(--teal);}
           <div class="result-mini"><div class="result-mini-val" id="cc-per-unit-lbl" style="font-size:.7rem;color:var(--t2)">Per AED 1M inventory</div><div class="result-mini-lbl">Annual Carrying Cost</div></div>
           <div class="result-mini"><div class="result-mini-val" id="cc-bench">—</div><div class="result-mini-lbl">vs GCC Avg (20–28%)</div></div>
         </div>
-        <p class="result-audit">Part of this cost is stock a biased forecast told you to buy. <a href="/consulting/" onclick="trackCalculator('calculator_audit_click','carrying_cost')">Get your forecast tested against last year&rsquo;s sales</a>.</p>
       </div>
       <button type="button" class="formula-toggle" onclick="toggleFormula('cc-f',this)" aria-expanded="false" aria-controls="cc-f">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
